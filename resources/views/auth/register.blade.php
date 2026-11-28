@@ -15,36 +15,44 @@
             </p>
         </div>
 
+        @if($errors->any())
+            <div class="flash-message flash-error" role="alert" style="margin-bottom: 1.25rem;">
+                <x-icon name="alert-triangle" :size="17" />
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
+
         <form method="POST" action="{{ route('register') }}">
             @csrf
             <div class="form-group">
-                <label class="form-label">Jeneng Lengkap:</label>
-                <input type="text" name="name" value="{{ old('name') }}" class="form-control" placeholder="Contoh: Mas Bowo Kalisapu" required>
+                <label for="regName" class="form-label">Jeneng Lengkap</label>
+                <input id="regName" type="text" name="name" value="{{ old('name') }}" autocomplete="name" class="form-control" placeholder="Contoh: Mas Bowo Kalisapu" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Alamat Email:</label>
-                <input type="email" name="email" value="{{ old('email') }}" class="form-control" placeholder="bowo@example.com" required>
+                <label for="regEmail" class="form-label">Alamat Email</label>
+                <input id="regEmail" type="email" name="email" value="{{ old('email') }}" autocomplete="email" class="form-control" placeholder="bowo@example.com" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Kata Sandi (Minimal 6 karakter):</label>
-                <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                <label for="regPassword" class="form-label">Kata Sandi (Minimal 6 karakter)</label>
+                <input id="regPassword" type="password" name="password" autocomplete="new-password" class="form-control" placeholder="Minimal 6 karakter" required>
             </div>
 
             <div class="form-group">
-                <label class="form-label">Baleni Kata Sandi (Konfirmasi):</label>
-                <input type="password" name="password_confirmation" class="form-control" placeholder="••••••••" required>
+                <label for="regPasswordConfirm" class="form-label">Konfirmasi Kata Sandi</label>
+                <input id="regPasswordConfirm" type="password" name="password_confirmation" autocomplete="new-password" class="form-control" placeholder="Ulangi kata sandi" required>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; margin-top: 0.5rem;">
-                🎉 Daftar & Klaim Bonus Saldo
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.98rem; margin-top: 0.5rem;">
+                <x-icon name="user-plus" :size="17" />
+                <span>Daftar &amp; Klaim Bonus Saldo</span>
             </button>
         </form>
 
         <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
             Wis duwe akun? 
-            <a href="{{ route('login') }}" style="color: var(--gold-400); font-weight: 700;">Mlebu ning kene</a>
+            <a href="{{ route('login') }}" style="color: var(--gold-500); font-weight: 700;">Mlebu ning kene</a>
         </div>
     </div>
 </div>
