@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-skin="cinema-classic">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,15 +12,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     
-    <!-- Apply saved skin before first paint (defaults to Editorial Dark Cinema) -->
+    <!-- Enforce unified Editorial Cinema theme (other skins disabled) -->
     <script>
         (function () {
+            document.documentElement.dataset.skin = 'cinema-classic';
             try {
-                var savedSkin = localStorage.getItem('sinema_tegal_skin') || 'cinema-classic';
-                document.documentElement.dataset.skin = savedSkin;
-            } catch (e) {
-                document.documentElement.dataset.skin = 'cinema-classic';
-            }
+                localStorage.setItem('sinema_tegal_skin', 'cinema-classic');
+            } catch (e) {}
         })();
     </script>
 
@@ -30,80 +28,8 @@
 </head>
 <body>
     <a href="#mainContent" class="skip-to-content">Lewati ke konten utama</a>
-    <!-- Frutiger Aero Ambient World (GPU-Composited Fixed Layer for 60fps Scroll) -->
-    <div class="frutiger-aero-scene" aria-hidden="true">
-        <div class="aero-sun-rays"></div>
-        <div class="aero-sunflare"></div>
-        <div class="aero-globe-orb"></div>
-        <div class="aero-bubble b1"><span class="bubble-fish">🐠</span></div>
-        <div class="aero-bubble b2"></div>
-        <div class="aero-bubble b3"><span class="bubble-fish">🐟</span></div>
-        <div class="aero-bubble b4"><span class="bubble-fish">🐡</span></div>
-        <div class="aero-bubble b5"><span class="bubble-fish">🐠</span></div>
-        <div class="aero-bubble b6"><span class="bubble-fish">🐟</span></div>
-    </div>
-
-    <!-- Frutiger Aero Foreground FX: Floating Bubbles & Flying Fish (pointer-events: none) -->
-    <div class="aero-fx-layer" aria-hidden="true">
-        <span class="fx-bubble fb1"></span>
-        <span class="fx-bubble fb2"></span>
-        <span class="fx-bubble fb3"></span>
-        <span class="fx-bubble fb4"></span>
-        <span class="fx-bubble fb5"></span>
-        <span class="fx-bubble fb6"></span>
-        <span class="fx-bubble fb7"></span>
-        <span class="fx-bubble fb8"></span>
-        <span class="fx-bubble fb9"></span>
-        <span class="fx-bubble fb10"></span>
-
-        <div class="fx-fish ff1"><div class="fx-fish-bob"><img decoding="async" src="/images/aero-fish-gold.svg" alt=""></div></div>
-        <div class="fx-fish ff2 is-reverse"><div class="fx-fish-bob"><img decoding="async" src="/images/aero-fish-blue.svg" alt=""></div></div>
-        <div class="fx-fish ff3"><div class="fx-fish-bob"><img decoding="async" src="/images/aero-fish-clown.svg" alt=""></div></div>
-        <div class="fx-fish ff4 is-reverse"><div class="fx-fish-bob"><img decoding="async" src="/images/aero-fish-gold.svg" alt=""></div></div>
-        <div class="fx-fish fx-shark"><div class="fx-fish-bob"><img decoding="async" src="/images/aero-shark.svg" alt=""></div></div>
-
-        <div class="fx-gull fg1"><img decoding="async" src="/images/aero-gull.svg" alt=""></div>
-        <div class="fx-gull fg2"><img decoding="async" src="/images/aero-gull.svg" alt=""></div>
-        <div class="fx-gull fg3"><img decoding="async" src="/images/aero-gull.svg" alt=""></div>
-
-        <div class="fx-leaf fl1"><img decoding="async" src="/images/aero-leaf.svg" alt=""></div>
-        <div class="fx-leaf fl2"><img decoding="async" src="/images/aero-leaf.svg" alt=""></div>
-        <div class="fx-leaf fl3"><img decoding="async" src="/images/aero-leaf.svg" alt=""></div>
-        <div class="fx-leaf fl4"><img decoding="async" src="/images/aero-leaf.svg" alt=""></div>
-
-        <span class="fx-sparkle fs1"></span>
-        <span class="fx-sparkle fs2"></span>
-        <span class="fx-sparkle fs3"></span>
-        <span class="fx-sparkle fs4"></span>
-        <span class="fx-sparkle fs5"></span>
-        <span class="fx-sparkle fs6"></span>
-    </div>
-
-    <!-- Hantu Indonesia Foreground FX: Gliding Nusantara Ghosts & Mist Wisps (only visible in hantu-indonesia skin) -->
-    <div class="ghost-fx-layer" aria-hidden="true">
-        <span class="fx-wisp fw1"></span>
-        <span class="fx-wisp fw2"></span>
-        <span class="fx-wisp fw3"></span>
-        <span class="fx-wisp fw4"></span>
-        <span class="fx-wisp fw5"></span>
-        <span class="fx-wisp fw6"></span>
-        <span class="fx-wisp fw7"></span>
-        <span class="fx-wisp fw8"></span>
-
-        <div class="fx-spider-pocong sp1"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp2"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp3"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp4"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp5"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp6"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-        <div class="fx-spider-pocong sp7"><div class="fx-spider-cord"></div><img decoding="async" src="/images/ghost-pocong-spider.png" alt=""></div>
-    </div>
-
-    <!-- Frutiger Aero Bottom Water Waves -->
-    <div class="aero-waves" aria-hidden="true">
-        <svg class="aero-wave w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60 Q180 10 360 60 T720 60 T1080 60 T1440 60 V120 H0 Z"/></svg>
-        <svg class="aero-wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 Q180 30 360 70 T720 70 T1080 70 T1440 70 V120 H0 Z"/></svg>
-    </div>
+    <!-- Editorial Cinema Subtle Batik Backdrop -->
+    <div class="frutiger-aero-scene" aria-hidden="true"></div>
 
     <!-- Navigation Header (Minimalist Modern) -->
     <header class="site-navbar">
@@ -231,13 +157,6 @@
                     </div>
                 </a>
                 @endauth
-                <button type="button" class="mobile-nav-link" data-open-skin-browser style="width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer;">
-                    <x-icon name="palette" :size="18" />
-                    <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                        <span>Tema Tampilan</span>
-                        <span class="active-skin-label" style="font-size: 0.72rem; opacity: 0.9;">Cinema Film</span>
-                    </div>
-                </button>
             </nav>
 
             <div class="mobile-nav-footer">
@@ -303,12 +222,6 @@
             <a href="{{ route('home') }}" style="display: inline-flex; align-items: center;">
                 <img decoding="async" src="/images/logo.svg" alt="Bahari Pantura - Sinema Tegal" style="height: clamp(50px, 6vw, 68px); width: auto; object-fit: contain;">
             </a>
-            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn-secondary btn-sm winamp-skin-trigger" data-open-skin-browser style="font-size: 0.78rem; padding: 0.4rem 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;">
-                    <x-icon name="palette" :size="15" />
-                    <span>Tema: <strong class="active-skin-label">Cinema Film</strong></span>
-                </button>
-            </div>
         </div>
         @yield('content')
     </main>
@@ -402,9 +315,6 @@
 
             <!-- Right: Extra Actions & Volume -->
             <div class="player-extras">
-                <button type="button" class="btn btn-secondary btn-sm" data-open-skin-browser title="Ganti Tema Tampilan" aria-label="Ganti Tema Tampilan" style="font-size: 0.75rem; padding: 0.3rem 0.55rem; display: inline-flex; align-items: center;">
-                    <x-icon name="palette" :size="15" />
-                </button>
                 <button type="button" id="playlistToggleBtn" class="btn btn-secondary btn-sm playlist-toggle-btn" aria-expanded="false" aria-controls="rightPlaylistPanel">
                     Koleksi Musik
                 </button>
@@ -732,176 +642,6 @@
                 setTimeout(() => toast.remove(), 220);
             }, 3000);
         };
-    </script>
-    <script>
-        // Frutiger Aero click splash: scoped strictly to the Frutiger Aero skin
-        (() => {
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                return;
-            }
-            document.addEventListener('pointerdown', (event) => {
-                if (document.documentElement.dataset.skin !== 'aero') {
-                    return;
-                }
-                const splash = document.createElement('span');
-                splash.className = 'aero-click-splash';
-                splash.style.left = `${event.clientX}px`;
-                splash.style.top = `${event.clientY}px`;
-                for (let i = 0; i < 5; i++) {
-                    const drop = document.createElement('i');
-                    drop.style.setProperty('--dx', `${Math.round(Math.cos(i * 1.256) * 34)}px`);
-                    drop.style.setProperty('--dy', `${Math.round(Math.sin(i * 1.256) * 34 - 14)}px`);
-                    splash.appendChild(drop);
-                }
-                document.body.appendChild(splash);
-                setTimeout(() => splash.remove(), 750);
-            }, { passive: true });
-        })();
-    </script>
-    <!-- Winamp-Style Skin / Theme Browser Modal -->
-    <div id="skinBrowserModal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-dialog winamp-skin-dialog" role="dialog" aria-modal="true" aria-labelledby="skinModalHeading" style="max-width: 560px; padding: 1.5rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
-                <div style="display: flex; align-items: center; gap: 0.6rem;">
-                    <img decoding="async" src="/images/logo-icon.svg" alt="" style="width: 28px; height: 28px;">
-                    <div>
-                        <h3 id="skinModalHeading" style="margin: 0; font-size: 1.05rem; font-weight: 800;">Tema &amp; Skin Browser</h3>
-                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Pilih tampilan Sinema Tegal secara instan</p>
-                    </div>
-                </div>
-                <button type="button" id="closeSkinBrowserBtn" class="modal-close" aria-label="Tutup">✕</button>
-            </div>
-
-            <div class="skin-grid">
-                <button type="button" class="skin-option-card" data-skin-choice="cinema-classic">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #18181b 0%, #09090b 60%, #c81e1e 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Cinema Film (Editorial)</strong>
-                        <small>Obsidian Sinematik, Emas Teh Poci &amp; Batik Tegal</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="aero">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #10b981 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Frutiger Aero</strong>
-                        <small>Sky Aqua, Rumput Segar, Gelembung &amp; Ikan</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="winamp-classic">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #333844 0%, #1d2028 60%, #00ff41 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Winamp Classic (1999)</strong>
-                        <small>Bodi Metal Gelap, LCD Hijau Matrix &amp; Emas</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="winamp-bento">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 60%, #00d4ff 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Winamp Bento Modern</strong>
-                        <small>Slate Gelap, Aksen Cyan Elektrik &amp; Tajam</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="cyber-synth">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #2b0945 0%, #19052b 55%, #ff2a85 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Cyber Synthwave</strong>
-                        <small>Ungu Malam, Neon Magenta &amp; Cyan Glow</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="winamp-silver">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 48%, #102b5c 52%, #2563eb 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Winamp Silver Blue</strong>
-                        <small>Brushed Silver Chrome, Royal Blue LCD &amp; LED Biru</small>
-                    </div>
-                </button>
-
-                <button type="button" class="skin-option-card" data-skin-choice="hantu-indonesia">
-                    <span class="skin-swatch" style="background: radial-gradient(circle at 72% 28%, #e2e8f0 0%, #10b981 26%, #0b141a 60%, #05070b 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Hantu Indonesia</strong>
-                        <small>Mistis Nusantara, Pocong &amp; Animasi Melayang</small>
-                    </div>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // Winamp-style Skin / Theme Switcher Engine
-        (() => {
-            const SKIN_KEY = 'sinema_tegal_skin';
-            const SKIN_LABELS = {
-                'cinema-classic': 'Cinema Film',
-                'aero': 'Frutiger Aero',
-                'winamp-classic': 'Winamp Classic',
-                'winamp-bento': 'Winamp Bento',
-                'cyber-synth': 'Cyber Synthwave',
-                'winamp-silver': 'Winamp Silver Blue',
-                'hantu-indonesia': 'Hantu Indonesia'
-            };
-
-            const modal = document.getElementById('skinBrowserModal');
-            const closeBtn = document.getElementById('closeSkinBrowserBtn');
-
-            const applySkin = (skinName) => {
-                const skin = SKIN_LABELS[skinName] ? skinName : 'cinema-classic';
-                document.documentElement.dataset.skin = skin;
-                try {
-                    localStorage.setItem(SKIN_KEY, skin);
-                } catch (e) {}
-
-                document.querySelectorAll('.active-skin-label').forEach((el) => {
-                    el.textContent = SKIN_LABELS[skin];
-                });
-                document.querySelectorAll('.skin-option-card').forEach((btn) => {
-                    const selected = btn.dataset.skinChoice === skin;
-                    btn.classList.toggle('is-selected', selected);
-                    btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
-                });
-            };
-
-            window.setSinemaSkin = applySkin;
-            applySkin(document.documentElement.dataset.skin || 'cinema-classic');
-
-            const openModal = () => {
-                if (!modal) return;
-                modal.classList.add('is-active');
-                modal.setAttribute('aria-hidden', 'false');
-            };
-
-            const closeModal = () => {
-                if (!modal) return;
-                modal.classList.remove('is-active');
-                modal.setAttribute('aria-hidden', 'true');
-            };
-
-            document.querySelectorAll('[data-open-skin-browser]').forEach((trigger) => {
-                trigger.addEventListener('click', () => {
-                    document.getElementById('mobileNavDrawer')?.classList.remove('is-open');
-                    openModal();
-                });
-            });
-
-            closeBtn?.addEventListener('click', closeModal);
-            modal?.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && modal?.classList.contains('is-active')) closeModal();
-            });
-
-            document.querySelectorAll('.skin-option-card').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    applySkin(btn.dataset.skinChoice);
-                });
-            });
-        })();
     </script>
     @yield('scripts')
 </body>
