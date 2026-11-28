@@ -70,8 +70,9 @@
                     @endif
 
                     @if($movie->trailer_url)
-                        <button type="button" class="btn btn-secondary" onclick="openTrailerModal('{{ addslashes($movie->title) }}', '{{ $movie->trailer_url }}')" style="background: rgba(255, 255, 255, 0.15); border-color: rgba(255, 255, 255, 0.25); color: #ffffff; padding: 0.75rem 1.5rem; font-size: 0.95rem; cursor: pointer;">
-                            🎬 Tonton Cuplikan
+                        <button type="button" class="btn btn-secondary" onclick="openTrailerModal('{{ addslashes($movie->title) }}', '{{ $movie->trailer_url }}')" style="background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.24); color: #ffffff; padding: 0.75rem 1.5rem; font-size: 0.95rem; cursor: pointer;">
+                            <x-icon name="play-circle" :size="17" />
+                            <span>Tonton Cuplikan</span>
                         </button>
                     @endif
                 </div>
@@ -187,7 +188,9 @@
                         </div>
                         <div class="movie-rating">★ {{ $rel->rating }}</div>
                         <div class="movie-card-overlay"></div>
-                        <a href="{{ route('movies.show', $rel->slug) }}" class="movie-play-btn">▶</a>
+                        <a href="{{ route('movies.show', $rel->slug) }}" class="movie-play-btn" aria-label="Lihat {{ $rel->title }}">
+                            <x-icon name="play" :size="18" />
+                        </a>
                     </div>
                     <div class="movie-info">
                         <a href="{{ route('movies.show', $rel->slug) }}">

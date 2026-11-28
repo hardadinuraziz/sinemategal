@@ -39,8 +39,9 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <button id="toggleLightsBtn" class="btn btn-secondary btn-sm" title="Matikan / Uripna Lampu Bioskop">
-                💡 Mode Bioskop (Peteng)
+            <button type="button" id="toggleLightsBtn" class="btn btn-secondary btn-sm" aria-pressed="false" title="Matikan atau nyalakan lampu bioskop">
+                <x-icon name="moon" :size="15" />
+                <span>Mode Bioskop (Peteng)</span>
             </button>
             <a href="{{ route('movies.index') }}" class="btn btn-secondary btn-sm">
                 Daftar Film
@@ -62,6 +63,7 @@
                 @endphp
                 @if($watchYtId)
                     <iframe src="https://www.youtube-nocookie.com/embed/{{ $watchYtId }}?autoplay=1&rel=0" 
+                            title="Pemutar film {{ $movie->title }}"
                             style="width: 100%; height: 500px; border: none; border-radius: var(--radius-lg); aspect-ratio: 16/9;" 
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                             allowfullscreen></iframe>
@@ -77,46 +79,49 @@
             <div class="cinema-info-card">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
                     <div>
-                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.35rem;">
+                        <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.45rem;">
                             {{ $movie->title }}
                         </h2>
-                        <div style="display: flex; align-items: center; gap: 0.75rem; font-size: 0.88rem; color: var(--text-muted);">
-                            <span>📅 {{ $movie->release_year }}</span>
-                            <span>•</span>
-                            <span>⏱️ {{ $movie->duration_string }}</span>
-                            <span>•</span>
-                            <span style="color: var(--accent); font-weight: 600;">★ {{ $movie->rating }} ({{ number_format($movie->views_count) }} ditonton)</span>
-                            <span>•</span>
-                            <span style="color: var(--primary); font-weight: 600;">📍 {{ $movie->location_tag ?? 'Tegal Laka-Laka' }}</span>
+                        <div class="watch-meta-row">
+                            <span class="watch-meta-item tabular-nums"><x-icon name="calendar" :size="14" /> {{ $movie->release_year }}</span>
+                            <span>&bull;</span>
+                            <span class="watch-meta-item tabular-nums"><x-icon name="clock" :size="14" /> {{ $movie->duration_string }}</span>
+                            <span>&bull;</span>
+                            <span class="watch-meta-item watch-meta-rating tabular-nums"><x-icon name="star" :size="13" /> {{ $movie->rating }} ({{ number_format($movie->views_count) }} ditonton)</span>
+                            <span>&bull;</span>
+                            <span class="watch-meta-item"><x-icon name="map-pin" :size="14" /> {{ $movie->location_tag ?? 'Tegal Laka-Laka' }}</span>
                         </div>
                     </div>
 
                     <div style="display: flex; gap: 0.5rem;">
-                        <button onclick="alert('Film disimpen ning Dhaptar Favorit!')" class="btn btn-secondary btn-sm">
-                            ❤️ Simpen Favorit
+                        <button type="button" id="favoriteMovieBtn" class="btn btn-secondary btn-sm" aria-pressed="false">
+                            <x-icon name="heart" :size="15" />
+                            <span>Simpen Favorit</span>
                         </button>
-                        <button onclick="navigator.clipboard.writeText(window.location.href); alert('Tautan film kasil disalin!')" class="btn btn-secondary btn-sm">
-                            🔗 Bagikna
+                        <button type="button" id="shareMovieBtn" class="btn btn-secondary btn-sm">
+                            <x-icon name="share" :size="15" />
+                            <span>Bagikna</span>
                         </button>
                     </div>
                 </div>
 
                 @if($movie->tagline)
-                    <div style="font-style: italic; color: var(--accent); margin-bottom: 1rem; font-size: 0.95rem;">
+                    <div class="watch-tagline">
                         "{{ $movie->tagline }}"
                     </div>
                 @endif
 
-                <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.5rem;">
+                <p class="watch-synopsis">
                     {{ $movie->synopsis }}
                 </p>
 
                 <!-- Cultural Commentary / Catatan Budaya Tegal -->
-                <div style="background: rgba(217, 119, 6, 0.12); border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 12px; padding: 1.25rem;">
-                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #fbbf24; font-weight: 800; margin-bottom: 0.4rem; font-size: 0.92rem;">
-                        <span>🏮</span> Catatan Budaya & Nilai Pesisiran:
+                <div class="cultural-note-box">
+                    <div class="cultural-note-heading">
+                        <x-icon name="book-open" :size="16" />
+                        <span>Catatan Budaya &amp; Nilai Pesisiran</span>
                     </div>
-                    <div style="font-size: 0.88rem; color: #fde68a; line-height: 1.6;">
+                    <div class="cultural-note-body">
                         Karya film kiye ngangkat kearifan lokal Tegal kang nyawiji antarane tradisi maritim lan budi pekerti wong cilik. Nggambarake semangat guyub, kejujuran basa ngapak kang blak-blakan nanging kebak tresna asih.
                     </div>
                 </div>
@@ -125,25 +130,26 @@
 
         <!-- Sidebar / Side Panel (Up Next & Rekomendasi) -->
         <div class="cinema-side-panel">
-            <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);">
                 <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-                    <span>🍿</span> Film Banjure (Up Next)
+                    <x-icon name="film" :size="17" />
+                    <span>Film Banjure</span>
                 </h3>
 
-                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; flex-direction: column; gap: 0.85rem;">
                     @foreach($relatedMovies as $rel)
-                        <a href="{{ route('movies.show', $rel->slug) }}" style="display: flex; gap: 0.75rem; align-items: center; text-decoration: none; padding: 0.5rem; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='var(--bg-hover)'" onmouseout="this.style.background='transparent'">
-                            <div style="width: 80px; height: 50px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: #000;">
+                        <a href="{{ route('movies.show', $rel->slug) }}" class="upnext-item">
+                            <div style="width: 84px; height: 52px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: #000;">
                                 <img loading="lazy" decoding="async" src="{{ $rel->banner_url }}" alt="{{ $rel->title }}" style="width: 100%; height: 100%; object-fit: cover;">
                             </div>
                             <div style="flex-grow: 1; min-width: 0;">
                                 <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                                     {{ $rel->title }}
                                 </div>
-                                <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">
+                                <div style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;" class="tabular-nums">
                                     <span>{{ $rel->duration_string }}</span>
-                                    <span>•</span>
-                                    <span style="color: var(--accent); font-weight: 700;">★ {{ $rel->rating }}</span>
+                                    <span>&bull;</span>
+                                    <span style="color: var(--gold-500); font-weight: 700; display: inline-flex; align-items: center; gap: 2px;"><x-icon name="star" :size="11" /> {{ $rel->rating }}</span>
                                 </div>
                             </div>
                         </a>
@@ -165,13 +171,44 @@
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         const toggleLightsBtn = document.getElementById('toggleLightsBtn');
+        const favoriteMovieBtn = document.getElementById('favoriteMovieBtn');
+        const shareMovieBtn = document.getElementById('shareMovieBtn');
         let lightsOff = false;
 
         if (toggleLightsBtn) {
             toggleLightsBtn.addEventListener('click', () => {
                 lightsOff = !lightsOff;
                 document.body.classList.toggle('lights-off', lightsOff);
-                toggleLightsBtn.textContent = lightsOff ? '☀️ Uripna Lampu' : '💡 Mode Bioskop (Peteng)';
+                toggleLightsBtn.setAttribute('aria-pressed', lightsOff ? 'true' : 'false');
+                const label = toggleLightsBtn.querySelector('span');
+                if (label) {
+                    label.textContent = lightsOff ? 'Uripna Lampu' : 'Mode Bioskop (Peteng)';
+                }
+            });
+        }
+
+        if (favoriteMovieBtn) {
+            favoriteMovieBtn.addEventListener('click', () => {
+                const saved = favoriteMovieBtn.getAttribute('aria-pressed') !== 'true';
+                favoriteMovieBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+                const label = favoriteMovieBtn.querySelector('span');
+                if (label) {
+                    label.textContent = saved ? 'Tersimpen Favorit' : 'Simpen Favorit';
+                }
+                if (window.showSinemaToast) {
+                    window.showSinemaToast(saved ? 'Film disimpen ning Dhaptar Favorit.' : 'Film dibusak saka Dhaptar Favorit.');
+                }
+            });
+        }
+
+        if (shareMovieBtn) {
+            shareMovieBtn.addEventListener('click', () => {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(window.location.href).catch(() => {});
+                }
+                if (window.showSinemaToast) {
+                    window.showSinemaToast('Tautan film kasil disalin.');
+                }
             });
         }
     });

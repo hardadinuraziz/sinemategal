@@ -7,19 +7,19 @@
     <title>@yield('title', 'Sinema Tegal') - Platform Streaming Film & Nada Khas Tegalan</title>
     <meta name="description" content="Platform streaming film lokal khas Tegal, dokumenter tradisi Sintren, komedi ngapak, wayang cepak Ki Enthus, dan tembang pantura legendaris.">
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: Editorial Display Serif + Clean UI Sans + Tabular Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
     
-    <!-- Apply saved Winamp-style skin before first paint -->
+    <!-- Apply saved skin before first paint (defaults to Editorial Dark Cinema) -->
     <script>
         (function () {
             try {
-                var savedSkin = localStorage.getItem('sinema_tegal_skin') || 'aero';
+                var savedSkin = localStorage.getItem('sinema_tegal_skin') || 'cinema-classic';
                 document.documentElement.dataset.skin = savedSkin;
             } catch (e) {
-                document.documentElement.dataset.skin = 'aero';
+                document.documentElement.dataset.skin = 'cinema-classic';
             }
         })();
     </script>
@@ -29,6 +29,7 @@
     @yield('styles')
 </head>
 <body>
+    <a href="#mainContent" class="skip-to-content">Lewati ke konten utama</a>
     <!-- Frutiger Aero Ambient World (GPU-Composited Fixed Layer for 60fps Scroll) -->
     <div class="frutiger-aero-scene" aria-hidden="true">
         <div class="aero-sun-rays"></div>
@@ -117,31 +118,31 @@
             </a>
 
             <!-- Navigation Links -->
-            <nav>
+            <nav aria-label="Navigasi utama">
                 <ul class="nav-links">
                     <li>
-                        <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" aria-label="Home" title="Home">
-                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="sidebar-nav-label">Home</span>
+                        <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" aria-label="Beranda" title="Beranda">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="sidebar-nav-label">Beranda</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('movies.index') }}" class="nav-link {{ request()->routeIs('movies.*') ? 'active' : '' }}" aria-label="Movies" title="Movies">
-                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg><span class="sidebar-nav-label">Movies</span>
+                        <a href="{{ route('movies.index') }}" class="nav-link {{ request()->routeIs('movies.*') ? 'active' : '' }}" aria-label="Sinema" title="Sinema">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg><span class="sidebar-nav-label">Sinema</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('music.index') }}" class="nav-link {{ request()->routeIs('music.*') ? 'active' : '' }}" aria-label="Music" title="Music">
-                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="sidebar-nav-label">Music</span>
+                        <a href="{{ route('music.index') }}" class="nav-link {{ request()->routeIs('music.*') ? 'active' : '' }}" aria-label="Musik" title="Musik">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="sidebar-nav-label">Musik</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('subscriptions.index') }}" class="nav-link {{ request()->routeIs('subscriptions.*') ? 'active' : '' }}" aria-label="Discover" title="Discover">
-                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 7l2 4-4 2 2-6z"/></svg><span class="sidebar-nav-label">Discover</span>
+                        <a href="{{ route('subscriptions.index') }}" class="nav-link {{ request()->routeIs('subscriptions.*') ? 'active' : '' }}" aria-label="VIP Sebayu" title="VIP Sebayu">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M4 15 2 6l5 4 5-6 5 6 5-4-2 9Z"/></svg><span class="sidebar-nav-label">VIP</span>
                         </a>
                     </li>
                     <li>
-                        <a href="{{ route('tickets.mine') }}" class="nav-link {{ request()->routeIs('tickets.*') ? 'active' : '' }}" aria-label="Library" title="Library">
-                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8"/></svg><span class="sidebar-nav-label">Library</span>
+                        <a href="{{ route('tickets.mine') }}" class="nav-link {{ request()->routeIs('tickets.*') ? 'active' : '' }}" aria-label="Tiket Saya" title="Tiket Saya">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span class="sidebar-nav-label">Tiket</span>
                         </a>
                     </li>
                 </ul>
@@ -154,12 +155,12 @@
                     <a href="{{ route('wallet.index') }}" class="user-wallet-badge" title="Saldo Dompet Bahari" aria-label="Saldo Dompet Bahari">
                         <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 9h18M16 15h2"/><path d="M6 5V3h12v2"/></svg>
                         <span style="color: var(--text-muted); font-size: 0.75rem;">Saldo:</span>
-                        <span>Rp {{ number_format(Auth::user()->wallet_balance, 0, ',', '.') }}</span>
+                        <span class="tabular-nums">Rp {{ number_format(Auth::user()->wallet_balance, 0, ',', '.') }}</span>
                     </a>
 
                     <!-- User Profile Dropdown Pill -->
                     <div class="user-menu-pill">
-                        <img decoding="async" src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' }}" alt="Avatar" class="user-avatar">
+                        <img decoding="async" src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' }}" alt="Avatar {{ Auth::user()->name }}" class="user-avatar">
                         <span style="font-weight: 600; color: var(--text-main);">{{ Str::limit(Auth::user()->name, 14) }}</span>
                         @if(Auth::user()->hasVipAccess())
                             <span class="badge badge-vip" style="padding: 1px 5px; font-size: 0.6rem;">VIP</span>
@@ -178,12 +179,12 @@
 
                 <!-- Mobile Hamburger Toggle Button -->
                 <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-label="Buka Menu Navigasi" aria-expanded="false">
-                    <svg class="hamburger-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="hamburger-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <line x1="3" y1="12" x2="21" y2="12"></line>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
                         <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
-                    <svg class="close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <svg class="close-icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
@@ -200,41 +201,41 @@
                 <img decoding="async" src="/images/logo.svg" alt="Sinema Tegal" style="height: 48px; width: auto; object-fit: contain;">
                 <span class="brand-badge">Platform Budaya</span>
             </div>
-            <nav class="mobile-nav-links">
+            <nav class="mobile-nav-links" aria-label="Navigasi seluler">
                 <a href="{{ route('home') }}" class="mobile-nav-link {{ request()->routeIs('home') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                            <span>Home</span>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>Beranda</span>
                 </a>
                 <a href="{{ route('movies.index') }}" class="mobile-nav-link {{ request()->routeIs('movies.*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
-                    <span>Movies</span>
+                    <x-icon name="film" :size="18" />
+                    <span>Sinema</span>
                 </a>
                 <a href="{{ route('music.index') }}" class="mobile-nav-link {{ request()->routeIs('music.*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
-                    <span>Music</span>
+                    <x-icon name="music" :size="18" />
+                    <span>Musik</span>
                 </a>
                 <a href="{{ route('subscriptions.index') }}" class="mobile-nav-link {{ request()->routeIs('subscriptions.*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                    <span>Discover</span>
+                    <x-icon name="crown" :size="18" />
+                    <span>VIP Sebayu</span>
                 </a>
                 <a href="{{ route('tickets.mine') }}" class="mobile-nav-link {{ request()->routeIs('tickets.*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"></path><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
-                    <span>Library</span>
+                    <x-icon name="ticket" :size="18" />
+                    <span>Tiket Saya</span>
                 </a>
                 @auth
                 <a href="{{ route('wallet.index') }}" class="mobile-nav-link {{ request()->routeIs('wallet.*') ? 'active' : '' }}">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
                     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
                         <span>Dompet Bahari</span>
-                        <span style="font-weight: 700; color: var(--green-700);">Rp {{ number_format(Auth::user()->wallet_balance, 0, ',', '.') }}</span>
+                        <span class="tabular-nums" style="font-weight: 700; color: var(--accent-emerald);">Rp {{ number_format(Auth::user()->wallet_balance, 0, ',', '.') }}</span>
                     </div>
                 </a>
                 @endauth
                 <button type="button" class="mobile-nav-link" data-open-skin-browser style="width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer;">
-                    <span style="font-size: 1.05rem;">🎨</span>
+                    <x-icon name="palette" :size="18" />
                     <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-                        <span>Winamp Skin / Tema</span>
-                        <span class="active-skin-label" style="font-size: 0.72rem; opacity: 0.9;">Frutiger Aero</span>
+                        <span>Tema Tampilan</span>
+                        <span class="active-skin-label" style="font-size: 0.72rem; opacity: 0.9;">Cinema Film</span>
                     </div>
                 </button>
             </nav>
@@ -242,7 +243,7 @@
             <div class="mobile-nav-footer">
                 @auth
                     <div class="mobile-user-profile">
-                        <img decoding="async" src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' }}" alt="Avatar" class="user-avatar" style="width: 38px; height: 38px;">
+                        <img decoding="async" src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100' }}" alt="Avatar {{ Auth::user()->name }}" class="user-avatar" style="width: 38px; height: 38px;">
                         <div style="flex: 1; min-width: 0;">
                             <div style="font-weight: 700; color: var(--text-main); font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ Auth::user()->name }}</div>
                             <div style="font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ Auth::user()->email }}</div>
@@ -268,91 +269,96 @@
     </div>
 
     <!-- Flash Messages -->
-    <div class="container">
+    <div class="container" aria-live="polite">
         @if(session('success'))
-            <div class="flash-message flash-success">
-                <span>✅</span>
+            <div class="flash-message flash-success" role="status">
+                <x-icon name="check-circle" :size="18" />
                 <span>{{ session('success') }}</span>
             </div>
         @endif
         @if(session('error'))
-            <div class="flash-message flash-error">
-                <span>⚠️</span>
+            <div class="flash-message flash-error" role="alert">
+                <x-icon name="alert-triangle" :size="18" />
                 <span>{{ session('error') }}</span>
             </div>
         @endif
         @if(session('warning'))
-            <div class="flash-message flash-warning">
-                <span>💡</span>
+            <div class="flash-message flash-warning" role="status">
+                <x-icon name="info" :size="18" />
                 <span>{{ session('warning') }}</span>
+            </div>
+        @endif
+        @if(session('info'))
+            <div class="flash-message flash-warning" role="status">
+                <x-icon name="info" :size="18" />
+                <span>{{ session('info') }}</span>
             </div>
         @endif
     </div>
 
     <!-- Main Content -->
-    <main style="flex-grow: 1;">
-        <!-- Top Winamp-Style Brand Header Banner -->
-        <div class="container winamp-top-brand-bar" style="padding-top: 1rem; padding-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+    <main id="mainContent" style="flex-grow: 1;">
+        <!-- Top Brand Header Bar -->
+        <div class="container winamp-top-brand-bar" style="padding-top: 1rem; padding-bottom: 0.35rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
             <a href="{{ route('home') }}" style="display: inline-flex; align-items: center;">
-                <img decoding="async" src="/images/logo.svg" alt="Bahari Pantura - Sinema Tegal" style="height: clamp(54px, 7vw, 76px); width: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));">
+                <img decoding="async" src="/images/logo.svg" alt="Bahari Pantura - Sinema Tegal" style="height: clamp(50px, 6vw, 68px); width: auto; object-fit: contain;">
             </a>
-            <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
-                <button type="button" class="btn btn-secondary btn-sm winamp-skin-trigger" data-open-skin-browser style="font-size: 0.75rem; padding: 0.35rem 0.85rem; display: inline-flex; align-items: center; gap: 0.4rem;">
-                    <span>🎨</span>
-                    <span>Skin: <strong class="active-skin-label">Frutiger Aero</strong></span>
+            <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm winamp-skin-trigger" data-open-skin-browser style="font-size: 0.78rem; padding: 0.4rem 0.9rem; display: inline-flex; align-items: center; gap: 0.45rem;">
+                    <x-icon name="palette" :size="15" />
+                    <span>Tema: <strong class="active-skin-label">Cinema Film</strong></span>
                 </button>
-                <span class="badge badge-vip" style="font-size: 0.72rem; padding: 0.35rem 0.85rem;">⚡ STREAMING FILM & NADA PANTURA</span>
             </div>
         </div>
         @yield('content')
     </main>
 
-    <!-- Minimalist Cultural Footer (Halobun Style) -->
-    <footer style="background: #ffffff; border-top: 1px solid var(--border-subtle); padding: 3.5rem 0 2rem; margin-top: 4rem;">
+    <!-- Editorial Cultural Footer -->
+    <footer class="site-footer">
         <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2.5rem; margin-bottom: 2.5rem;">
+            <div class="site-footer-grid">
                 <div>
                     <div style="margin-bottom: 0.85rem;">
                         <a href="{{ route('home') }}" style="display: inline-block;">
-                            <img decoding="async" src="/images/logo.svg" alt="Sinema Tegal" style="height: 58px; width: auto; object-fit: contain;">
+                            <img decoding="async" src="/images/logo.svg" alt="Sinema Tegal" style="height: 52px; width: auto; object-fit: contain;">
                         </a>
                     </div>
-                    <p style="color: var(--text-dim); font-size: 0.88rem; line-height: 1.6;">
+                    <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.65; max-width: 34ch;">
                         Platform digital nguri-uri kabudayan Tegal: Tari Mistik Sintren Muarareja, Dokumenter Ki Enthus Susmono, Drama Komedi Ngapak, sarta tembang Pantura legendaris.
                     </p>
                 </div>
                 <div>
-                    <h4 style="font-size: 0.92rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Kategori Budaya</h4>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; color: var(--text-muted);">
-                        <li><a href="{{ route('movies.index', ['category' => 'tradisi-mistik-sintren']) }}" style="color: var(--text-muted);">Kesenian Tari Sintren</a></li>
-                        <li><a href="{{ route('movies.index', ['category' => 'wayang-cepak-ki-enthus']) }}" style="color: var(--text-muted);">Wayang Cepak Ki Enthus</a></li>
-                        <li><a href="{{ route('movies.index', ['category' => 'komedi-drama-ngapak']) }}" style="color: var(--text-muted);">Sinema Komedi Ngapak</a></li>
-                        <li><a href="{{ route('movies.index', ['category' => 'sejarah-budaya-bahari']) }}" style="color: var(--text-muted);">Babad Ki Gede Sebayu</a></li>
+                    <h4 class="footer-heading">Kategori Budaya</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ route('movies.index', ['category' => 'tradisi-mistik-sintren']) }}">Kesenian Tari Sintren</a></li>
+                        <li><a href="{{ route('movies.index', ['category' => 'wayang-cepak-ki-enthus']) }}">Wayang Cepak Ki Enthus</a></li>
+                        <li><a href="{{ route('movies.index', ['category' => 'komedi-drama-ngapak']) }}">Sinema Komedi Ngapak</a></li>
+                        <li><a href="{{ route('movies.index', ['category' => 'sejarah-budaya-bahari']) }}">Babad Ki Gede Sebayu</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 style="font-size: 0.92rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Layanan & Fitur</h4>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.88rem; color: var(--text-muted);">
-                        <li><a href="{{ route('subscriptions.index') }}" style="color: var(--text-muted);">Paket Langganan VIP Wasgitel</a></li>
-                        <li><a href="{{ route('movies.index', ['access' => 'ticket']) }}" style="color: var(--text-muted);">Bioskop Tiket Premiere</a></li>
-                        <li><a href="{{ route('music.index') }}" style="color: var(--text-muted);">Arsip Nada Tegalan Pantura</a></li>
-                        <li><a href="{{ route('wallet.index') }}" style="color: var(--text-muted);">Dompet Bahari Digital</a></li>
+                    <h4 class="footer-heading">Layanan &amp; Fitur</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ route('subscriptions.index') }}">Paket Langganan VIP Wasgitel</a></li>
+                        <li><a href="{{ route('movies.index', ['access' => 'ticket']) }}">Bioskop Tiket Premiere</a></li>
+                        <li><a href="{{ route('music.index') }}">Arsip Nada Tegalan Pantura</a></li>
+                        <li><a href="{{ route('wallet.index') }}">Dompet Bahari Digital</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h4 style="font-size: 0.92rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em;">Filosofi Tegal</h4>
-                    <div style="background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.25rem;">
-                        <div style="font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.35rem;">
+                    <h4 class="footer-heading">Filosofi Tegal</h4>
+                    <div class="footer-quote-card">
+                        <div class="footer-quote-title">
                             "Wasgitel: Wangi, Sepet, Legi, tur Kentel."
                         </div>
-                        <div style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;">
+                        <div class="footer-quote-body">
                             Karakter khas wong Tegal: ceplas-ceplos nanging tulus, guyub rukun sinambi ngeteh poci tanah liat.
                         </div>
                     </div>
                 </div>
             </div>
-            <div style="text-align: center; border-top: 1px solid var(--border-color); padding-top: 1.5rem; font-size: 0.82rem; color: var(--text-muted);">
-                © 2026 Sinema Tegal • Platform Streaming & Pelestarian Budaya Bahari
+            <div class="site-footer-bottom">
+                &copy; 2026 Sinema Tegal &bull; Platform Streaming &amp; Pelestarian Budaya Bahari
             </div>
         </div>
     </footer>
@@ -396,8 +402,8 @@
 
             <!-- Right: Extra Actions & Volume -->
             <div class="player-extras">
-                <button type="button" class="btn btn-secondary btn-sm" data-open-skin-browser title="Ganti Skin Winamp" style="font-size: 0.75rem; padding: 0.25rem 0.55rem;">
-                    🎨
+                <button type="button" class="btn btn-secondary btn-sm" data-open-skin-browser title="Ganti Tema Tampilan" aria-label="Ganti Tema Tampilan" style="font-size: 0.75rem; padding: 0.3rem 0.55rem; display: inline-flex; align-items: center;">
+                    <x-icon name="palette" :size="15" />
                 </button>
                 <button type="button" id="playlistToggleBtn" class="btn btn-secondary btn-sm playlist-toggle-btn" aria-expanded="false" aria-controls="rightPlaylistPanel">
                     Koleksi Musik
@@ -406,8 +412,8 @@
                     Lirik
                 </button>
                 <div class="volume-container">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                    <input type="range" id="playerVolume" class="volume-slider" min="0" max="100" value="80">
+                    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <input type="range" id="playerVolume" class="volume-slider" min="0" max="100" value="80" aria-label="Volume audio">
                 </div>
             </div>
         </div>
@@ -497,10 +503,10 @@
     <div id="lyricsDrawer" class="lyrics-drawer">
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
             <div>
-                <h4 id="lyricsTitle" style="font-size: 1rem; color: #fff;">Lirik Tembang</h4>
-                <div style="font-size: 0.75rem; color: var(--gold-400);">Dialek Asli Tegal & Terjemahan</div>
+                <h4 id="lyricsTitle" style="font-size: 1rem; color: var(--text-main);">Lirik Tembang</h4>
+                <div style="font-size: 0.75rem; color: var(--gold-500);">Dialek Asli Tegal &amp; Terjemahan</div>
             </div>
-            <button id="closeLyricsBtn" style="background: transparent; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;">✕</button>
+            <button type="button" id="closeLyricsBtn" aria-label="Tutup panel lirik" style="background: transparent; border: none; color: var(--text-muted); font-size: 1.25rem; cursor: pointer;">✕</button>
         </div>
         <div id="lyricsContent" class="lyrics-content">
             Pilih lagu dhisit nggo ndeleng lirik lan maknane.
@@ -510,24 +516,25 @@
     <!-- Global Paywall & VIP Modal (For Audio/Movies) -->
     <div id="paywallModal" class="modal-backdrop">
         <div class="modal-box">
-            <button class="modal-close">✕</button>
+            <button type="button" class="modal-close" aria-label="Tutup">✕</button>
             <div style="text-align: center;">
-                <div style="width: 60px; height: 60px; border-radius: 50%; background: rgba(245, 158, 11, 0.15); border: 2px solid var(--gold-500); color: var(--gold-400); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 1rem;">
-                    🔒
+                <div class="paywall-modal-emblem">
+                    <x-icon name="lock" :size="24" />
                 </div>
-                <h3 style="font-size: 1.4rem; color: #fff; margin-bottom: 0.5rem;">Konten Eksklusif VIP Sebayu</h3>
+                <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Konten Eksklusif VIP Sebayu</h3>
                 <p id="paywallMessage" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
                     Konten kiye kusus kanggone Anggota Langganan VIP Dulur Wasgitel.
                 </p>
-                <div style="background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem; color: #cbd5e1;">
-                    <div style="font-weight: 700; color: var(--gold-400); margin-bottom: 0.35rem;">Keuntungan VIP:</div>
-                    <div>✓ Bebas nonton kabeh film & arsip wayang cepak langka</div>
-                    <div>✓ Audio kualitas dhuwur (Hi-Fi 320kbps) tanpa wates</div>
-                    <div>✓ Diskon tuku tiket film premiere bioskop rakyat</div>
+                <div style="background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem; color: var(--text-body);">
+                    <div style="font-weight: 700; color: var(--gold-500); margin-bottom: 0.35rem;">Keuntungan VIP:</div>
+                    <div>&#10003; Bebas nonton kabeh film &amp; arsip wayang cepak langka</div>
+                    <div>&#10003; Audio kualitas dhuwur (Hi-Fi 320kbps) tanpa wates</div>
+                    <div>&#10003; Diskon tuku tiket film premiere bioskop rakyat</div>
                 </div>
                 <div style="display: flex; gap: 0.75rem;">
                     <a href="{{ route('subscriptions.index') }}" class="btn btn-primary" style="flex: 1;">
-                        👑 Langganan Saiki (Mulai Rp 29.000)
+                        <x-icon name="crown" :size="16" />
+                        <span>Langganan Saiki (Mulai Rp 29.000)</span>
                     </a>
                 </div>
             </div>
@@ -646,45 +653,48 @@
             }
 
             // ==========================================================================
-            // Hover-to-Play Video Trailer on Movie Poster Cards (Lazy Loaded for 60fps Scroll)
+            // Hover-to-Play Video Trailer on Movie Poster Cards (Honors Reduced Motion)
             // ==========================================================================
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let activePlayingWrap = null;
 
-            document.querySelectorAll('.movie-card').forEach(card => {
-                const wrap = card.querySelector('.movie-poster-wrap');
-                if (!wrap) return;
-                const trailerUrl = wrap.dataset.trailer;
-                if (!trailerUrl) return;
+            if (!prefersReducedMotion) {
+                document.querySelectorAll('.movie-card').forEach(card => {
+                    const wrap = card.querySelector('.movie-poster-wrap');
+                    if (!wrap) return;
+                    const trailerUrl = wrap.dataset.trailer;
+                    if (!trailerUrl) return;
 
-                card.addEventListener('mouseenter', () => {
-                    if (activePlayingWrap && activePlayingWrap !== wrap) {
-                        stopPosterVideo(activePlayingWrap);
-                    }
-                    let video = wrap.querySelector('.movie-card-video');
-                    if (!video) {
-                        video = document.createElement('video');
-                        video.className = 'movie-card-video';
-                        video.muted = true;
-                        video.defaultMuted = true;
-                        video.playsInline = true;
-                        video.loop = true;
-                        video.setAttribute('muted', '');
-                        video.setAttribute('playsinline', '');
-                        video.setAttribute('webkit-playsinline', '');
-                        video.preload = 'none';
-                        video.src = trailerUrl;
-                        wrap.insertBefore(video, wrap.firstChild);
-                    }
-                    wrap.classList.add('is-playing-video');
-                    activePlayingWrap = wrap;
+                    card.addEventListener('mouseenter', () => {
+                        if (activePlayingWrap && activePlayingWrap !== wrap) {
+                            stopPosterVideo(activePlayingWrap);
+                        }
+                        let video = wrap.querySelector('.movie-card-video');
+                        if (!video) {
+                            video = document.createElement('video');
+                            video.className = 'movie-card-video';
+                            video.muted = true;
+                            video.defaultMuted = true;
+                            video.playsInline = true;
+                            video.loop = true;
+                            video.setAttribute('muted', '');
+                            video.setAttribute('playsinline', '');
+                            video.setAttribute('webkit-playsinline', '');
+                            video.preload = 'none';
+                            video.src = trailerUrl;
+                            wrap.insertBefore(video, wrap.firstChild);
+                        }
+                        wrap.classList.add('is-playing-video');
+                        activePlayingWrap = wrap;
 
-                    video.play().catch(() => {});
+                        video.play().catch(() => {});
+                    });
+
+                    card.addEventListener('mouseleave', () => {
+                        stopPosterVideo(wrap);
+                    });
                 });
-
-                card.addEventListener('mouseleave', () => {
-                    stopPosterVideo(wrap);
-                });
-            });
+            }
 
             function stopPosterVideo(wrap) {
                 if (!wrap) return;
@@ -701,12 +711,38 @@
         });
     </script>
     <script>
-        // Frutiger Aero click splash: water ripple + mini bubbles at pointer position
+        // Non-intrusive accessible toast helper (replaces blocking alert() dialogs)
+        window.showSinemaToast = function(message) {
+            let region = document.getElementById('sinemaToastRegion');
+            if (!region) {
+                region = document.createElement('div');
+                region.id = 'sinemaToastRegion';
+                region.className = 'sinema-toast-region';
+                region.setAttribute('aria-live', 'polite');
+                region.setAttribute('role', 'status');
+                document.body.appendChild(region);
+            }
+            const toast = document.createElement('div');
+            toast.className = 'sinema-toast';
+            toast.textContent = message;
+            region.appendChild(toast);
+            requestAnimationFrame(() => toast.classList.add('is-visible'));
+            setTimeout(() => {
+                toast.classList.remove('is-visible');
+                setTimeout(() => toast.remove(), 220);
+            }, 3000);
+        };
+    </script>
+    <script>
+        // Frutiger Aero click splash: scoped strictly to the Frutiger Aero skin
         (() => {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 return;
             }
             document.addEventListener('pointerdown', (event) => {
+                if (document.documentElement.dataset.skin !== 'aero') {
+                    return;
+                }
                 const splash = document.createElement('span');
                 splash.className = 'aero-click-splash';
                 splash.style.left = `${event.clientX}px`;
@@ -724,19 +760,27 @@
     </script>
     <!-- Winamp-Style Skin / Theme Browser Modal -->
     <div id="skinBrowserModal" class="modal-overlay" aria-hidden="true">
-        <div class="modal-dialog winamp-skin-dialog" style="max-width: 560px; padding: 1.5rem;">
+        <div class="modal-dialog winamp-skin-dialog" role="dialog" aria-modal="true" aria-labelledby="skinModalHeading" style="max-width: 560px; padding: 1.5rem;">
             <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle);">
                 <div style="display: flex; align-items: center; gap: 0.6rem;">
                     <img decoding="async" src="/images/logo-icon.svg" alt="" style="width: 28px; height: 28px;">
                     <div>
-                        <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800;">Winamp Skin Browser</h3>
-                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Pilih tema tampilan Sinema Tegal secara instan</p>
+                        <h3 id="skinModalHeading" style="margin: 0; font-size: 1.05rem; font-weight: 800;">Tema &amp; Skin Browser</h3>
+                        <p style="margin: 0; font-size: 0.75rem; color: var(--text-muted);">Pilih tampilan Sinema Tegal secara instan</p>
                     </div>
                 </div>
                 <button type="button" id="closeSkinBrowserBtn" class="modal-close" aria-label="Tutup">✕</button>
             </div>
 
             <div class="skin-grid">
+                <button type="button" class="skin-option-card" data-skin-choice="cinema-classic">
+                    <span class="skin-swatch" style="background: linear-gradient(135deg, #18181b 0%, #09090b 60%, #c81e1e 100%);"></span>
+                    <div class="skin-meta">
+                        <strong>Cinema Film (Editorial)</strong>
+                        <small>Obsidian Sinematik, Emas Teh Poci &amp; Batik Tegal</small>
+                    </div>
+                </button>
+
                 <button type="button" class="skin-option-card" data-skin-choice="aero">
                     <span class="skin-swatch" style="background: linear-gradient(135deg, #38bdf8 0%, #0284c7 50%, #10b981 100%);"></span>
                     <div class="skin-meta">
@@ -769,13 +813,6 @@
                     </div>
                 </button>
 
-                <button type="button" class="skin-option-card" data-skin-choice="cinema-classic">
-                    <span class="skin-swatch" style="background: linear-gradient(135deg, #18181b 0%, #0b0b0d 60%, #dc2626 100%);"></span>
-                    <div class="skin-meta">
-                        <strong>Cinema Film (Original)</strong>
-                        <small>Gelap Sinematik, Merah Crimson &amp; Batik Tegal</small>
-                    </div>
-                </button>
                 <button type="button" class="skin-option-card" data-skin-choice="winamp-silver">
                     <span class="skin-swatch" style="background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 48%, #102b5c 52%, #2563eb 100%);"></span>
                     <div class="skin-meta">
@@ -783,11 +820,12 @@
                         <small>Brushed Silver Chrome, Royal Blue LCD &amp; LED Biru</small>
                     </div>
                 </button>
+
                 <button type="button" class="skin-option-card" data-skin-choice="hantu-indonesia">
                     <span class="skin-swatch" style="background: radial-gradient(circle at 72% 28%, #e2e8f0 0%, #10b981 26%, #0b141a 60%, #05070b 100%);"></span>
                     <div class="skin-meta">
                         <strong>Hantu Indonesia</strong>
-                        <small>Mistis Nusantara, Pocong, Kuntilanak &amp; Animasi Melayang</small>
+                        <small>Mistis Nusantara, Pocong &amp; Animasi Melayang</small>
                     </div>
                 </button>
             </div>
@@ -799,11 +837,11 @@
         (() => {
             const SKIN_KEY = 'sinema_tegal_skin';
             const SKIN_LABELS = {
+                'cinema-classic': 'Cinema Film',
                 'aero': 'Frutiger Aero',
                 'winamp-classic': 'Winamp Classic',
                 'winamp-bento': 'Winamp Bento',
                 'cyber-synth': 'Cyber Synthwave',
-                'cinema-classic': 'Cinema Film (Original)',
                 'winamp-silver': 'Winamp Silver Blue',
                 'hantu-indonesia': 'Hantu Indonesia'
             };
@@ -812,7 +850,7 @@
             const closeBtn = document.getElementById('closeSkinBrowserBtn');
 
             const applySkin = (skinName) => {
-                const skin = SKIN_LABELS[skinName] ? skinName : 'aero';
+                const skin = SKIN_LABELS[skinName] ? skinName : 'cinema-classic';
                 document.documentElement.dataset.skin = skin;
                 try {
                     localStorage.setItem(SKIN_KEY, skin);
@@ -822,12 +860,14 @@
                     el.textContent = SKIN_LABELS[skin];
                 });
                 document.querySelectorAll('.skin-option-card').forEach((btn) => {
-                    btn.classList.toggle('is-selected', btn.dataset.skinChoice === skin);
+                    const selected = btn.dataset.skinChoice === skin;
+                    btn.classList.toggle('is-selected', selected);
+                    btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
                 });
             };
 
             window.setSinemaSkin = applySkin;
-            applySkin(document.documentElement.dataset.skin || 'aero');
+            applySkin(document.documentElement.dataset.skin || 'cinema-classic');
 
             const openModal = () => {
                 if (!modal) return;
