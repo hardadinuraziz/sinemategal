@@ -32,30 +32,6 @@
             </button>
         </form>
 
-        <!-- Quick 1-Click Demo Profiles -->
-        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
-            <div style="font-size: 0.8rem; color: var(--gold-400); font-weight: 700; margin-bottom: 0.6rem; text-align: center;">
-                ☕ Uji Akun Demo (1-Klik Tanpa Ngetik Password):
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 0.5rem;">
-                @php
-                    $demoUsers = \App\Models\User::take(4)->get();
-                @endphp
-                @foreach($demoUsers as $du)
-                    <a href="{{ route('demo.switch', $du->id) }}" class="btn btn-secondary btn-sm" style="justify-content: flex-start; text-align: left; padding: 0.5rem 0.75rem;">
-                        <span>👤</span>
-                        <div style="flex-grow: 1;">
-                            <div style="font-weight: 700; color: var(--text-main); font-size: 0.82rem;">{{ $du->name }}</div>
-                            <div style="font-size: 0.72rem; color: var(--text-dim);">
-                                {{ $du->email }} • {{ $du->role }} @if($du->hasVipAccess()) (VIP Aktif) @endif
-                            </div>
-                        </div>
-                        <span style="color: var(--gold-400); font-size: 0.75rem;">Mlebu →</span>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-
         <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
             Durung duwe akun? 
             <a href="{{ route('register') }}" style="color: var(--gold-400); font-weight: 700;">Daftar Akun Anyar</a>
