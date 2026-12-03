@@ -65,6 +65,11 @@
                 </a>
             </div>
         </div>
+        @if($featuredMovie->poster_url)
+            <a href="{{ route('movies.show', $featuredMovie->slug) }}" class="hero-poster-showcase" aria-label="Poster {{ $featuredMovie->title }}">
+                <img src="{{ $featuredMovie->poster_url }}" alt="{{ $featuredMovie->title }}">
+            </a>
+        @endif
     </section>
     @endif
 
