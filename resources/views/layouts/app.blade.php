@@ -597,7 +597,7 @@
     </div>
 
     <!-- Scripts (Root Relative) -->
-    <script src="/js/audio-player.js"></script>
+    <script src="/js/audio-player.js?v={{ filemtime(public_path('js/audio-player.js')) }}"></script>
     <script>
         // Global Video Trailer Modal Controller (Supports YouTube & Local MP4)
         window.openTrailerModal = function(title, trailerUrl, movieUrl) {
