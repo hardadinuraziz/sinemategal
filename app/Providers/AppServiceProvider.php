@@ -57,7 +57,7 @@ class AppServiceProvider extends ServiceProvider
                 $playlists = Schema::hasTable('playlists')
                     && Schema::hasTable('playlist_tracks')
                     && Schema::hasTable('tracks')
-                        ? Playlist::with('tracks')->whereIn('title', ['Tembang Dolanan', 'Musik Jawa'])->get()->keyBy('title')
+                        ? Playlist::with('tracks')->whereIn('title', ['Tembang Dolanan', 'Musik Jawa', 'Lagu Populer'])->get()->keyBy('title')
                         : collect();
             } catch (\Throwable) {
                 $playlists = collect();
@@ -66,6 +66,7 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'tembangDolananPlaylist' => $playlists->get('Tembang Dolanan'),
                 'musikJawaPlaylist' => $playlists->get('Musik Jawa'),
+                'laguPopulerPlaylist' => $playlists->get('Lagu Populer'),
             ]);
         });
     }

@@ -78,24 +78,21 @@
     let index = playlistQueue.findIndex(track => Number(track.id) === targetId);
 
     if (index === -1) {
-      const dolananTracks = Array.from(document.querySelectorAll('.tembang-dolanan-track[data-track-id]'))
-        .map(button => ({ id: Number(button.dataset.trackId) }))
-        .filter(track => Number.isFinite(track.id));
-      const dolananIndex = dolananTracks.findIndex(track => track.id === targetId);
-      if (dolananIndex !== -1) {
-        playlistQueue = dolananTracks;
-        index = dolananIndex;
-      }
-    }
-
-    if (index === -1) {
-      const jawaTracks = Array.from(document.querySelectorAll('.musik-jawa-track[data-track-id]'))
-        .map(button => ({ id: Number(button.dataset.trackId) }))
-        .filter(track => Number.isFinite(track.id));
-      const jawaIndex = jawaTracks.findIndex(track => track.id === targetId);
-      if (jawaIndex !== -1) {
-        playlistQueue = jawaTracks;
-        index = jawaIndex;
+      const playlistSelectors = [
+        '.tembang-dolanan-track[data-track-id]',
+        '.musik-jawa-track[data-track-id]',
+        '.lagu-populer-track[data-track-id]'
+      ];
+      for (const selector of playlistSelectors) {
+        const groupTracks = Array.from(document.querySelectorAll(selector))
+          .map(button => ({ id: Number(button.dataset.trackId) }))
+          .filter(track => Number.isFinite(track.id));
+        const groupIndex = groupTracks.findIndex(track => track.id === targetId);
+        if (groupIndex !== -1) {
+          playlistQueue = groupTracks;
+          index = groupIndex;
+          break;
+        }
       }
     }
 
@@ -170,7 +167,7 @@
     }
 
     // Highlight track card in current DOM if any
-    document.querySelectorAll('.track-card, .tembang-dolanan-track, .musik-jawa-track').forEach(el => {
+    document.querySelectorAll('.track-card, .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track').forEach(el => {
       if (el.dataset.trackId == track.id) {
         el.classList.add('is-playing');
       } else {
