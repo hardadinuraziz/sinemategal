@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Providers\AppServiceProvider;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
@@ -87,5 +88,32 @@ class ExampleTest extends TestCase
         $topupResponse->assertRedirect(route('payments.checkout', $topupOrder->order_id));
         $this->actingAs($user)->post(route('payments.simulate-paid', $topupOrder->order_id))
             ->assertRedirect(route('wallet.index'));
+    }
+
+    public function test_local_host_does_not_force_https_links_even_in_production_env(): void
+    {
+        $originalHost = $_SERVER['HTTP_HOST'] ?? null;
+        $originalEnv = $this->app['env'];
+
+        try {
+            $this->app['env'] = 'production';
+            $_SERVER['HTTP_HOST'] = '127.0.0.1:8000';
+            Config::set('app.url', 'http://127.0.0.1:8000');
+
+            URL::forceScheme('http');
+            (new AppServiceProvider($this->app))->boot();
+
+            $response = $this->get('http://127.0.0.1:8000/');
+            $response->assertStatus(200);
+            $response->assertSee('http://127.0.0.1:8000/movies', false);
+            $response->assertDontSee('https://127.0.0.1:8000/movies', false);
+        } finally {
+            if ($originalHost === null) {
+                unset($_SERVER['HTTP_HOST']);
+            } else {
+                $_SERVER['HTTP_HOST'] = $originalHost;
+            }
+            $this->app['env'] = $originalEnv;
+        }
     }
 }

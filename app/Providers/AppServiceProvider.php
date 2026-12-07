@@ -44,9 +44,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if ($this->app->environment('production') ||
-            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ||
-            (isset($_SERVER['HTTP_HOST']) && (str_contains($_SERVER['HTTP_HOST'], 'railway.app') || str_contains($_SERVER['HTTP_HOST'], 'vercel.app')))) {
+        if ($this->shouldForceHttps()) {
             URL::forceScheme('https');
         }
 
@@ -69,6 +67,26 @@ class AppServiceProvider extends ServiceProvider
                 'laguPopulerPlaylist' => $playlists->get('Lagu Populer'),
             ]);
         });
+    }
+
+    protected function shouldForceHttps(): bool
+    {
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        $hostname = strtolower(explode(':', $host)[0]);
+
+        if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+            return true;
+        }
+
+        if (in_array($hostname, ['localhost', '127.0.0.1', '::1', ''], true)) {
+            return false;
+        }
+
+        if (str_contains($host, 'railway.app') || str_contains($host, 'vercel.app')) {
+            return true;
+        }
+
+        return $this->app->environment('production') && str_starts_with((string) config('app.url'), 'https://');
     }
 
     /**
