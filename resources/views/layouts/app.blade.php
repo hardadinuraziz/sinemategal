@@ -359,7 +359,7 @@
 
     <!-- Persistent Bottom Audio Player (Spotify / YouTube Music) -->
     <div id="bottomPlayer" class="bottom-player is-hidden" role="region" aria-label="Pemutar musik">
-        <div class="player-inner is-hidden">
+        <div class="player-inner">
             <!-- Left: Current Playing Info -->
             <div class="player-track-info">
                 <img decoding="async" id="playerThumb" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100" alt="Track Cover" class="player-thumb">
@@ -410,9 +410,6 @@
                     <input type="range" id="playerVolume" class="volume-slider" min="0" max="100" value="80">
                 </div>
             </div>
-        </div>
-        <div id="youtubePlayerContainer" class="youtube-player-container" hidden>
-            <iframe id="youtubePlayerFrame" title="Pemutar musik eksternal" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <section id="rightPlaylistPanel" class="right-playlist-panel" aria-label="Koleksi musik">
           <section class="right-playlist-collection" aria-labelledby="tembangDolananTitle">

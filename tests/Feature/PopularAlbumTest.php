@@ -23,6 +23,9 @@ class PopularAlbumTest extends TestCase
         $response->assertSee('Mbak Billie');
         $response->assertSee('Timeless');
         $response->assertSee('Animals');
+        $response->assertSee('<div class="player-inner">', false);
+        $response->assertDontSee('youtubePlayerContainer', false);
+        $response->assertDontSee('player-inner is-hidden', false);
     }
 
     public function test_lagu_populer_playlist_and_track_playback_api_return_youtube_embeds(): void
