@@ -5,6 +5,7 @@
 (function () {
   const STORAGE_KEY = 'sinema_tegal_audio_state';
   const audio = new Audio();
+  audio.volume = 0.8;
   window.SinemaAudio = audio;
 
   let playlistQueue = [];
@@ -12,8 +13,10 @@
   let currentTrackData = null;
   let isDraggingSeek = false;
   let activeYoutubeVideoId = null;
+  let pendingYoutubeAutoplay = false;
   let ytPlayer = null;
-  let ytApiPromise = null;
+  let ytApiLoadPromise = null;
+  let ytPlayerReadyPromise = null;
   let ytProgressTimer = null;
 
   // DOM Elements
@@ -60,65 +63,16 @@
     return null;
   }
 
-  function ensureYoutubePlayer(videoId, autoplay) {
-    if (!ytApiPromise) {
-      ytApiPromise = new Promise((resolve) => {
-        const host = document.createElement('div');
-        host.id = 'sinemaYoutubeAudioHost';
-        host.setAttribute('aria-hidden', 'true');
-        host.style.cssText = 'position:fixed;left:-9999px;bottom:0;width:1px;height:1px;opacity:0.01;pointer-events:none;overflow:hidden;';
-        const target = document.createElement('div');
-        target.id = 'sinemaYoutubeAudioTarget';
-        host.appendChild(target);
-        document.body.appendChild(host);
-
-        const createPlayer = () => {
-          ytPlayer = new window.YT.Player(target, {
-            width: '1',
-            height: '1',
-            videoId,
-            playerVars: {
-              autoplay: autoplay ? 1 : 0,
-              controls: 0,
-              playsinline: 1,
-              rel: 0
-            },
-            events: {
-              onReady: () => {
-                ytPlayer.setVolume(Math.round((audio.volume ?? 0.8) * 100));
-                if (autoplay) {
-                  ytPlayer.playVideo();
-                }
-                resolve(ytPlayer);
-              },
-              onStateChange: (event) => {
-                if (!activeYoutubeVideoId || !window.YT?.PlayerState) return;
-                if (event.data === window.YT.PlayerState.PLAYING) {
-                  updatePlayIcon(true);
-                  startYoutubeProgressLoop();
-                  saveState(true);
-                } else if (event.data === window.YT.PlayerState.PAUSED) {
-                  updatePlayIcon(false);
-                  stopYoutubeProgressLoop();
-                  saveState(false);
-                } else if (event.data === window.YT.PlayerState.ENDED) {
-                  stopYoutubeProgressLoop();
-                  playNextInQueue();
-                }
-              }
-            }
-          });
-        };
-
-        if (window.YT && window.YT.Player) {
-          createPlayer();
-          return;
-        }
-
+  function loadYoutubeIframeApi() {
+    if (window.YT && window.YT.Player) {
+      return Promise.resolve(window.YT);
+    }
+    if (!ytApiLoadPromise) {
+      ytApiLoadPromise = new Promise((resolve) => {
         const prevReady = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {
           if (typeof prevReady === 'function') prevReady();
-          createPlayer();
+          resolve(window.YT);
         };
 
         if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
@@ -129,7 +83,98 @@
         }
       });
     }
-    return ytApiPromise;
+    return ytApiLoadPromise;
+  }
+
+  function applyYoutubeVolume(player) {
+    if (!player) return;
+    if (typeof player.unMute === 'function') {
+      player.unMute();
+    }
+    if (typeof player.setVolume === 'function') {
+      const vol = Number.isFinite(audio.volume) ? audio.volume : 0.8;
+      player.setVolume(Math.round(Math.max(0, Math.min(1, vol)) * 100));
+    }
+  }
+
+  async function ensureYoutubePlayer(initialVideoId, autoplay) {
+    if (!ytPlayerReadyPromise) {
+      ytPlayerReadyPromise = (async () => {
+        const YT = await loadYoutubeIframeApi();
+        let host = document.getElementById('sinemaYoutubeAudioHost');
+        if (!host) {
+          host = document.createElement('div');
+          host.id = 'sinemaYoutubeAudioHost';
+          host.setAttribute('aria-hidden', 'true');
+          // Keep inside viewport (200x200 behind UI) so browsers do not throttle/mute offscreen audio
+          host.style.cssText = 'position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:0.001;pointer-events:none;z-index:-1;overflow:hidden;';
+          const target = document.createElement('div');
+          target.id = 'sinemaYoutubeAudioTarget';
+          host.appendChild(target);
+          document.body.appendChild(host);
+        }
+
+        const targetEl = document.getElementById('sinemaYoutubeAudioTarget');
+        return new Promise((resolve) => {
+          ytPlayer = new YT.Player(targetEl, {
+            width: '200',
+            height: '200',
+            videoId: initialVideoId,
+            playerVars: {
+              autoplay: autoplay ? 1 : 0,
+              controls: 0,
+              disablekb: 1,
+              enablejsapi: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              origin: window.location.origin,
+              playsinline: 1,
+              rel: 0
+            },
+            events: {
+              onReady: (event) => {
+                const iframe = event.target?.getIframe?.();
+                if (iframe) {
+                  iframe.setAttribute('allow', 'autoplay; encrypted-media');
+                }
+                applyYoutubeVolume(event.target);
+                if (pendingYoutubeAutoplay && activeYoutubeVideoId) {
+                  event.target.playVideo();
+                }
+                resolve(event.target);
+              },
+              onStateChange: (event) => {
+                if (!activeYoutubeVideoId || !window.YT?.PlayerState) return;
+                if (event.data === window.YT.PlayerState.PLAYING) {
+                  applyYoutubeVolume(event.target);
+                  updatePlayIcon(true);
+                  startYoutubeProgressLoop();
+                  saveState(true);
+                } else if (event.data === window.YT.PlayerState.PAUSED) {
+                  updatePlayIcon(false);
+                  stopYoutubeProgressLoop();
+                  saveState(false);
+                } else if (event.data === window.YT.PlayerState.CUED && pendingYoutubeAutoplay) {
+                  applyYoutubeVolume(event.target);
+                  event.target.playVideo();
+                } else if (event.data === window.YT.PlayerState.ENDED) {
+                  stopYoutubeProgressLoop();
+                  playNextInQueue();
+                }
+              },
+              onError: (event) => {
+                console.warn('YouTube audio player error code:', event.data, 'videoId:', activeYoutubeVideoId);
+                stopYoutubeProgressLoop();
+                updatePlayIcon(false);
+                saveState(false);
+              }
+            }
+          });
+        });
+      })();
+    }
+    return ytPlayerReadyPromise;
   }
 
   function startYoutubeProgressLoop() {
@@ -155,7 +200,10 @@
   }
 
   async function playYoutubeAudioOnly(videoId, autoplay = true) {
+    const isFirstInit = !ytPlayerReadyPromise;
     activeYoutubeVideoId = videoId;
+    pendingYoutubeAutoplay = autoplay;
+
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -168,15 +216,25 @@
 
     const player = await ensureYoutubePlayer(videoId, autoplay);
     if (activeYoutubeVideoId !== videoId) return;
-    if (typeof player.setVolume === 'function') {
-      player.setVolume(Math.round((audio.volume ?? 0.8) * 100));
-    }
-    if (autoplay && typeof player.loadVideoById === 'function') {
-      player.loadVideoById(videoId);
+
+    applyYoutubeVolume(player);
+
+    // Avoid double-loading the initial video on first player creation
+    const currentVideoUrl = typeof player.getVideoUrl === 'function' ? player.getVideoUrl() : '';
+    const alreadyLoadedInitial = isFirstInit && currentVideoUrl.includes(videoId);
+
+    if (autoplay) {
+      if (alreadyLoadedInitial) {
+        if (typeof player.playVideo === 'function') player.playVideo();
+      } else if (typeof player.loadVideoById === 'function') {
+        player.loadVideoById(videoId);
+      }
       updatePlayIcon(true);
       saveState(true);
-    } else if (!autoplay && typeof player.cueVideoById === 'function') {
-      player.cueVideoById(videoId);
+    } else {
+      if (!alreadyLoadedInitial && typeof player.cueVideoById === 'function') {
+        player.cueVideoById(videoId);
+      }
       updatePlayIcon(false);
       saveState(false);
     }
@@ -184,6 +242,7 @@
 
   function stopYoutubeAudioOnly() {
     activeYoutubeVideoId = null;
+    pendingYoutubeAutoplay = false;
     stopYoutubeProgressLoop();
     if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') {
       ytPlayer.pauseVideo();
@@ -251,9 +310,9 @@
         if (state.track) {
           syncQueueForTrack(state.track.id);
           setTrackUI(state.track);
-          if (state.volume !== undefined) {
-            audio.volume = state.volume;
-            if (volumeSlider) volumeSlider.value = state.volume * 100;
+          if (state.volume !== undefined && Number.isFinite(Number(state.volume))) {
+            audio.volume = Math.max(0, Math.min(1, Number(state.volume)));
+            if (volumeSlider) volumeSlider.value = audio.volume * 100;
           }
           const ytId = extractYoutubeVideoId(state.track.audio_url);
           if (ytId) {
@@ -396,11 +455,13 @@
 
   // Audio Event Listeners
   audio.addEventListener('play', () => {
+    if (activeYoutubeVideoId) return;
     updatePlayIcon(true);
     saveState(true);
   });
 
   audio.addEventListener('pause', () => {
+    if (activeYoutubeVideoId) return;
     updatePlayIcon(false);
     saveState(false);
   });
@@ -428,8 +489,11 @@
       if (activeYoutubeVideoId && ytPlayer && window.YT?.PlayerState) {
         const state = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
         if (state === window.YT.PlayerState.PLAYING) {
+          pendingYoutubeAutoplay = false;
           ytPlayer.pauseVideo();
         } else {
+          pendingYoutubeAutoplay = true;
+          applyYoutubeVolume(ytPlayer);
           ytPlayer.playVideo();
         }
         return;
@@ -489,8 +553,8 @@
     volumeSlider.addEventListener('input', (e) => {
       const vol = e.target.value / 100;
       audio.volume = vol;
-      if (ytPlayer && typeof ytPlayer.setVolume === 'function') {
-        ytPlayer.setVolume(Math.round(vol * 100));
+      if (ytPlayer) {
+        applyYoutubeVolume(ytPlayer);
       }
       saveState();
     });
@@ -524,8 +588,11 @@
     });
   });
 
-  // Init
+  // Init & pre-warm YouTube IFrame API so clicks preserve user activation
   document.addEventListener('DOMContentLoaded', () => {
+    if (document.querySelector('.lagu-populer-track, .ajeng-febria-track, .track-card')) {
+      loadYoutubeIframeApi();
+    }
     restoreState();
   });
 })();
