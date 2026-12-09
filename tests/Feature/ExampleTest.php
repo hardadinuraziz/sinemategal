@@ -21,7 +21,22 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Sinema Tegal');
+        $response->assertSee('Mlebu Akun Sinema Tegal');
+        $response->assertSee('Ora Lagu Jowo Yo Ora Kepenak');
+        $response->assertSee('/images/logo.svg', false);
+        $response->assertSee('auth-split-left', false);
+        $response->assertSee('auth-split-right', false);
+    }
+
+    public function test_authenticated_user_sees_home_dashboard_on_root(): void
+    {
+        $user = User::where('role', 'user')->firstOrFail();
+
+        $response = $this->actingAs($user)->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('Sintren: Tembang Asmara Muarareja');
+        $response->assertDontSee('auth-split-shell', false);
     }
 
     public function test_serverless_sqlite_fallback_recovers_when_primary_db_is_unreachable(): void
@@ -38,7 +53,8 @@ class ExampleTest extends TestCase
         $this->assertSame('sqlite', config('database.default'));
         $this->assertSame('/tmp/database.sqlite', config('database.connections.sqlite.database'));
 
-        $response = $this->get('/');
+        $user = User::firstOrFail();
+        $response = $this->actingAs($user)->get('/');
         $response->assertStatus(200);
         $response->assertSee('Sintren: Tembang Asmara Muarareja');
     }
@@ -103,7 +119,7 @@ class ExampleTest extends TestCase
             URL::forceScheme('http');
             (new AppServiceProvider($this->app))->boot();
 
-            $response = $this->get('http://127.0.0.1:8000/');
+            $response = $this->get('http://127.0.0.1:8000/movies');
             $response->assertStatus(200);
             $response->assertSee('http://127.0.0.1:8000/movies', false);
             $response->assertDontSee('https://127.0.0.1:8000/movies', false);

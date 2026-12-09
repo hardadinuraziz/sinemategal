@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="/css/app.css?v={{ filemtime(public_path('css/app.css')) }}">
     @yield('styles')
 </head>
-<body>
+<body class="@yield('body_class')">
     <!-- Frutiger Aero Ambient World (GPU-Composited Fixed Layer for 60fps Scroll) -->
     <div class="frutiger-aero-scene" aria-hidden="true">
         <div class="aero-sun-rays"></div>
@@ -104,6 +104,7 @@
         <svg class="aero-wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70 Q180 30 360 70 T720 70 T1080 70 T1440 70 V120 H0 Z"/></svg>
     </div>
 
+    @unless(View::hasSection('hide_app_chrome'))
     <!-- Navigation Header (Minimalist Modern) -->
     <header class="site-navbar">
         <div class="container nav-container">
@@ -268,6 +269,7 @@
     </div>
 
     <!-- Flash Messages -->
+    @endunless
     <div class="container">
         @if(session('success'))
             <div class="flash-message flash-success">
@@ -291,6 +293,7 @@
 
     <!-- Main Content -->
     <main style="flex-grow: 1;">
+        @unless(View::hasSection('hide_app_chrome'))
         <!-- Top Winamp-Style Brand Header Banner -->
         <div class="container winamp-top-brand-bar" style="padding-top: 1rem; padding-bottom: 0.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
             <a href="{{ route('home') }}" style="display: inline-flex; align-items: center;">
@@ -304,9 +307,11 @@
                 <span class="badge badge-vip" style="font-size: 0.72rem; padding: 0.35rem 0.85rem;">⚡ STREAMING FILM & NADA PANTURA</span>
             </div>
         </div>
+        @endunless
         @yield('content')
     </main>
 
+    @unless(View::hasSection('hide_app_chrome'))
     <!-- Minimalist Cultural Footer (Halobun Style) -->
     <footer style="background: #ffffff; border-top: 1px solid var(--border-subtle); padding: 3.5rem 0 2rem; margin-top: 4rem;">
         <div class="container">
@@ -614,6 +619,7 @@
             Pilih lagu dhisit nggo ndeleng lirik lan maknane.
         </div>
     </div>
+    @endunless
 
     <!-- Global Paywall & VIP Modal (For Audio/Movies) -->
     <div id="paywallModal" class="modal-backdrop">
