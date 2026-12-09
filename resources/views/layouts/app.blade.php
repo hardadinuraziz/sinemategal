@@ -524,6 +524,43 @@
                 <p class="playlist-empty">Koleksi Lagu Populer akan tampil setelah data playlist dimuat.</p>
             @endif
           </section>
+
+          <section class="right-playlist-collection" aria-labelledby="coverAjengFebriaTitle">
+            <div class="right-playlist-heading">
+                <div>
+                    <span class="right-playlist-eyebrow">ALBUM COVER</span>
+                    <h2 id="coverAjengFebriaTitle">Cover Ajeng Febria</h2>
+                    <p>Koleksi cover pilihan YouTube Music</p>
+                </div>
+                @if($coverAjengFebriaPlaylist)
+                    <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $coverAjengFebriaPlaylist->id }})" aria-label="Putar semua Cover Ajeng Febria">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                @endif
+            </div>
+
+            @if($coverAjengFebriaPlaylist && $coverAjengFebriaPlaylist->tracks->isNotEmpty())
+                <ol class="right-playlist-tracks">
+                    @foreach($coverAjengFebriaPlaylist->tracks as $index => $track)
+                        <li>
+                            <button type="button" class="ajeng-febria-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
+                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-copy">
+                                    <span class="playlist-track-title">{{ $track->title }}</span>
+                                    <span class="playlist-track-artist">{{ $track->artist }}</span>
+                                </span>
+                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="playlist-attribution">
+                    Diputar melalui sematan resmi YouTube Music.
+                </p>
+            @else
+                <p class="playlist-empty">Koleksi Cover Ajeng Febria akan tampil setelah data playlist dimuat.</p>
+            @endif
+          </section>
         </section>
     </div>
 

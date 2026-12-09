@@ -198,7 +198,8 @@
       const playlistSelectors = [
         '.tembang-dolanan-track[data-track-id]',
         '.musik-jawa-track[data-track-id]',
-        '.lagu-populer-track[data-track-id]'
+        '.lagu-populer-track[data-track-id]',
+        '.ajeng-febria-track[data-track-id]'
       ];
       for (const selector of playlistSelectors) {
         const groupTracks = Array.from(document.querySelectorAll(selector))
@@ -297,7 +298,7 @@
     }
 
     // Highlight track card in current DOM if any
-    document.querySelectorAll('.track-card, .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track').forEach(el => {
+    document.querySelectorAll('.track-card, .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track, .ajeng-febria-track').forEach(el => {
       if (el.dataset.trackId == track.id) {
         el.classList.add('is-playing');
       } else {

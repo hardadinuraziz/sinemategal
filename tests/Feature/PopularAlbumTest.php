@@ -47,4 +47,36 @@ class PopularAlbumTest extends TestCase
             ->assertJsonPath('track.title', 'Mbak Billie')
             ->assertJsonPath('track.audio_url', 'https://www.youtube.com/embed/DeCO1sct6GI');
     }
+
+    public function test_cover_ajeng_febria_album_is_seeded_and_playable(): void
+    {
+        $playlist = Playlist::with('tracks')->where('title', 'Cover Ajeng Febria')->first();
+
+        $this->assertNotNull($playlist);
+        $this->assertCount(8, $playlist->tracks);
+        $this->assertSame('Negoro Angin', $playlist->tracks->first()->title);
+        $this->assertSame('Emang Dasar', $playlist->tracks->last()->title);
+
+        $response = $this->get(route('music.index'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Cover Ajeng Febria');
+        $response->assertSee('Negoro Angin');
+        $response->assertSee('Pamit Rabi');
+        $response->assertSee('Emang Dasar');
+
+        $playlistResponse = $this->getJson(route('api.playlists.data', $playlist->id));
+
+        $playlistResponse->assertOk()
+            ->assertJsonCount(8, 'tracks')
+            ->assertJsonPath('playlist.title', 'Cover Ajeng Febria')
+            ->assertJsonPath('tracks.0.audio_url', 'https://www.youtube.com/embed/UclLu3ikuqI');
+
+        $firstTrack = $playlist->tracks->firstOrFail();
+        $this->postJson(route('api.tracks.play', $firstTrack->id))
+            ->assertOk()
+            ->assertJsonPath('allowed', true)
+            ->assertJsonPath('track.title', 'Negoro Angin')
+            ->assertJsonPath('track.audio_url', 'https://www.youtube.com/embed/UclLu3ikuqI');
+    }
 }

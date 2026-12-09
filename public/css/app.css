@@ -3636,14 +3636,16 @@ body > footer {
 
 .tembang-dolanan-track,
 .musik-jawa-track,
-.lagu-populer-track {
+.lagu-populer-track,
+.ajeng-febria-track {
   border-radius: 14px !important;
   transition: transform var(--aero-spring), background 0.18s ease !important;
 }
 
 .tembang-dolanan-track:hover,
 .musik-jawa-track:hover,
-.lagu-populer-track:hover {
+.lagu-populer-track:hover,
+.ajeng-febria-track:hover {
   background: var(--aero-gel-pill) !important;
   box-shadow: var(--neu-raised-xs) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
@@ -3652,7 +3654,8 @@ body > footer {
 
 .tembang-dolanan-track.is-playing,
 .musik-jawa-track.is-playing,
-.lagu-populer-track.is-playing {
+.lagu-populer-track.is-playing,
+.ajeng-febria-track.is-playing {
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.65), rgba(74, 222, 128, 0.65)) !important;
   box-shadow: var(--neu-inset-sm), inset 0 1.5px 2px rgba(255, 255, 255, 0.7) !important;
   border-color: #ffffff !important;
@@ -3688,7 +3691,7 @@ body > footer {
   .right-playlist-tracks {
     display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: .25rem; list-style: none; overflow: auto;
   }
-  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track {
+  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track, .ajeng-febria-track {
     display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .6rem;
     border: 1px solid transparent; background: transparent; color: inherit;
     text-align: left; cursor: pointer;
@@ -3720,7 +3723,7 @@ body > footer {
   .right-playlist-heading p { color: var(--text-muted); font-size: .67rem; }
   .playlist-play-all { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; }
   .right-playlist-tracks { display: flex; flex-direction: column; gap: .35rem; margin: 0; padding: .2rem; overflow: auto; list-style: none; }
-  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .5rem; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-main); text-align: left; }
+  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track, .ajeng-febria-track { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .5rem; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-main); text-align: left; }
   .right-playlist-collection + .right-playlist-collection { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .42); }
   .playlist-track-number, .playlist-track-duration { color: var(--text-muted); font-size: .65rem; }
   .playlist-track-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .15rem; }
