@@ -31,6 +31,8 @@ Route::post('/movies/{id}/buy-ticket', [MovieController::class, 'buyTicket'])->n
 // Musik / Nada Tegalan
 Route::get('/music', [MusicController::class, 'index'])->name('music.index');
 Route::get('/music/{slug}', [MusicController::class, 'show'])->name('music.show');
+Route::post('/player/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('player.tracks.play');
+Route::get('/player/playlists/{id}', [MusicController::class, 'getPlaylistData'])->name('player.playlists.data');
 Route::post('/api/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('api.tracks.play');
 Route::get('/api/playlists/{id}', [MusicController::class, 'getPlaylistData'])->name('api.playlists.data');
 

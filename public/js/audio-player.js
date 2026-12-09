@@ -18,6 +18,7 @@
   let ytApiLoadPromise = null;
   let ytPlayerReadyPromise = null;
   let ytProgressTimer = null;
+  let ytErrorSkipCount = 0;
 
   // DOM Elements
   const bottomPlayer = document.getElementById('bottomPlayer');
@@ -116,22 +117,27 @@
 
         const targetEl = document.getElementById('sinemaYoutubeAudioTarget');
         return new Promise((resolve) => {
+          const playerVars = {
+            autoplay: autoplay ? 1 : 0,
+            mute: 1,
+            controls: 0,
+            disablekb: 1,
+            enablejsapi: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            modestbranding: 1,
+            playsinline: 1,
+            rel: 0
+          };
+          if (window.location.protocol === 'https:') {
+            playerVars.origin = window.location.origin;
+          }
+
           ytPlayer = new YT.Player(targetEl, {
-            width: '200',
-            height: '200',
+            width: '240',
+            height: '180',
             videoId: initialVideoId,
-            playerVars: {
-              autoplay: autoplay ? 1 : 0,
-              controls: 0,
-              disablekb: 1,
-              enablejsapi: 1,
-              fs: 0,
-              iv_load_policy: 3,
-              modestbranding: 1,
-              origin: window.location.origin,
-              playsinline: 1,
-              rel: 0
-            },
+            playerVars,
             events: {
               onReady: (event) => {
                 const iframe = event.target?.getIframe?.();
@@ -147,6 +153,7 @@
               onStateChange: (event) => {
                 if (!activeYoutubeVideoId || !window.YT?.PlayerState) return;
                 if (event.data === window.YT.PlayerState.PLAYING) {
+                  ytErrorSkipCount = 0;
                   applyYoutubeVolume(event.target);
                   updatePlayIcon(true);
                   startYoutubeProgressLoop();
@@ -168,6 +175,13 @@
                 stopYoutubeProgressLoop();
                 updatePlayIcon(false);
                 saveState(false);
+                if (artistEl && (event.data === 101 || event.data === 150 || event.data === 153)) {
+                  artistEl.textContent = 'Embed dibatasi pemilik video (buka via HTTPS atau putar lagu berikutnya)';
+                }
+                if (pendingYoutubeAutoplay && playlistQueue.length > 1 && ytErrorSkipCount < playlistQueue.length - 1) {
+                  ytErrorSkipCount++;
+                  playNextInQueue();
+                }
               }
             }
           });
@@ -392,7 +406,7 @@
     try {
       syncQueueForTrack(trackId);
       const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-      const response = await fetch(`/api/tracks/${trackId}/play`, {
+      const response = await fetch(`/player/tracks/${trackId}/play`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -439,7 +453,8 @@
   // Play entire playlist
   window.playPlaylist = async function (playlistId) {
     try {
-      const res = await fetch(`/api/playlists/${playlistId}`);
+      ytErrorSkipCount = 0;
+      const res = await fetch(`/player/playlists/${playlistId}`);
       const data = await res.json();
       if (data.tracks && data.tracks.length > 0) {
         playlistQueue = data.tracks;
