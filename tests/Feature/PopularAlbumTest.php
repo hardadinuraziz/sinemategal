@@ -70,14 +70,14 @@ class PopularAlbumTest extends TestCase
         $playlistResponse->assertOk()
             ->assertJsonCount(8, 'tracks')
             ->assertJsonPath('playlist.title', 'Cover Ajeng Febria')
-            ->assertJsonPath('tracks.0.audio_url', 'https://www.youtube.com/embed/UclLu3ikuqI');
+            ->assertJsonPath('tracks.0.audio_url', 'https://www.youtube.com/embed/Bt_NcCkodfs');
 
         $firstTrack = $playlist->tracks->firstOrFail();
         $this->postJson(route('api.tracks.play', $firstTrack->id))
             ->assertOk()
             ->assertJsonPath('allowed', true)
             ->assertJsonPath('track.title', 'Negoro Angin')
-            ->assertJsonPath('track.audio_url', 'https://www.youtube.com/embed/UclLu3ikuqI');
+            ->assertJsonPath('track.audio_url', 'https://www.youtube.com/embed/Bt_NcCkodfs');
 
         $this->getJson(route('player.playlists.data', $playlist->id))
             ->assertOk()
