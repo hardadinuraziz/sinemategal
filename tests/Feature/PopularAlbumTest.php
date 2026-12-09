@@ -89,4 +89,35 @@ class PopularAlbumTest extends TestCase
             ->assertJsonPath('allowed', true)
             ->assertJsonPath('track.title', 'Negoro Angin');
     }
+
+    public function test_lagu_jawa_populer_album_is_seeded_and_playable(): void
+    {
+        $playlist = Playlist::with('tracks')->where('title', 'Lagu Jawa Populer')->first();
+
+        $this->assertNotNull($playlist);
+        $this->assertCount(15, $playlist->tracks);
+        $this->assertSame('Ojo Dibandingke', $playlist->tracks->first()->title);
+        $this->assertSame('Dadi Siji', $playlist->tracks->last()->title);
+
+        $response = $this->get(route('music.index'));
+
+        $response->assertStatus(200);
+        $response->assertSee('Lagu Jawa Populer');
+        $response->assertSee('Ojo Dibandingke');
+        $response->assertSee('Kartonyono Medot Janji');
+        $response->assertSee('Dadi Siji');
+
+        $this->getJson(route('player.playlists.data', $playlist->id))
+            ->assertOk()
+            ->assertJsonCount(15, 'tracks')
+            ->assertJsonPath('playlist.title', 'Lagu Jawa Populer')
+            ->assertJsonPath('tracks.0.audio_url', 'https://www.youtube.com/embed/muorcVCNOG0');
+
+        $firstTrack = $playlist->tracks->firstOrFail();
+        $this->postJson(route('player.tracks.play', $firstTrack->id))
+            ->assertOk()
+            ->assertJsonPath('allowed', true)
+            ->assertJsonPath('track.title', 'Ojo Dibandingke')
+            ->assertJsonPath('track.audio_url', 'https://www.youtube.com/embed/muorcVCNOG0');
+    }
 }
