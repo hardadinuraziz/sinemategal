@@ -1,9 +1,9 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Pusat Kelola Admin & Kurator - Sinema Tegal')
 
 @section('content')
-<div class="container" style="padding-top: 1.5rem; padding-bottom: 3rem;">
+<div class="container">
 
     @if(!$isAdmin)
         <!-- Access Gate for Non-Admin Testing -->
@@ -703,18 +703,18 @@
 
                     <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
                         <button type="button" onclick="closeEditMovieModal()" class="btn btn-secondary">Batal</button>
-                        <button type="submit" class="btn btn-primary">Simpan & Perbarui Video Film</button>
+                        <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan film...">Simpan &amp; Perbarui Video Film</button>
                     </div>
                 </form>
             </div>
         </div>
 
         <!-- ================= EDIT MODAL TRACK ================= -->
-        <div id="editTrackModal" class="modal-overlay">
+        <div id="editTrackModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="editTrackModalTitle">
             <div class="modal-dialog">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
-                    <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">Edit Data Tembang</h3>
-                    <button type="button" onclick="closeEditTrackModal()" style="background: none; border: none; font-size: 1.25rem; color: var(--text-dim); cursor: pointer;">✕</button>
+                    <h3 id="editTrackModalTitle" style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">Edit Data Tembang</h3>
+                    <button type="button" onclick="closeEditTrackModal()" aria-label="Tutup modal edit tembang" style="background: none; border: none; font-size: 1.25rem; color: var(--text-dim); cursor: pointer;">✕</button>
                 </div>
 
                 <form id="editTrackForm" method="POST">
@@ -751,7 +751,7 @@
 
                     <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
                         <button type="button" onclick="closeEditTrackModal()" class="btn btn-secondary">Batal</button>
-                        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                        <button type="submit" class="btn btn-primary" data-loading-text="Menyimpan tembang...">Simpan Perubahan</button>
                     </div>
                 </form>
             </div>
@@ -766,13 +766,20 @@
     function switchAdminTab(tabId) {
         document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
         document.querySelectorAll('.admin-tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.admin-nav-item[data-admin-tab]').forEach(nav => {
+            nav.classList.toggle('active', nav.getAttribute('data-admin-tab') === tabId);
+        });
 
         const targetContent = document.getElementById(tabId);
         const targetBtn = document.getElementById('btn-' + tabId);
 
         if (targetContent) targetContent.style.display = 'block';
         if (targetBtn) targetBtn.classList.add('active');
+        if (typeof window.closeAdminSidebar === 'function') {
+            window.closeAdminSidebar();
+        }
     }
+    window.switchAdminTab = switchAdminTab;
 
     function openEditMovieModal(movie) {
         document.getElementById('editMovieForm').action = '/admin/movies/' + movie.id;
