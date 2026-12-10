@@ -4,7 +4,23 @@
 
 @section('content')
 <div class="container home-dashboard">
-    <!-- Hero Banner (Cinematic Visual Marquee) -->
+    <!-- Streamax Quick Search Bar -->
+    <div class="streamax-search-bar">
+        <form method="GET" action="{{ route('movies.index') }}" class="streamax-search-form" role="search" aria-label="Pencarian cepat film">
+            <label for="homeQuickSearch" class="sr-only">Cari film, sutradara, atau lokasi</label>
+            <span class="streamax-search-icon" aria-hidden="true">
+                <x-icon name="search" :size="17" />
+            </span>
+            <input id="homeQuickSearch" type="search" name="q" class="streamax-search-input" placeholder="Cari film, wayang, sutradara, atau lokasi Tegal...">
+            <button type="submit" class="streamax-search-submit">Cari</button>
+        </form>
+        <a href="{{ route('music.index') }}" class="streamax-music-pill" title="Jelajahi katalog musik">
+            <x-icon name="music" :size="15" />
+            <span>Nada Pantura</span>
+        </a>
+    </div>
+
+    <!-- Hero Banner (Streamax Cinematic Marquee) -->
     @if($featuredMovie)
     <section class="hero-banner" style="background-image: url('{{ $featuredMovie->banner_url }}');">
         <div class="hero-overlay"></div>
@@ -32,39 +48,41 @@
                 <p class="hero-tagline">"{{ $featuredMovie->tagline }}"</p>
             @endif
 
-            <div class="hero-actions" style="margin-top: 1.35rem;">
+            <div class="hero-actions" style="margin-top: 1.25rem;">
                 @php
                     $user = Auth::user();
                     $accessCheck = $user ? $user->canAccessMovie($featuredMovie) : ['allowed' => ($featuredMovie->access_type === 'free')];
                 @endphp
 
                 @if($accessCheck['allowed'])
-                    <a href="{{ route('movies.watch', $featuredMovie->slug) }}" class="btn btn-primary btn-lg">
+                    <a href="{{ route('movies.watch', $featuredMovie->slug) }}" class="btn btn-primary btn-lg hero-primary-cta">
                         <x-icon name="play" :size="16" />
                         <span>Putar Film</span>
                     </a>
                 @elseif($featuredMovie->access_type === 'ticket')
-                    <a href="{{ route('movies.show', $featuredMovie->slug) }}" class="btn btn-crimson btn-lg">
+                    <a href="{{ route('movies.show', $featuredMovie->slug) }}" class="btn btn-crimson btn-lg hero-primary-cta">
                         <x-icon name="ticket" :size="17" />
                         <span>Beli Tiket ({{ $featuredMovie->formatted_price }})</span>
                     </a>
                 @else
-                    <a href="{{ route('subscriptions.index') }}" class="btn btn-primary btn-lg">
+                    <a href="{{ route('subscriptions.index') }}" class="btn btn-primary btn-lg hero-primary-cta">
                         <x-icon name="crown" :size="17" />
                         <span>Akses VIP Sebayu</span>
                     </a>
                 @endif
 
-                @if($featuredMovie->trailer_url)
-                    <button type="button" class="btn btn-secondary btn-lg" onclick="openTrailerModal('{{ addslashes($featuredMovie->title) }}', '{{ $featuredMovie->trailer_url }}', '{{ route('movies.show', $featuredMovie->slug) }}')">
-                        <x-icon name="play-circle" :size="18" />
-                        <span>Tonton Cuplikan</span>
-                    </button>
-                @endif
+                <div class="hero-actions-secondary">
+                    @if($featuredMovie->trailer_url)
+                        <button type="button" class="btn btn-secondary btn-lg" onclick="openTrailerModal('{{ addslashes($featuredMovie->title) }}', '{{ $featuredMovie->trailer_url }}', '{{ route('movies.show', $featuredMovie->slug) }}')">
+                            <x-icon name="play-circle" :size="17" />
+                            <span>Cuplikan</span>
+                        </button>
+                    @endif
 
-                <a href="{{ route('movies.show', $featuredMovie->slug) }}" class="btn btn-secondary btn-lg">
-                    Detail Sinema
-                </a>
+                    <a href="{{ route('movies.show', $featuredMovie->slug) }}" class="btn btn-secondary btn-lg">
+                        Detail
+                    </a>
+                </div>
             </div>
         </div>
         @if($featuredMovie->poster_url)

@@ -180,6 +180,13 @@
         <path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
         <line x1="2" y1="2" x2="22" y2="22" />
         @break
+    @case('search')
+        <circle cx="11" cy="11" r="7" />
+        <path d="m21 21-4.35-4.35" />
+        @break
+    @case('home')
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z" />
+        @break
     @default
         <circle cx="12" cy="12" r="9" />
 @endswitch

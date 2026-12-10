@@ -535,6 +535,30 @@
             Pilih lagu dhisit nggo ndeleng lirik lan maknane.
         </div>
     </div>
+
+    <!-- Streamax-Style Mobile Bottom Tab Navigation -->
+    <nav class="mobile-bottom-tabs" aria-label="Navigasi bawah seluler">
+        <a href="{{ route('home') }}" class="mobile-bottom-tab {{ request()->routeIs('home') ? 'is-active' : '' }}" @if(request()->routeIs('home')) aria-current="page" @endif>
+            <x-icon name="home" :size="20" />
+            <span>Beranda</span>
+        </a>
+        <a href="{{ route('movies.index') }}" class="mobile-bottom-tab {{ request()->routeIs('movies.*') ? 'is-active' : '' }}" @if(request()->routeIs('movies.*')) aria-current="page" @endif>
+            <x-icon name="film" :size="20" />
+            <span>Sinema</span>
+        </a>
+        <a href="{{ route('music.index') }}" class="mobile-bottom-tab {{ request()->routeIs('music.*') ? 'is-active' : '' }}" @if(request()->routeIs('music.*')) aria-current="page" @endif>
+            <x-icon name="music" :size="20" />
+            <span>Musik</span>
+        </a>
+        <a href="{{ route('subscriptions.index') }}" class="mobile-bottom-tab {{ request()->routeIs('subscriptions.*') ? 'is-active' : '' }}" @if(request()->routeIs('subscriptions.*')) aria-current="page" @endif>
+            <x-icon name="crown" :size="20" />
+            <span>VIP</span>
+        </a>
+        <a href="{{ route('tickets.mine') }}" class="mobile-bottom-tab {{ request()->routeIs('tickets.*') ? 'is-active' : '' }}" @if(request()->routeIs('tickets.*')) aria-current="page" @endif>
+            <x-icon name="ticket" :size="20" />
+            <span>Tiket</span>
+        </a>
+    </nav>
     @endunless
 
     <!-- Global Paywall & VIP Modal (For Audio/Movies) -->
