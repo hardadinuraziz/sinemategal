@@ -44,9 +44,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if ($this->app->environment('production') ||
-            (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') ||
-            (isset($_SERVER['HTTP_HOST']) && (str_contains($_SERVER['HTTP_HOST'], 'railway.app') || str_contains($_SERVER['HTTP_HOST'], 'vercel.app')))) {
+        if ($this->shouldForceHttps()) {
             URL::forceScheme('https');
         }
 
@@ -57,7 +55,7 @@ class AppServiceProvider extends ServiceProvider
                 $playlists = Schema::hasTable('playlists')
                     && Schema::hasTable('playlist_tracks')
                     && Schema::hasTable('tracks')
-                        ? Playlist::with('tracks')->whereIn('title', ['Tembang Dolanan', 'Musik Jawa'])->get()->keyBy('title')
+                        ? Playlist::with('tracks')->whereIn('title', ['Tembang Dolanan', 'Musik Jawa', 'Lagu Populer', 'Cover Ajeng Febria', 'Lagu Jawa Populer'])->get()->keyBy('title')
                         : collect();
             } catch (\Throwable) {
                 $playlists = collect();
@@ -66,8 +64,31 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'tembangDolananPlaylist' => $playlists->get('Tembang Dolanan'),
                 'musikJawaPlaylist' => $playlists->get('Musik Jawa'),
+                'laguPopulerPlaylist' => $playlists->get('Lagu Populer'),
+                'coverAjengFebriaPlaylist' => $playlists->get('Cover Ajeng Febria'),
+                'laguJawaPopulerPlaylist' => $playlists->get('Lagu Jawa Populer'),
             ]);
         });
+    }
+
+    protected function shouldForceHttps(): bool
+    {
+        $host = $_SERVER['HTTP_HOST'] ?? '';
+        $hostname = strtolower(explode(':', $host)[0]);
+
+        if (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https') {
+            return true;
+        }
+
+        if (in_array($hostname, ['localhost', '127.0.0.1', '::1', ''], true)) {
+            return false;
+        }
+
+        if (str_contains($host, 'railway.app') || str_contains($host, 'vercel.app')) {
+            return true;
+        }
+
+        return $this->app->environment('production') && str_starts_with((string) config('app.url'), 'https://');
     }
 
     /**

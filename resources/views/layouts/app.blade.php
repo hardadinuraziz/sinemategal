@@ -26,11 +26,12 @@
     <link rel="stylesheet" href="/css/app.css?v={{ filemtime(public_path('css/app.css')) }}">
     @yield('styles')
 </head>
-<body>
+<body class="@yield('body_class')">
     <a href="#mainContent" class="skip-to-content">Lewati ke konten utama</a>
     <!-- Editorial Cinema Subtle Batik Backdrop -->
     <div class="frutiger-aero-scene" aria-hidden="true"></div>
 
+    @unless(View::hasSection('hide_app_chrome'))
     <!-- Navigation Header (Minimalist Modern) -->
     <header class="site-navbar">
         <div class="container nav-container">
@@ -187,6 +188,7 @@
         </div>
     </div>
 
+    @endunless
     <!-- Flash Messages -->
     <div class="container" aria-live="polite">
         @if(session('success'))
@@ -217,15 +219,18 @@
 
     <!-- Main Content -->
     <main id="mainContent" style="flex-grow: 1;">
+        @unless(View::hasSection('hide_app_chrome'))
         <!-- Top Brand Header Bar -->
         <div class="container winamp-top-brand-bar" style="padding-top: 1rem; padding-bottom: 0.35rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
             <a href="{{ route('home') }}" style="display: inline-flex; align-items: center;">
                 <img decoding="async" src="/images/logo.svg" alt="Bahari Pantura - Sinema Tegal" style="height: clamp(50px, 6vw, 68px); width: auto; object-fit: contain;">
             </a>
         </div>
+        @endunless
         @yield('content')
     </main>
 
+    @unless(View::hasSection('hide_app_chrome'))
     <!-- Editorial Cultural Footer -->
     <footer class="site-footer">
         <div class="container">
@@ -278,7 +283,7 @@
 
     <!-- Persistent Bottom Audio Player (Spotify / YouTube Music) -->
     <div id="bottomPlayer" class="bottom-player is-hidden" role="region" aria-label="Pemutar musik">
-        <div class="player-inner is-hidden">
+        <div class="player-inner">
             <!-- Left: Current Playing Info -->
             <div class="player-track-info">
                 <img decoding="async" id="playerThumb" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100" alt="Track Cover" class="player-thumb">
@@ -326,9 +331,6 @@
                     <input type="range" id="playerVolume" class="volume-slider" min="0" max="100" value="80" aria-label="Volume audio">
                 </div>
             </div>
-        </div>
-        <div id="youtubePlayerContainer" class="youtube-player-container" hidden>
-            <iframe id="youtubePlayerFrame" title="Pemutar musik eksternal" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
         <section id="rightPlaylistPanel" class="right-playlist-panel" aria-label="Koleksi musik">
           <section class="right-playlist-collection" aria-labelledby="tembangDolananTitle">
@@ -406,6 +408,117 @@
                 <p class="playlist-empty">Koleksi Musik Jawa akan tampil setelah data playlist dimuat.</p>
             @endif
           </section>
+
+          <section class="right-playlist-collection" aria-labelledby="laguPopulerTitle">
+            <div class="right-playlist-heading">
+                <div>
+                    <span class="right-playlist-eyebrow">ALBUM PILIHAN</span>
+                    <h2 id="laguPopulerTitle">Lagu Populer</h2>
+                    <p>Koleksi hits pilihan YouTube Music</p>
+                </div>
+                @if($laguPopulerPlaylist)
+                    <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $laguPopulerPlaylist->id }})" aria-label="Putar semua Lagu Populer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                @endif
+            </div>
+
+            @if($laguPopulerPlaylist && $laguPopulerPlaylist->tracks->isNotEmpty())
+                <ol class="right-playlist-tracks">
+                    @foreach($laguPopulerPlaylist->tracks as $index => $track)
+                        <li>
+                            <button type="button" class="lagu-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
+                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-copy">
+                                    <span class="playlist-track-title">{{ $track->title }}</span>
+                                    <span class="playlist-track-artist">{{ $track->artist }}</span>
+                                </span>
+                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="playlist-attribution">
+                    Diputar melalui sematan resmi YouTube Music.
+                </p>
+            @else
+                <p class="playlist-empty">Koleksi Lagu Populer akan tampil setelah data playlist dimuat.</p>
+            @endif
+          </section>
+
+          <section class="right-playlist-collection" aria-labelledby="coverAjengFebriaTitle">
+            <div class="right-playlist-heading">
+                <div>
+                    <span class="right-playlist-eyebrow">ALBUM COVER</span>
+                    <h2 id="coverAjengFebriaTitle">Cover Ajeng Febria</h2>
+                    <p>Koleksi cover pilihan YouTube Music</p>
+                </div>
+                @if($coverAjengFebriaPlaylist)
+                    <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $coverAjengFebriaPlaylist->id }})" aria-label="Putar semua Cover Ajeng Febria">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                @endif
+            </div>
+
+            @if($coverAjengFebriaPlaylist && $coverAjengFebriaPlaylist->tracks->isNotEmpty())
+                <ol class="right-playlist-tracks">
+                    @foreach($coverAjengFebriaPlaylist->tracks as $index => $track)
+                        <li>
+                            <button type="button" class="ajeng-febria-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
+                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-copy">
+                                    <span class="playlist-track-title">{{ $track->title }}</span>
+                                    <span class="playlist-track-artist">{{ $track->artist }}</span>
+                                </span>
+                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="playlist-attribution">
+                    Diputar melalui sematan resmi YouTube Music.
+                </p>
+            @else
+                <p class="playlist-empty">Koleksi Cover Ajeng Febria akan tampil setelah data playlist dimuat.</p>
+            @endif
+          </section>
+
+          <section class="right-playlist-collection" aria-labelledby="laguJawaPopulerTitle">
+            <div class="right-playlist-heading">
+                <div>
+                    <span class="right-playlist-eyebrow">KOLEKSI HITS JAWA</span>
+                    <h2 id="laguJawaPopulerTitle">Lagu Jawa Populer</h2>
+                    <p>15 tembang Jawa pilihan YouTube Music</p>
+                </div>
+                @if($laguJawaPopulerPlaylist)
+                    <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $laguJawaPopulerPlaylist->id }})" aria-label="Putar semua Lagu Jawa Populer">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                    </button>
+                @endif
+            </div>
+
+            @if($laguJawaPopulerPlaylist && $laguJawaPopulerPlaylist->tracks->isNotEmpty())
+                <ol class="right-playlist-tracks">
+                    @foreach($laguJawaPopulerPlaylist->tracks as $index => $track)
+                        <li>
+                            <button type="button" class="lagu-jawa-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
+                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-copy">
+                                    <span class="playlist-track-title">{{ $track->title }}</span>
+                                    <span class="playlist-track-artist">{{ $track->artist }}</span>
+                                </span>
+                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                            </button>
+                        </li>
+                    @endforeach
+                </ol>
+                <p class="playlist-attribution">
+                    Diputar melalui sematan resmi YouTube Music.
+                </p>
+            @else
+                <p class="playlist-empty">Koleksi Lagu Jawa Populer akan tampil setelah data playlist dimuat.</p>
+            @endif
+          </section>
         </section>
     </div>
 
@@ -422,6 +535,7 @@
             Pilih lagu dhisit nggo ndeleng lirik lan maknane.
         </div>
     </div>
+    @endunless
 
     <!-- Global Paywall & VIP Modal (For Audio/Movies) -->
     <div id="paywallModal" class="modal-backdrop">
@@ -480,7 +594,7 @@
     </div>
 
     <!-- Scripts (Root Relative) -->
-    <script src="/js/audio-player.js"></script>
+    <script src="/js/audio-player.js?v={{ filemtime(public_path('js/audio-player.js')) }}"></script>
     <script>
         // Global Video Trailer Modal Controller (Supports YouTube & Local MP4)
         window.openTrailerModal = function(title, trailerUrl, movieUrl) {

@@ -2,15 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 
 class AuthController extends Controller
 {
     public function showLogin()
     {
+        if (Auth::check()) {
+            return redirect()->route('home');
+        }
+
         return view('auth.login');
     }
 
@@ -23,6 +27,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+
             return redirect()->intended('/')->with('success', 'Sugeng rawuh! Berhasil mlebu.');
         }
 
@@ -63,6 +68,7 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
         return redirect('/')->with('info', 'Sampeyan wis metu saka sistem. Matur suwun!');
     }
 
@@ -70,6 +76,7 @@ class AuthController extends Controller
     {
         $user = User::findOrFail($id);
         Auth::login($user);
-        return back()->with('success', "Ganti profil berhasil dadi: {$user->name} ({$user->role}" . ($user->hasVipAccess() ? ' | VIP Aktif' : ' | Reguler') . ')');
+
+        return back()->with('success', "Ganti profil berhasil dadi: {$user->name} ({$user->role}".($user->hasVipAccess() ? ' | VIP Aktif' : ' | Reguler').')');
     }
 }

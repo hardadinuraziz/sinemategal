@@ -442,5 +442,8 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $this->call(TembangDolananSeeder::class);
+        $this->call(PopularAlbumSeeder::class);
+        $this->call(AjengFebriaAlbumSeeder::class);
+        $this->call(LaguJawaPopulerAlbumSeeder::class);
     }
 }

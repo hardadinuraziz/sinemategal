@@ -1594,10 +1594,11 @@ p {
 }
 
 .player-thumb {
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   border-radius: var(--radius-sm);
   object-fit: cover;
+  flex-shrink: 0;
   box-shadow: var(--shadow-xs);
 }
 
@@ -2205,8 +2206,8 @@ p {
     gap: 0.55rem;
   }
   .player-thumb {
-    width: 38px;
-    height: 38px;
+    width: 54px;
+    height: 54px;
   }
   .player-track-title {
     font-size: 0.82rem;
@@ -2763,10 +2764,11 @@ html, body { background-color: var(--bg-main); color: var(--text-main); }
     content: 'SEDANG DIPUTAR'; display: block; position: absolute; top: 1.15rem; left: 1.1rem;
     color: var(--text-dim); font-size: .68rem; font-weight: 800; letter-spacing: .12em;
   }
-  .player-inner { width: 100%; padding-top: 1.45rem; flex-direction: column; align-items: stretch; gap: 1.25rem; }
-  .player-track-info { min-width: 0; gap: .75rem; }
-  .player-thumb { width: 56px; height: 56px; border-radius: 12px; }
-  .player-track-title { max-width: 168px; }
+  .player-inner { width: 100%; padding-top: 1.45rem; flex-direction: column; align-items: stretch; gap: 1rem; }
+  .player-track-info { min-width: 0; flex-wrap: wrap; gap: .65rem; }
+  .player-thumb { width: 100%; height: 148px; border-radius: 14px; object-fit: cover; flex-shrink: 0; }
+  .player-details { flex: 1 1 0; min-width: 0; }
+  .player-track-title { max-width: 100%; }
   .player-controls-wrap { width: 100%; max-width: none; }
   .player-extras { width: 100%; justify-content: space-between; }
   .lyrics-drawer { right: 316px; bottom: 1rem; width: min(340px, calc(100vw - 600px)); }
@@ -3155,16 +3157,49 @@ main, body > footer {
 .movie-detail-banner,
 .vip-cinematic-banner {
   position: relative;
-  background-color: #0284c7 !important;
+  background-color: #0284c7;
   background-image:
-    linear-gradient(125deg, rgba(14, 165, 233, 0.58) 0%, rgba(2, 132, 199, 0.42) 45%, rgba(16, 185, 129, 0.52) 100%),
-    url('/images/frutiger-aero-sky.jpg') !important;
+    linear-gradient(125deg, rgba(14, 165, 233, 0.45) 0%, rgba(2, 132, 199, 0.35) 45%, rgba(16, 185, 129, 0.45) 100%),
+    url('/images/frutiger-aero-sky.jpg');
   background-size: cover !important;
   background-position: center center !important;
   border: 2.5px solid rgba(255, 255, 255, 0.92) !important;
   box-shadow: var(--neu-raised-lg), inset 0 4px 12px rgba(255, 255, 255, 0.85) !important;
   border-radius: 26px !important;
   overflow: hidden;
+}
+
+.home-dashboard .hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.hero-poster-showcase {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
+  width: 210px;
+  aspect-ratio: 2 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+  background: #0f172a;
+}
+
+.hero-poster-showcase img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .hero-poster-showcase {
+    display: none;
+  }
 }
 
 /* Top Glossy Glass Reflection Arch inside Hero Banner */
@@ -3600,13 +3635,19 @@ body > footer {
 }
 
 .tembang-dolanan-track,
-.musik-jawa-track {
+.musik-jawa-track,
+.lagu-populer-track,
+.ajeng-febria-track,
+.lagu-jawa-populer-track {
   border-radius: 14px !important;
   transition: transform var(--aero-spring), background 0.18s ease !important;
 }
 
 .tembang-dolanan-track:hover,
-.musik-jawa-track:hover {
+.musik-jawa-track:hover,
+.lagu-populer-track:hover,
+.ajeng-febria-track:hover,
+.lagu-jawa-populer-track:hover {
   background: var(--aero-gel-pill) !important;
   box-shadow: var(--neu-raised-xs) !important;
   border-color: rgba(255, 255, 255, 0.85) !important;
@@ -3614,7 +3655,10 @@ body > footer {
 }
 
 .tembang-dolanan-track.is-playing,
-.musik-jawa-track.is-playing {
+.musik-jawa-track.is-playing,
+.lagu-populer-track.is-playing,
+.ajeng-febria-track.is-playing,
+.lagu-jawa-populer-track.is-playing {
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.65), rgba(74, 222, 128, 0.65)) !important;
   box-shadow: var(--neu-inset-sm), inset 0 1.5px 2px rgba(255, 255, 255, 0.7) !important;
   border-color: #ffffff !important;
@@ -3628,15 +3672,7 @@ body > footer {
   }
   .bottom-player.is-hidden { display: flex !important; }
   .bottom-player.is-hidden::before { display: none; }
-  .bottom-player .player-inner.is-hidden { display: none; }
   .bottom-player .player-inner { flex: 0 0 auto; }
-  .youtube-player-container {
-    width: 100%; margin-top: .8rem; overflow: hidden;
-    border: 1.5px solid rgba(255, 255, 255, .65); border-radius: 14px;
-    aspect-ratio: 16 / 9; box-shadow: var(--neu-inset-sm);
-  }
-  .youtube-player-container[hidden] { display: none; }
-  .youtube-player-container iframe { display: block; width: 100%; height: 100%; border: 0; }
   .playlist-toggle-btn { display: none !important; }
   .right-playlist-panel {
     display: flex; flex: 1 1 auto; flex-direction: column; width: 100%; min-height: 0;
@@ -3658,7 +3694,7 @@ body > footer {
   .right-playlist-tracks {
     display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: .25rem; list-style: none; overflow: auto;
   }
-  .tembang-dolanan-track, .musik-jawa-track {
+  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track, .ajeng-febria-track, .lagu-jawa-populer-track {
     display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .6rem;
     border: 1px solid transparent; background: transparent; color: inherit;
     text-align: left; cursor: pointer;
@@ -3684,16 +3720,13 @@ body > footer {
     border: 1.5px solid rgba(255, 255, 255, .78); border-radius: 18px;
     background: var(--neu-surface-grad); box-shadow: var(--neu-raised-lg);
   }
-  .youtube-player-container { width: 100%; margin: .5rem 0; overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 9; }
-  .youtube-player-container[hidden] { display: none; }
-  .youtube-player-container iframe { display: block; width: 100%; height: 100%; border: 0; }
   .right-playlist-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
   .right-playlist-eyebrow { color: #bbf7d0; font-size: .58rem; font-weight: 800; letter-spacing: .12em; }
   .right-playlist-heading h2 { color: var(--text-main); font-size: 1rem; font-weight: 800; }
   .right-playlist-heading p { color: var(--text-muted); font-size: .67rem; }
   .playlist-play-all { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; }
   .right-playlist-tracks { display: flex; flex-direction: column; gap: .35rem; margin: 0; padding: .2rem; overflow: auto; list-style: none; }
-  .tembang-dolanan-track, .musik-jawa-track { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .5rem; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-main); text-align: left; }
+  .tembang-dolanan-track, .musik-jawa-track, .lagu-populer-track, .ajeng-febria-track, .lagu-jawa-populer-track { display: flex; width: 100%; align-items: center; gap: .65rem; padding: .65rem .5rem; border: 1px solid transparent; border-radius: 10px; background: transparent; color: var(--text-main); text-align: left; }
   .right-playlist-collection + .right-playlist-collection { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, .42); }
   .playlist-track-number, .playlist-track-duration { color: var(--text-muted); font-size: .65rem; }
   .playlist-track-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: .15rem; }
@@ -4108,8 +4141,8 @@ body > footer {
   }
 
   .player-thumb {
-    width: 38px !important;
-    height: 38px !important;
+    width: 54px !important;
+    height: 54px !important;
     flex-shrink: 0;
   }
 
@@ -6467,5 +6500,79 @@ html, body {
 .culture-gallery-card {
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
+}
+
+/* Split Landing Login Layout (Left: Login Form, Right: Original Logo + Tagline) */
+body.auth-landing-page main {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+}
+
+.auth-split-container {
+  width: 100%;
+  max-width: 1120px;
+}
+
+.auth-split-shell {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.auth-split-left {
+  width: 100%;
+  max-width: 460px;
+  justify-self: center;
+}
+
+.auth-split-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.auth-showcase-logo {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 18px 34px rgba(15, 23, 42, 0.35));
+}
+
+.auth-showcase-tagline {
+  margin-top: 1.35rem;
+  display: inline-block;
+  padding: 0.65rem 1.45rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+@media (max-width: 860px) {
+  .auth-split-shell {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .auth-split-right {
+    padding: 0.75rem 0.25rem;
+  }
 }
 
