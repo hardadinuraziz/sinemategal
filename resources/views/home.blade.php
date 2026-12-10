@@ -278,7 +278,7 @@
         <div class="grid-tracks">
             @foreach($featuredTracks as $track)
                 <div class="track-card" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playTrackById({{ $track->id }});}">
-                    <div class="track-cover-wrap">
+                    <div class="track-cover-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
                         <img loading="lazy" decoding="async" src="{{ $track->cover_url }}" alt="{{ $track->title }}" class="track-cover">
                         <div class="track-play-hover" aria-hidden="true">
                             <x-icon name="play" :size="16" />

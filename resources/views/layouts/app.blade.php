@@ -284,9 +284,14 @@
     <!-- Persistent Bottom Audio Player (Spotify / YouTube Music) -->
     <div id="bottomPlayer" class="bottom-player is-hidden" role="region" aria-label="Pemutar musik">
         <div class="player-inner">
-            <!-- Left: Current Playing Info -->
-            <div class="player-track-info">
-                <img decoding="async" id="playerThumb" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100" alt="Track Cover" class="player-thumb">
+            <!-- Left: Current Playing Info (Tap Cover to open Full-Screen iPod Player) -->
+            <div id="openNowPlayingBtn" class="player-track-info player-track-trigger" role="button" tabindex="0" aria-label="Buka tampilan penuh pemutar musik" title="Ketuk cover untuk tampilan penuh">
+                <div class="player-thumb-wrap">
+                    <img decoding="async" id="playerThumb" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100" alt="Track Cover" class="player-thumb">
+                    <span class="player-thumb-expand" aria-hidden="true">
+                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                    </span>
+                </div>
                 <div class="player-details">
                     <div id="playerTitle" class="player-track-title">Tegal Laka-Laka</div>
                     <div id="playerArtist" class="player-track-artist">Alm. Ki Enthus Susmono</div>
@@ -337,7 +342,7 @@
               <div class="playlist-sheet-top">
                   <div>
                       <div class="playlist-sheet-title">Koleksi Musik</div>
-                      <div class="playlist-sheet-subtitle">5 album pilihan &bull; ketuk lagu untuk memutar</div>
+                      <div class="playlist-sheet-subtitle">5 album pilihan &bull; ketuk cover untuk layar penuh</div>
                   </div>
                   <button type="button" id="closePlaylistBtn" class="playlist-sheet-close" aria-label="Tutup Koleksi Musik">✕</button>
               </div>
@@ -372,6 +377,9 @@
                         <li>
                             <button type="button" class="tembang-dolanan-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
                                 <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-thumb-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
+                                    <img loading="lazy" decoding="async" src="{{ $track->cover_url ?? '/images/logo-icon.svg' }}" alt="Cover {{ $track->title }}" class="playlist-track-thumb">
+                                </span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
@@ -411,6 +419,9 @@
                         <li>
                             <button type="button" class="musik-jawa-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
                                 <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-thumb-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
+                                    <img loading="lazy" decoding="async" src="{{ $track->cover_url ?? '/images/logo-icon.svg' }}" alt="Cover {{ $track->title }}" class="playlist-track-thumb">
+                                </span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
@@ -448,6 +459,9 @@
                         <li>
                             <button type="button" class="lagu-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
                                 <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-thumb-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
+                                    <img loading="lazy" decoding="async" src="{{ $track->cover_url ?? '/images/logo-icon.svg' }}" alt="Cover {{ $track->title }}" class="playlist-track-thumb">
+                                </span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
@@ -485,6 +499,9 @@
                         <li>
                             <button type="button" class="ajeng-febria-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
                                 <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-thumb-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
+                                    <img loading="lazy" decoding="async" src="{{ $track->cover_url ?? '/images/logo-icon.svg' }}" alt="Cover {{ $track->title }}" class="playlist-track-thumb">
+                                </span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
@@ -522,6 +539,9 @@
                         <li>
                             <button type="button" class="lagu-jawa-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
                                 <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-thumb-wrap" data-open-now-playing="{{ $track->id }}" title="Buka tampilan penuh album">
+                                    <img loading="lazy" decoding="async" src="{{ $track->cover_url ?? '/images/logo-icon.svg' }}" alt="Cover {{ $track->title }}" class="playlist-track-thumb">
+                                </span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
@@ -540,6 +560,71 @@
           </section>
           </div>
         </section>
+    </div>
+
+    <!-- Full-Screen iPod / Apple Music Now Playing View -->
+    <div id="nowPlayingOverlay" class="np-overlay" role="dialog" aria-modal="true" aria-labelledby="npTitle" aria-hidden="true">
+        <div id="npAmbientBg" class="np-ambient-bg" aria-hidden="true"></div>
+        <div class="np-shell">
+            <div class="np-drag-handle" aria-hidden="true"></div>
+            <div class="np-topbar">
+                <button type="button" id="closeNowPlayingBtn" class="np-icon-btn" aria-label="Tutup tampilan penuh pemutar musik">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="np-topbar-meta">
+                    <span class="np-topbar-eyebrow">SEDANG DIPUTAR</span>
+                    <span id="npAlbumLabel" class="np-topbar-album">Sinema Tegal Audio</span>
+                </div>
+                <button type="button" id="npLyricsBtn" class="np-pill-btn" aria-label="Buka lirik lagu">Lirik</button>
+            </div>
+
+            <div class="np-artwork-stage">
+                <div class="np-artwork-frame">
+                    <img id="npCoverArt" src="/images/logo-icon.svg" alt="Cover album" class="np-artwork-img">
+                </div>
+            </div>
+
+            <div class="np-track-meta">
+                <h2 id="npTitle" class="np-title">Tegal Laka-Laka</h2>
+                <p id="npArtist" class="np-artist">Alm. Ki Enthus Susmono</p>
+            </div>
+
+            <!-- iPod-style Duration Scrubber -->
+            <div class="np-scrubber-wrap">
+                <input type="range" id="npSeekSlider" class="np-seek-slider" min="0" max="1000" value="0" aria-label="Geser durasi lagu">
+                <div class="np-time-row tabular-nums">
+                    <span id="npCurrentTime">00:00</span>
+                    <span id="npTotalTime">00:00</span>
+                </div>
+            </div>
+
+            <!-- Classic iPod Transport Controls -->
+            <div class="np-controls">
+                <button type="button" id="npPrevBtn" class="np-transport-btn" aria-label="Lagu sebelumnya" title="Sebelumnya">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="4" y="5" width="2.5" height="14" rx="1"/></svg>
+                </button>
+                <button type="button" id="npPlayBtn" class="np-play-btn" aria-label="Putar atau jeda" title="Putar / Jeda">
+                    <svg id="npPlaySvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg id="npPauseSvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                </button>
+                <button type="button" id="npNextBtn" class="np-transport-btn" aria-label="Lagu berikutnya" title="Berikutnya">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17.5" y="5" width="2.5" height="14" rx="1"/></svg>
+                </button>
+            </div>
+
+            <!-- Volume Bar & Queue Shortcut -->
+            <div class="np-footer-bar">
+                <div class="np-volume-row">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/></svg>
+                    <input type="range" id="npVolumeSlider" class="np-volume-slider" min="0" max="100" value="80" aria-label="Atur volume">
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                </div>
+                <button type="button" id="npQueueBtn" class="np-queue-btn">
+                    <x-icon name="music" :size="15" />
+                    <span>Koleksi Musik</span>
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Lyrics Drawer (Ngapak & Terjemahan) -->

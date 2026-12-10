@@ -663,6 +663,281 @@
     });
   });
 
+  // ==========================================================================
+  // Full-Screen iPod / Apple Music Now Playing View Sync & Controls
+  // ==========================================================================
+  const npOverlay = document.getElementById('nowPlayingOverlay');
+  const npAmbientBg = document.getElementById('npAmbientBg');
+  const npCoverArt = document.getElementById('npCoverArt');
+  const npTitle = document.getElementById('npTitle');
+  const npArtist = document.getElementById('npArtist');
+  const npAlbumLabel = document.getElementById('npAlbumLabel');
+  const npSeekSlider = document.getElementById('npSeekSlider');
+  const npCurrentTime = document.getElementById('npCurrentTime');
+  const npTotalTime = document.getElementById('npTotalTime');
+  const npPlayBtn = document.getElementById('npPlayBtn');
+  const npPlaySvg = document.getElementById('npPlaySvg');
+  const npPauseSvg = document.getElementById('npPauseSvg');
+  const npPrevBtn = document.getElementById('npPrevBtn');
+  const npNextBtn = document.getElementById('npNextBtn');
+  const npVolumeSlider = document.getElementById('npVolumeSlider');
+  const npLyricsBtn = document.getElementById('npLyricsBtn');
+  const npQueueBtn = document.getElementById('npQueueBtn');
+  const closeNowPlayingBtn = document.getElementById('closeNowPlayingBtn');
+  const openNowPlayingBtn = document.getElementById('openNowPlayingBtn');
+
+  function setSliderProgressStyle(slider, pct) {
+    if (!slider) return;
+    slider.style.setProperty('--np-pct', `${Math.max(0, Math.min(100, pct))}%`);
+  }
+
+  function syncNowPlayingPlaybackState() {
+    if (!npOverlay) return;
+    const isPlaying = bottomPlayer?.classList.contains('is-playing') || false;
+    npOverlay.classList.toggle('is-playing', isPlaying);
+    if (npPlaySvg) npPlaySvg.hidden = isPlaying;
+    if (npPauseSvg) npPauseSvg.hidden = !isPlaying;
+  }
+
+  function syncNowPlayingMetadata() {
+    if (!npOverlay) return;
+    const cover = currentTrackData?.cover_url || thumbImg?.getAttribute('src') || '/images/logo-icon.svg';
+    const title = currentTrackData?.title || titleEl?.textContent || 'Sinema Tegal Audio';
+    const artist = currentTrackData?.artist || artistEl?.textContent || 'Nada Tegalan';
+    const album = currentTrackData?.album || 'Sinema Tegal Audio';
+
+    if (npCoverArt) {
+      npCoverArt.src = cover;
+      npCoverArt.alt = `Cover ${title}`;
+    }
+    if (npAmbientBg) {
+      npAmbientBg.style.backgroundImage = `url('${cover}')`;
+    }
+    if (npTitle) npTitle.textContent = title;
+    if (npArtist) npArtist.textContent = artist;
+    if (npAlbumLabel) npAlbumLabel.textContent = album;
+    if (npVolumeSlider) {
+      const volPct = Math.round((Number.isFinite(audio.volume) ? audio.volume : 0.8) * 100);
+      npVolumeSlider.value = String(volPct);
+      setSliderProgressStyle(npVolumeSlider, volPct);
+    }
+    syncNowPlayingPlaybackState();
+  }
+
+  function syncNowPlayingProgress() {
+    if (!npOverlay || isDraggingSeek) return;
+    let current = 0;
+    let duration = 0;
+    if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getDuration === 'function' && typeof ytPlayer.getCurrentTime === 'function') {
+      current = ytPlayer.getCurrentTime() || 0;
+      duration = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
+    } else if (audio.duration && !isNaN(audio.duration)) {
+      current = audio.currentTime || 0;
+      duration = audio.duration;
+    } else if (currentTrackData?.duration_seconds) {
+      duration = currentTrackData.duration_seconds;
+    }
+
+    const pct = duration > 0 ? Math.min(100, Math.max(0, (current / duration) * 100)) : 0;
+    if (npSeekSlider) {
+      npSeekSlider.value = String(Math.round(pct * 10));
+      setSliderProgressStyle(npSeekSlider, pct);
+    }
+    if (npCurrentTime) npCurrentTime.textContent = formatTime(current);
+    if (npTotalTime) {
+      npTotalTime.textContent = duration > 0 ? formatTime(duration) : (totalTimeEl?.textContent || '00:00');
+    }
+  }
+
+  let npSyncTimer = null;
+
+  window.openNowPlaying = function (previewOverride = null) {
+    if (!npOverlay) return;
+    if (bottomPlayer) {
+      bottomPlayer.classList.remove('playlist-is-open');
+    }
+    if (playlistToggleBtn) {
+      playlistToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+    if (previewOverride) {
+      if (previewOverride.cover && npCoverArt) npCoverArt.src = previewOverride.cover;
+      if (previewOverride.cover && npAmbientBg) npAmbientBg.style.backgroundImage = `url('${previewOverride.cover}')`;
+      if (previewOverride.title && npTitle) npTitle.textContent = previewOverride.title;
+      if (previewOverride.artist && npArtist) npArtist.textContent = previewOverride.artist;
+    } else {
+      syncNowPlayingMetadata();
+    }
+    syncNowPlayingProgress();
+    npOverlay.classList.add('is-open');
+    npOverlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    if (npSyncTimer) window.clearInterval(npSyncTimer);
+    npSyncTimer = window.setInterval(() => {
+      syncNowPlayingMetadata();
+      syncNowPlayingProgress();
+    }, 450);
+  };
+
+  window.closeNowPlaying = function () {
+    if (!npOverlay) return;
+    npOverlay.classList.remove('is-open');
+    npOverlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (npSyncTimer) {
+      window.clearInterval(npSyncTimer);
+      npSyncTimer = null;
+    }
+  };
+
+  if (openNowPlayingBtn) {
+    openNowPlayingBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      window.openNowPlaying();
+    });
+    openNowPlayingBtn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        window.openNowPlaying();
+      }
+    });
+  }
+
+  // Clicking a song's cover thumbnail inside the playlist plays it AND opens full-screen iPod view
+  document.addEventListener('click', (e) => {
+    const thumbTrigger = e.target.closest?.('[data-open-now-playing]');
+    if (!thumbTrigger) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const trackId = Number(thumbTrigger.getAttribute('data-open-now-playing'));
+    const clickedImg = thumbTrigger.querySelector('img')?.getAttribute('src');
+    const row = thumbTrigger.closest('button, .track-card');
+    const clickedTitle = row?.querySelector('.playlist-track-title, .track-card-title')?.textContent?.trim();
+    const clickedArtist = row?.querySelector('.playlist-track-artist, .track-card-artist')?.textContent?.trim();
+    let previewOverride = null;
+    if (Number.isFinite(trackId) && trackId > 0) {
+      const isSameTrack = currentTrackData && Number(currentTrackData.id) === trackId;
+      if (!isSameTrack) {
+        previewOverride = { cover: clickedImg, title: clickedTitle, artist: clickedArtist };
+        window.playTrackById(trackId);
+      }
+    }
+    window.openNowPlaying(previewOverride);
+  });
+
+  if (closeNowPlayingBtn) {
+    closeNowPlayingBtn.addEventListener('click', () => window.closeNowPlaying());
+  }
+
+  if (npPlayBtn && playBtn) {
+    npPlayBtn.addEventListener('click', () => {
+      playBtn.click();
+      window.setTimeout(syncNowPlayingPlaybackState, 80);
+    });
+  }
+
+  if (npPrevBtn && prevBtn) {
+    npPrevBtn.addEventListener('click', () => {
+      prevBtn.click();
+      window.setTimeout(() => {
+        syncNowPlayingMetadata();
+        syncNowPlayingProgress();
+      }, 150);
+    });
+  }
+
+  if (npNextBtn && nextBtn) {
+    npNextBtn.addEventListener('click', () => {
+      nextBtn.click();
+      window.setTimeout(() => {
+        syncNowPlayingMetadata();
+        syncNowPlayingProgress();
+      }, 150);
+    });
+  }
+
+  if (npSeekSlider) {
+    const startDrag = () => { isDraggingSeek = true; };
+    const endDrag = () => {
+      const frac = Number(npSeekSlider.value) / 1000;
+      seekToFraction(frac);
+      isDraggingSeek = false;
+      syncNowPlayingProgress();
+    };
+    npSeekSlider.addEventListener('pointerdown', startDrag);
+    npSeekSlider.addEventListener('touchstart', startDrag, { passive: true });
+    npSeekSlider.addEventListener('input', () => {
+      const pct = Number(npSeekSlider.value) / 10;
+      setSliderProgressStyle(npSeekSlider, pct);
+      let dur = 0;
+      if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+        dur = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
+      } else if (audio.duration && !isNaN(audio.duration)) {
+        dur = audio.duration;
+      }
+      if (dur > 0 && npCurrentTime) {
+        npCurrentTime.textContent = formatTime((pct / 100) * dur);
+      }
+    });
+    npSeekSlider.addEventListener('change', endDrag);
+    npSeekSlider.addEventListener('pointerup', endDrag);
+    npSeekSlider.addEventListener('touchend', endDrag);
+  }
+
+  if (npVolumeSlider) {
+    npVolumeSlider.addEventListener('input', (e) => {
+      const pct = Number(e.target.value);
+      setSliderProgressStyle(npVolumeSlider, pct);
+      audio.volume = Math.max(0, Math.min(1, pct / 100));
+      if (volumeSlider) volumeSlider.value = String(pct);
+      if (ytPlayer) applyYoutubeVolume(ytPlayer);
+      saveState();
+    });
+  }
+
+  if (npLyricsBtn) {
+    npLyricsBtn.addEventListener('click', () => {
+      window.closeNowPlaying();
+      if (lyricsDrawer) {
+        lyricsDrawer.classList.add('is-open');
+        if (lyricsToggleBtn) lyricsToggleBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  if (npQueueBtn) {
+    npQueueBtn.addEventListener('click', () => {
+      window.closeNowPlaying();
+      if (bottomPlayer) {
+        bottomPlayer.classList.add('playlist-is-open');
+        if (playlistToggleBtn) playlistToggleBtn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  // Swipe-down to dismiss Full-Screen Now Playing on mobile
+  if (npOverlay) {
+    let touchStartY = 0;
+    npOverlay.addEventListener('touchstart', (e) => {
+      if (e.target.closest('input[type="range"]')) return;
+      touchStartY = e.touches[0]?.clientY || 0;
+    }, { passive: true });
+    npOverlay.addEventListener('touchend', (e) => {
+      if (!touchStartY) return;
+      const endY = e.changedTouches[0]?.clientY || 0;
+      if (endY - touchStartY > 95) {
+        window.closeNowPlaying();
+      }
+      touchStartY = 0;
+    }, { passive: true });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && npOverlay?.classList.contains('is-open')) {
+      window.closeNowPlaying();
+    }
+  });
+
   // Init & pre-warm YouTube IFrame API so clicks preserve user activation
   document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.lagu-populer-track, .ajeng-febria-track, .lagu-jawa-populer-track, .track-card')) {

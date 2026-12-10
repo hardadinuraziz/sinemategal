@@ -100,7 +100,7 @@
                         {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                     </div>
 
-                    <div class="track-cover-wrap" onclick="window.playTrackById({{ $track->id }})" role="button" tabindex="0" aria-label="Putar {{ $track->title }}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playTrackById({{ $track->id }});}">
+                    <div class="track-cover-wrap" data-open-now-playing="{{ $track->id }}" role="button" tabindex="0" title="Buka tampilan penuh album" aria-label="Putar & buka tampilan penuh {{ $track->title }}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playTrackById({{ $track->id }});window.openNowPlaying?.();}">
                         <img loading="lazy" decoding="async" src="{{ $track->cover_url }}" alt="{{ $track->title }}" class="track-cover">
                         <div class="track-play-hover" aria-hidden="true">
                             <x-icon name="play" :size="15" />
