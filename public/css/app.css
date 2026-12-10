@@ -7643,6 +7643,32 @@ html[data-skin="cinema-classic"] .playlist-attribution {
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.25s ease;
+}
+
+.np-artwork-img.is-yt-cover {
+  transform: scale(1.34);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.np-play-btn #npPlaySvg {
+  display: block;
+  margin-left: 3px;
+}
+
+.np-play-btn #npPauseSvg {
+  display: none;
+}
+
+.np-overlay.is-playing .np-play-btn #npPlaySvg {
+  display: none;
+}
+
+.np-overlay.is-playing .np-play-btn #npPauseSvg {
+  display: block;
 }
 
 .np-track-meta {

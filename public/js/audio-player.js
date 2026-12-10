@@ -405,6 +405,9 @@
       playIcon.innerHTML = '&#9654;'; // Play icon
       bottomPlayer.classList.remove('is-playing');
     }
+    if (typeof syncNowPlayingPlaybackState === 'function') {
+      syncNowPlayingPlaybackState();
+    }
   }
 
   // Play a specific track via ID
@@ -695,8 +698,18 @@
     if (!npOverlay) return;
     const isPlaying = bottomPlayer?.classList.contains('is-playing') || false;
     npOverlay.classList.toggle('is-playing', isPlaying);
-    if (npPlaySvg) npPlaySvg.hidden = isPlaying;
-    if (npPauseSvg) npPauseSvg.hidden = !isPlaying;
+    if (npPlaySvg) {
+      npPlaySvg.hidden = isPlaying;
+      npPlaySvg.style.display = isPlaying ? 'none' : 'block';
+    }
+    if (npPauseSvg) {
+      npPauseSvg.hidden = !isPlaying;
+      npPauseSvg.style.display = isPlaying ? 'block' : 'none';
+    }
+    if (npPlayBtn) {
+      npPlayBtn.setAttribute('aria-label', isPlaying ? 'Jeda lagu' : 'Putar lagu');
+      npPlayBtn.setAttribute('title', isPlaying ? 'Jeda' : 'Putar');
+    }
   }
 
   function syncNowPlayingMetadata() {
@@ -709,6 +722,7 @@
     if (npCoverArt) {
       npCoverArt.src = cover;
       npCoverArt.alt = `Cover ${title}`;
+      npCoverArt.classList.toggle('is-yt-cover', cover.includes('i.ytimg.com'));
     }
     if (npAmbientBg) {
       npAmbientBg.style.backgroundImage = `url('${cover}')`;
