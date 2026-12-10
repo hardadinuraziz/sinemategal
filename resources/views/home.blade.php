@@ -470,65 +470,7 @@
             }
         };
 
-        const removeUnlockPill = () => {
-            document.getElementById('dearGodUnlockBtn')?.remove();
-        };
-
-        const startDearGod = () => {
-            if (!audio.currentSrc || !audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3')) {
-                audio.src = dearGodSrc;
-            }
-            audio.muted = false;
-            audio.play().then(() => {
-                setDearGodUI(true);
-                removeUnlockPill();
-            }).catch(() => {
-                if (typeof window.showSinemaToast === 'function') {
-                    window.showSinemaToast('Audio belum dapat diputar otomatis oleh browser.');
-                }
-            });
-        };
-
-        const showOptInPill = () => {
-            if (document.getElementById('dearGodUnlockBtn')) {
-                return;
-            }
-            try {
-                if (sessionStorage.getItem('sinema_dismiss_deargod_pill') === '1') {
-                    return;
-                }
-            } catch (e) {}
-
-            const wrapper = document.createElement('div');
-            wrapper.id = 'dearGodUnlockBtn';
-            wrapper.className = 'audio-unlock-group';
-            wrapper.setAttribute('role', 'region');
-            wrapper.setAttribute('aria-label', 'Kontrol musik latar');
-
-            const playBtn = document.createElement('button');
-            playBtn.type = 'button';
-            playBtn.className = 'btn btn-primary audio-unlock-pill';
-            playBtn.innerHTML = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Putar: Dear God</span>';
-            playBtn.addEventListener('click', startDearGod);
-
-            const closeBtn = document.createElement('button');
-            closeBtn.type = 'button';
-            closeBtn.className = 'audio-unlock-dismiss';
-            closeBtn.setAttribute('aria-label', 'Tutup saran putar Dear God');
-            closeBtn.textContent = '✕';
-            closeBtn.addEventListener('click', () => {
-                try {
-                    sessionStorage.setItem('sinema_dismiss_deargod_pill', '1');
-                } catch (e) {}
-                removeUnlockPill();
-            });
-
-            wrapper.appendChild(playBtn);
-            wrapper.appendChild(closeBtn);
-            document.body.appendChild(wrapper);
-        };
-
-        // Respect User Control & Freedom (WCAG 1.4.2): cue track paused without forced autoplay
+        // Respect User Control & Freedom (WCAG 1.4.2): cue track paused in bottom player without forced autoplay or floating overlays
         if (audio.paused && (!audio.currentSrc || !audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3'))) {
             audio.src = dearGodSrc;
             audio.loop = true;
@@ -537,10 +479,7 @@
             audio.volume = audio.volume || 0.75;
             audio.muted = false;
             setDearGodUI(false);
-            showOptInPill();
         }
-
-        audio.addEventListener('play', removeUnlockPill);
     });
 </script>
 @endsection

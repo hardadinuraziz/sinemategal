@@ -5584,11 +5584,13 @@ html[data-skin="cinema-classic"] .editorial-fact-strip .stat-card {
   padding: 0.95rem 1.1rem !important;
 }
 
+html[data-skin="cinema-classic"] .stat-icon,
 html[data-skin="cinema-classic"] .editorial-fact-strip .stat-icon {
   background: rgba(234, 183, 99, 0.1) !important;
   border: 1px solid rgba(234, 183, 99, 0.24) !important;
   color: #eab763 !important;
   border-radius: 10px !important;
+  box-shadow: none !important;
   width: 40px !important;
   height: 40px !important;
 }
@@ -6416,10 +6418,11 @@ html, body {
 
   #playlistToggleBtn,
   #lyricsToggleBtn {
-    padding: 0.35rem 0.55rem !important;
-    font-size: 0.7rem !important;
+    padding: 0.35rem 0.65rem !important;
+    font-size: 0.72rem !important;
     min-height: 34px;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .lyrics-drawer {
@@ -6446,9 +6449,14 @@ html, body {
   }
 
   #playlistToggleBtn {
-    max-width: 72px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    max-width: none;
+    padding: 0.35rem 0.6rem !important;
+    font-size: 0.68rem !important;
+  }
+
+  #lyricsToggleBtn {
+    padding: 0.35rem 0.55rem !important;
+    font-size: 0.68rem !important;
   }
 
   .logo-mobile-full {
@@ -6673,50 +6681,6 @@ body.auth-landing-page main {
   cursor: wait;
 }
 
-.audio-unlock-group {
-  position: fixed;
-  right: 1.25rem;
-  bottom: 5.5rem;
-  z-index: 960;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: rgba(14, 17, 23, 0.92);
-  border: 1px solid rgba(212, 168, 83, 0.42);
-  border-radius: 999px;
-  padding: 0.28rem 0.35rem 0.28rem 0.28rem;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(10px);
-}
-
-.audio-unlock-group .audio-unlock-pill {
-  position: static !important;
-  box-shadow: none !important;
-  padding: 0.48rem 0.9rem !important;
-  font-size: 0.8rem !important;
-  border-radius: 999px !important;
-}
-
-.audio-unlock-dismiss {
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  border: none;
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.audio-unlock-dismiss:hover {
-  color: var(--text-main);
-  background: rgba(255, 255, 255, 0.08);
-}
-
 .seek-bar-container:focus-visible {
   outline: 2px solid var(--gold-500);
   outline-offset: 3px;
@@ -6745,11 +6709,6 @@ body.auth-landing-page main {
 }
 
 @media (max-width: 640px) {
-  .audio-unlock-group {
-    right: 0.75rem;
-    bottom: 5.25rem;
-  }
-
   .confirm-modal-actions {
     flex-direction: column-reverse;
   }
