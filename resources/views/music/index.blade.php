@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <div style="width: 180px; height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); flex-shrink: 0; box-shadow: var(--shadow-xs);">
+        <div class="music-header-artwork">
             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500" alt="Music Cover" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
     </div>
@@ -45,7 +45,7 @@
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
             @foreach($playlists as $pl)
                 <div class="playlist-showcase-card">
                     <div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden;">
@@ -71,7 +71,7 @@
     </div>
 
     <!-- All Tracks List -->
-    <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 2rem; margin-bottom: 3.5rem; box-shadow: var(--shadow-sm);">
+    <div class="music-tracklist-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.25rem;">
             <div>
                 <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.2rem;">
@@ -82,9 +82,9 @@
                 </p>
             </div>
 
-            <form method="GET" action="{{ route('music.index') }}" style="display: flex; gap: 0.5rem;">
+            <form method="GET" action="{{ route('music.index') }}" class="music-search-form">
                 <label for="musicSearchInput" class="sr-only">Cari tembang atau artis</label>
-                <input id="musicSearchInput" type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari tembang atau artis..." style="width: 240px; padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+                <input id="musicSearchInput" type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari tembang atau artis...">
                 <button type="submit" class="btn btn-primary btn-sm">Cari</button>
                 @if(request('q'))
                     <a href="{{ route('music.index') }}" class="btn btn-secondary btn-sm">Reset</a>
@@ -96,7 +96,7 @@
         <div style="display: flex; flex-direction: column; gap: 0.6rem;">
             @foreach($tracks as $index => $track)
                 <div class="track-card" data-track-id="{{ $track->id }}">
-                    <div class="tabular-nums" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); width: 26px; text-align: center; font-weight: 600;">
+                    <div class="track-index-num tabular-nums">
                         {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                     </div>
 

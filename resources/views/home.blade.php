@@ -198,7 +198,7 @@
                         <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-rank-badge tabular-nums">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
-                        <div class="movie-badge-top" style="left: 3.15rem;">
+                        <div class="movie-badge-top movie-badge-top--after-rank">
                             <span class="badge badge-ticket tabular-nums">{{ $movie->formatted_price }}</span>
                         </div>
                         <div class="movie-rating tabular-nums">

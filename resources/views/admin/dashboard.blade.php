@@ -389,7 +389,7 @@
 
         <!-- ================= TAB 5: UNGGAH KONTEN ANYAR ================= -->
         <div id="formTab" class="admin-tab-content" style="display: none;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
                 
                 <!-- Form Tambah Film -->
                 <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
@@ -405,7 +405,7 @@
                             <input type="text" name="title" class="form-control" placeholder="Contoh: Sang Sintren saka Muarareja" required>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Kategori Budaya:</label>
                                 <select name="category_id" class="form-control" required>
@@ -424,7 +424,7 @@
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Harga Tiket (Rp):</label>
                                 <input type="number" name="ticket_price" class="form-control" value="15000">
@@ -435,7 +435,7 @@
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Sutradara / Sutradoro:</label>
                                 <input type="text" name="director" class="form-control" placeholder="Nama sutradara" required>
@@ -489,7 +489,7 @@
                         </div>
 
                         <!-- PENGATURAN POSTER & BANNER -->
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Poster Vertikal (URL / Path):</label>
                                 <input type="text" name="poster_url" value="/images/poster-sintren.jpg" class="form-control" required>
@@ -532,7 +532,7 @@
                             <input type="text" name="title" class="form-control" placeholder="Contoh: Tegal Laka-Laka" required>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Artis / Penyanyi:</label>
                                 <input type="text" name="artist" class="form-control" placeholder="Contoh: Alm. Ki Enthus Susmono" required>
@@ -546,7 +546,7 @@
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Genre:</label>
                                 <input type="text" name="genre" class="form-control" placeholder="Pop Ngapak / Tarling">
@@ -606,7 +606,7 @@
                         <input type="text" id="editMovieTitle" name="title" class="form-control" required>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Kategori Budaya:</label>
                             <select id="editMovieCategory" name="category_id" class="form-control" required>
@@ -625,7 +625,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Harga Tiket (Rp):</label>
                             <input type="number" id="editMoviePrice" name="ticket_price" class="form-control">
@@ -636,7 +636,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Sutradara:</label>
                             <input type="text" id="editMovieDirector" name="director" class="form-control" required>
@@ -647,7 +647,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Lokasi Cerita:</label>
                             <input type="text" id="editMovieLocation" name="location_tag" class="form-control" placeholder="Contoh: Muarareja, Kota Tegal">
@@ -686,7 +686,7 @@
                     </div>
 
                     <!-- KELOLA & GANTI POSTER / BANNER -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">URL / Path Poster Vertikal:</label>
                             <input type="text" id="editMoviePoster" name="poster_url" class="form-control">
@@ -725,7 +725,7 @@
                         <input type="text" id="editTrackTitle" name="title" class="form-control" required>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Artis:</label>
                             <input type="text" id="editTrackArtist" name="artist" class="form-control" required>

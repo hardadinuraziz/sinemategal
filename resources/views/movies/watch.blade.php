@@ -64,7 +64,7 @@
                 @if($watchYtId)
                     <iframe src="https://www.youtube-nocookie.com/embed/{{ $watchYtId }}?autoplay=1&rel=0" 
                             title="Pemutar film {{ $movie->title }}"
-                            style="width: 100%; height: 500px; border: none; border-radius: var(--radius-lg); aspect-ratio: 16/9;" 
+                            class="video-embed-frame"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                             allowfullscreen></iframe>
                 @else
