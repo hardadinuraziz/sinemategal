@@ -481,7 +481,7 @@
                 artistEl.textContent = 'Avenged Sevenfold';
             }
             if (thumbImg) {
-                thumbImg.src = '/images/logo-icon.svg';
+                thumbImg.src = 'https://i.ytimg.com/vi/vXeirwIW5N0/hqdefault.jpg';
             }
             if (playIcon) {
                 playIcon.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';

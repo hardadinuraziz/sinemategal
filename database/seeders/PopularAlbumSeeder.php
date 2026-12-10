@@ -30,6 +30,7 @@ class PopularAlbumSeeder extends Seeder
                 ['id' => 't4DyuBtNFrc', 'title' => 'Confident', 'artist' => 'Justin Bieber'],
                 ['id' => '5DF9aRuiOZo', 'title' => 'Animals', 'artist' => 'Maroon 5'],
             ],
+            playlistCover: 'https://i.ytimg.com/vi/a4O-abCXsfA/hqdefault.jpg',
         );
     }
 }
