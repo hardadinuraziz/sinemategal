@@ -7125,19 +7125,31 @@ html[data-skin="cinema-classic"] .track-play-btn:hover {
 html[data-skin="cinema-classic"] .right-playlist-panel {
   background: #111218 !important;
   border-color: rgba(255, 255, 255, 0.1) !important;
-  display: flex;
   flex-direction: column;
   overflow: hidden;
 }
 
-html[data-skin="cinema-classic"] .bottom-player.playlist-is-open .right-playlist-panel {
-  background: #111218 !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.72) !important;
-  padding: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
+@media (max-width: 1199px) {
+  html[data-skin="cinema-classic"] .bottom-player:not(.playlist-is-open) .right-playlist-panel {
+    display: none !important;
+  }
+
+  html[data-skin="cinema-classic"] .bottom-player.playlist-is-open .right-playlist-panel {
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(100% + 0.5rem) !important;
+    height: auto !important;
+    max-height: min(62dvh, 460px) !important;
+    padding: 0 !important;
+    border-radius: 18px !important;
+    background: #111218 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.72) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
 }
 
 .playlist-sheet-header {
