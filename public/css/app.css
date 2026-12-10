@@ -5705,6 +5705,147 @@ html[data-skin="cinema-classic"] .bottom-player.playlist-is-open .right-playlist
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
 }
 
+/* Editorial Cinema Badges, Buttons, Hero Title, Eyebrows, Flash Alerts & Admin Table (Zero Aero Leaks) */
+html[data-skin="cinema-classic"] .hero-title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-skin="cinema-classic"] .home-category-heading .eyebrow,
+html[data-skin="cinema-classic"] .right-playlist-eyebrow {
+  color: #eab763 !important;
+  text-shadow: none !important;
+  font-family: var(--font-mono);
+}
+
+html[data-skin="cinema-classic"] .badge-neutral,
+html[data-skin="cinema-classic"] .brand-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .badge-vip {
+  background: rgba(217, 155, 56, 0.16) !important;
+  color: #f3ca7a !important;
+  border: 1px solid rgba(234, 183, 99, 0.42) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .badge-ticket {
+  background: rgba(200, 30, 30, 0.2) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(248, 113, 113, 0.4) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .badge-free {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .btn,
+html[data-skin="cinema-classic"] .btn-secondary,
+html[data-skin="cinema-classic"] .btn-primary,
+html[data-skin="cinema-classic"] .btn-crimson {
+  border-radius: 10px !important;
+  text-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .btn:hover,
+html[data-skin="cinema-classic"] .btn-secondary:hover,
+html[data-skin="cinema-classic"] .btn-primary:hover,
+html[data-skin="cinema-classic"] .btn-crimson:hover,
+html[data-skin="cinema-classic"] .home-category-chip:hover,
+html[data-skin="cinema-classic"] .nav-link:hover,
+html[data-skin="cinema-classic"] .demo-pill:hover,
+html[data-skin="cinema-classic"] .user-wallet-badge:hover {
+  transform: none !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link,
+html[data-skin="cinema-classic"] .user-wallet-badge,
+html[data-skin="cinema-classic"] .mobile-menu-toggle,
+html[data-skin="cinema-classic"] .modal-close,
+html[data-skin="cinema-classic"] .demo-pill {
+  background: #18181f !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #e4e4e7 !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link {
+  border-radius: 10px !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link.active,
+html[data-skin="cinema-classic"] .demo-pill.is-active {
+  background: #c81e1e !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .flash-message,
+html[data-skin="cinema-classic"] .flash-success,
+html[data-skin="cinema-classic"] .flash-error,
+html[data-skin="cinema-classic"] .flash-warning {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table th {
+  background-color: #18181f !important;
+  color: #a1a1aa !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #e4e4e7 !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Strict zero-overflow guards for flex/grid ancestors on narrow mobile screens */
+main,
+.home-dashboard,
+.home-category-strip,
+.home-category-links,
+.hero-banner,
+.hero-content,
+.hero-meta-row,
+.hero-meta-list {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-category-strip {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .hero-meta-list > span {
+    white-space: normal !important;
+  }
+}
+
 /* Responsive Component Primitives */
 .video-embed-frame {
   width: 100%;
