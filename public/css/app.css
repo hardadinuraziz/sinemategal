@@ -5668,17 +5668,30 @@ html[data-skin="cinema-classic"] .site-footer {
 }
 
 /* Form inputs contrast in Editorial Cinema */
-html[data-skin="cinema-classic"] .form-control {
+html[data-skin="cinema-classic"] .form-control,
+html[data-skin="cinema-classic"] input[type="text"],
+html[data-skin="cinema-classic"] input[type="email"],
+html[data-skin="cinema-classic"] input[type="password"],
+html[data-skin="cinema-classic"] input[type="number"],
+html[data-skin="cinema-classic"] input[type="url"],
+html[data-skin="cinema-classic"] input[type="search"],
+html[data-skin="cinema-classic"] select,
+html[data-skin="cinema-classic"] textarea {
   background: #0e0e12 !important;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
   color: #f4f4f5 !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
 }
 
 html[data-skin="cinema-classic"] .form-control::placeholder {
   color: #8e8e99 !important;
 }
 
-html[data-skin="cinema-classic"] .form-control:focus {
+html[data-skin="cinema-classic"] .form-control:focus,
+html[data-skin="cinema-classic"] input:focus,
+html[data-skin="cinema-classic"] select:focus,
+html[data-skin="cinema-classic"] textarea:focus {
   border-color: #eab763 !important;
   box-shadow: 0 0 0 3px rgba(234, 183, 99, 0.16) !important;
 }

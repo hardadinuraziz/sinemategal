@@ -7,15 +7,11 @@ use App\Models\Movie;
 use App\Models\Playlist;
 use App\Models\Track;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        if (! Auth::check()) {
-            return view('auth.login');
-        }
         $featuredMovie = Movie::with('category')->where('featured', true)->first()
             ?? Movie::with('category')->first();
 
