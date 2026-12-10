@@ -6,24 +6,57 @@
 <div class="container">
 
     @if(!$isAdmin)
-        <!-- Access Gate for Non-Admin Testing -->
-        <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 3.5rem 2rem; text-align: center; max-width: 680px; margin: 3rem auto; box-shadow: var(--shadow-lg);">
-            <div class="paywall-modal-emblem" style="margin-bottom: 1.25rem;">
-                <x-icon name="shield-lock" :size="28" />
+        <!-- Standard Admin Login Gate (No 1-click auto-login, autofilled email & password) -->
+        <div class="admin-login-card">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div class="paywall-modal-emblem" style="margin-bottom: 1rem;">
+                    <x-icon name="shield-lock" :size="26" />
+                </div>
+                <h1 style="font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: var(--text-main); margin: 0 0 0.4rem;">
+                    Masuk Panel Admin &amp; Kurator
+                </h1>
+                <p style="color: var(--text-muted); font-size: 0.86rem; line-height: 1.55; margin: 0;">
+                    Masukkan email dan kata sandi administrator untuk mengelola katalog film, tembang, tiket, dan anggota VIP.
+                </p>
             </div>
-            <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem;">
-                Gerbang Kurator &amp; Admin Sinema Tegal
-            </h2>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
-                Halaman iki kusus nggo Kurator Budaya lan Administrator Sinema Tegal nggo ngatur film, lagu, tiket bioskop rakyat, sarta anggota VIP.
-            </p>
-            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-                <a href="{{ route('demo.switch', 1) }}" class="btn btn-primary btn-lg">
-                    <x-icon name="crown" :size="17" />
-                    <span>Masuk sebagai Kurator Admin (Ki Patih)</span>
-                </a>
-                <a href="{{ route('home') }}" class="btn btn-secondary btn-lg">
-                    Balik maring Beranda
+
+            @if($errors->any())
+                <div class="flash-message flash-error" role="alert" style="margin-bottom: 1.15rem;">
+                    <x-icon name="alert-triangle" :size="17" />
+                    <span>{{ $errors->first() }}</span>
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+                <input type="hidden" name="redirect_to" value="/admin">
+
+                <div class="form-group">
+                    <label for="adminLoginEmail" class="form-label">Email Administrator</label>
+                    <input id="adminLoginEmail" type="email" name="email" value="{{ old('email', 'admin@sinemategal.id') }}" autocomplete="username" class="form-control" placeholder="admin@sinemategal.id" required autofocus>
+                </div>
+
+                <div class="form-group">
+                    <label for="adminLoginPassword" class="form-label">Kata Sandi</label>
+                    <div class="password-field-wrap">
+                        <input id="adminLoginPassword" type="password" name="password" value="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
+                        <button type="button" class="password-toggle-btn" data-password-toggle="adminLoginPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                            <span class="icon-show"><x-icon name="eye" :size="17" /></span>
+                            <span class="icon-hide" hidden><x-icon name="eye-off" :size="17" /></span>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" data-loading-text="Memverifikasi admin..." style="width: 100%; padding: 0.8rem; font-size: 0.92rem; margin-top: 0.35rem;">
+                    <x-icon name="lock" :size="16" />
+                    <span>Masuk ke Panel Admin</span>
+                </button>
+            </form>
+
+            <div style="text-align: center; margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);">
+                <a href="{{ route('home') }}" class="btn btn-secondary btn-sm" style="width: 100%;">
+                    <x-icon name="arrow-left" :size="15" />
+                    <span>Kembali ke Website Utama</span>
                 </a>
             </div>
         </div>

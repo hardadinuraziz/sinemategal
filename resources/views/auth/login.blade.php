@@ -35,13 +35,13 @@
                     @csrf
                     <div class="form-group">
                         <label for="loginEmail" class="form-label">Alamat Email</label>
-                        <input id="loginEmail" type="email" name="email" value="{{ old('email') }}" autocomplete="email" class="form-control" placeholder="nama@email.com" required autofocus>
+                        <input id="loginEmail" type="email" name="email" value="{{ old('email', 'user@sinemategal.id') }}" autocomplete="email" class="form-control" placeholder="nama@email.com" required autofocus>
                     </div>
 
                     <div class="form-group">
                         <label for="loginPassword" class="form-label">Kata Sandi</label>
                         <div class="password-field-wrap">
-                            <input id="loginPassword" type="password" name="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
+                            <input id="loginPassword" type="password" name="password" value="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
                             <button type="button" class="password-toggle-btn" data-password-toggle="loginPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">
                                 <span class="icon-show"><x-icon name="eye" :size="17" /></span>
                                 <span class="icon-hide" hidden><x-icon name="eye-off" :size="17" /></span>

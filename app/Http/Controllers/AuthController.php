@@ -28,6 +28,17 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
+            if ($request->input('redirect_to') === '/admin') {
+                $user = Auth::user();
+                if ($user && in_array($user->role, ['admin', 'creator'], true)) {
+                    return redirect()->route('admin.dashboard')->with('success', 'Sugeng rawuh di Pusat Kendali Admin Sinema Tegal.');
+                }
+
+                return redirect()->route('admin.dashboard')->withErrors([
+                    'email' => 'Akun ini tidak memiliki akses Administrator/Kurator. Silakan masuk dengan akun admin.',
+                ])->onlyInput('email');
+            }
+
             return redirect()->intended('/')->with('success', 'Sugeng rawuh! Berhasil mlebu.');
         }
 

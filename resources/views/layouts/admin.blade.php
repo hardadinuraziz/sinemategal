@@ -192,6 +192,23 @@
             if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
             if (backdrop) backdrop.addEventListener('click', closeSidebar);
 
+            // Password visibility toggle buttons
+            document.querySelectorAll('[data-password-toggle]').forEach((toggleBtn) => {
+                toggleBtn.addEventListener('click', () => {
+                    const targetId = toggleBtn.getAttribute('data-password-toggle');
+                    const input = document.getElementById(targetId);
+                    if (!input) return;
+                    const showing = input.type === 'password';
+                    input.type = showing ? 'text' : 'password';
+                    toggleBtn.setAttribute('aria-pressed', String(showing));
+                    toggleBtn.setAttribute('aria-label', showing ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+                    const iconShow = toggleBtn.querySelector('.icon-show');
+                    const iconHide = toggleBtn.querySelector('.icon-hide');
+                    if (iconShow) iconShow.hidden = showing;
+                    if (iconHide) iconHide.hidden = !showing;
+                });
+            });
+
             // Confirmation modal handler for destructive forms
             const confirmModal = document.getElementById('confirmActionModal');
             const confirmTitleEl = document.getElementById('confirmModalTitle');
