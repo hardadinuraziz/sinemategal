@@ -63,6 +63,7 @@
                 <div class="movie-card">
                     <div class="movie-poster-wrap" data-trailer="{{ $movie->trailer_url }}">
                         <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
+                        <a href="{{ route('movies.show', $movie->slug) }}" class="movie-poster-link" aria-label="Buka detail {{ $movie->title }}"></a>
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-badge-top">
                             <span class="badge {{ $movie->access_badge['class'] }}">

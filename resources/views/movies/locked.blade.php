@@ -50,7 +50,7 @@
                             <option value="tf_bni">Transfer Bank &mdash; Virtual Account BNI</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-crimson" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+                    <button type="submit" class="btn btn-crimson" data-loading-text="Memproses tiket..." style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
                         <x-icon name="ticket" :size="17" />
                         <span>Bayar &amp; Aktifkan Tiket Sekarang</span>
                     </button>

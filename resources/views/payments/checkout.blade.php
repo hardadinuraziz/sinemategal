@@ -49,7 +49,7 @@
                 </button>
                 <form method="POST" action="{{ route('payments.check-status', $order->order_id) }}" id="checkStatusForm">
                     @csrf
-                    <button type="submit" class="btn btn-outline">
+                    <button type="submit" class="btn btn-outline" data-loading-text="Memeriksa status...">
                         Cek Status Pembayaran
                     </button>
                 </form>
@@ -75,16 +75,16 @@
             @if ($canSimulateSandbox)
                 <form method="POST" action="{{ route('payments.simulate-paid', $order->order_id) }}" style="margin-bottom: 12px;">
                     @csrf
-                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <button type="submit" class="btn btn-primary" data-loading-text="Mengonfirmasi pembayaran..." style="width: 100%;">
                         Konfirmasi Pembayaran Berhasil (Sandbox)
                     </button>
                 </form>
             @endif
         @endif
 
-        <form method="POST" action="{{ route('payments.cancel', $order->order_id) }}" style="margin-top: 12px;">
+        <form method="POST" action="{{ route('payments.cancel', $order->order_id) }}" data-confirm-title="Batalkan Pesanan?" data-confirm-message="Pesanan {{ $order->order_id }} akan dibatalkan dan tidak dapat dikembalikan." data-confirm-label="Ya, Batalkan" style="margin-top: 12px;">
             @csrf
-            <button type="submit" class="btn btn-outline" style="width: 100%; opacity: 0.85;">
+            <button type="submit" class="btn btn-outline" data-loading-text="Membatalkan..." style="width: 100%; opacity: 0.85;">
                 Batalkan Pesanan
             </button>
         </form>

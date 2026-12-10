@@ -10,6 +10,11 @@
         <!-- Left: Login Form -->
         <div class="auth-split-left">
             <div class="auth-card">
+                <a href="{{ route('home') }}" class="auth-back-link">
+                    <x-icon name="arrow-left" :size="15" />
+                    <span>Kembali ke Beranda</span>
+                </a>
+
                 <div style="margin-bottom: 1.75rem;">
                     <h1 style="font-size: 1.75rem; color: var(--text-main); font-weight: 800; margin-bottom: 0.35rem;">
                         Mlebu Akun Sinema Tegal
@@ -35,10 +40,16 @@
 
                     <div class="form-group">
                         <label for="loginPassword" class="form-label">Kata Sandi</label>
-                        <input id="loginPassword" type="password" name="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
+                        <div class="password-field-wrap">
+                            <input id="loginPassword" type="password" name="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
+                            <button type="button" class="password-toggle-btn" data-password-toggle="loginPassword" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                <span class="icon-show"><x-icon name="eye" :size="17" /></span>
+                                <span class="icon-hide" hidden><x-icon name="eye-off" :size="17" /></span>
+                            </button>
+                        </div>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.98rem; margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-primary" data-loading-text="Memproses masuk..." style="width: 100%; padding: 0.85rem; font-size: 0.98rem; margin-top: 0.5rem;">
                         Mlebu Saiki
                     </button>
                 </form>

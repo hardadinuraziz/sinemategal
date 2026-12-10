@@ -6576,3 +6576,175 @@ body.auth-landing-page main {
   }
 }
 
+/* ==========================================================================
+   Interface Interaction (IMK / HCI) Polish:
+   Clickable Posters, Auth Navigation, Password Toggle, Loading Guard,
+   Opt-in Audio Pill, Accessible Slider & Confirmation Dialog
+   ========================================================================== */
+.movie-poster-link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  border-radius: inherit;
+}
+
+.movie-poster-link:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: -2px;
+}
+
+.movie-card-hover-actions {
+  z-index: 4;
+}
+
+.movie-play-btn {
+  z-index: 4;
+}
+
+.auth-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.3rem 0.55rem 0.3rem 0.25rem;
+  border-radius: 8px;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.auth-back-link:hover {
+  color: var(--gold-500);
+  background: rgba(212, 168, 83, 0.08);
+}
+
+.password-field-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-field-wrap .form-control {
+  padding-right: 2.85rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 0.45rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn.is-loading {
+  opacity: 0.78;
+  pointer-events: none;
+  cursor: wait;
+}
+
+.audio-unlock-group {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 960;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(14, 17, 23, 0.92);
+  border: 1px solid rgba(212, 168, 83, 0.42);
+  border-radius: 999px;
+  padding: 0.28rem 0.35rem 0.28rem 0.28rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+}
+
+.audio-unlock-group .audio-unlock-pill {
+  position: static !important;
+  box-shadow: none !important;
+  padding: 0.48rem 0.9rem !important;
+  font-size: 0.8rem !important;
+  border-radius: 999px !important;
+}
+
+.audio-unlock-dismiss {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.audio-unlock-dismiss:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.seek-bar-container:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.confirm-modal-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(225, 29, 72, 0.14);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+  color: #fb7185;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 640px) {
+  .audio-unlock-group {
+    right: 0.75rem;
+    bottom: 5.25rem;
+  }
+
+  .confirm-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .confirm-modal-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+

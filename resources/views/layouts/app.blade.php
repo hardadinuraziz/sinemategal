@@ -311,7 +311,7 @@
                 </div>
                 <div class="player-timeline">
                     <span id="playerCurrentTime">00:00</span>
-                    <div id="playerSeekBar" class="seek-bar-container">
+                    <div id="playerSeekBar" class="seek-bar-container" role="slider" tabindex="0" aria-label="Posisi pemutaran audio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="00:00">
                         <div id="playerSeekFill" class="seek-bar-fill"></div>
                     </div>
                     <span id="playerTotalTime">03:45</span>
@@ -323,7 +323,7 @@
                 <button type="button" id="playlistToggleBtn" class="btn btn-secondary btn-sm playlist-toggle-btn" aria-expanded="false" aria-controls="rightPlaylistPanel">
                     Koleksi Musik
                 </button>
-                <button id="lyricsToggleBtn" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
+                <button type="button" id="lyricsToggleBtn" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="lyricsDrawer" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
                     Lirik
                 </button>
                 <div class="volume-container">
@@ -523,7 +523,7 @@
     </div>
 
     <!-- Lyrics Drawer (Ngapak & Terjemahan) -->
-    <div id="lyricsDrawer" class="lyrics-drawer">
+    <div id="lyricsDrawer" class="lyrics-drawer" role="dialog" aria-modal="false" aria-labelledby="lyricsTitle">
         <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-subtle); padding-bottom: 0.75rem;">
             <div>
                 <h4 id="lyricsTitle" style="font-size: 1rem; color: var(--text-main);">Lirik Tembang</h4>
@@ -538,14 +538,14 @@
     @endunless
 
     <!-- Global Paywall & VIP Modal (For Audio/Movies) -->
-    <div id="paywallModal" class="modal-backdrop">
+    <div id="paywallModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paywallModalTitle">
         <div class="modal-box">
-            <button type="button" class="modal-close" aria-label="Tutup">✕</button>
+            <button type="button" class="modal-close" aria-label="Tutup dialog VIP">✕</button>
             <div style="text-align: center;">
                 <div class="paywall-modal-emblem">
                     <x-icon name="lock" :size="24" />
                 </div>
-                <h3 style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Konten Eksklusif VIP Sebayu</h3>
+                <h3 id="paywallModalTitle" style="font-size: 1.4rem; color: var(--text-main); margin-bottom: 0.5rem;">Konten Eksklusif VIP Sebayu</h3>
                 <p id="paywallMessage" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.5rem;">
                     Konten kiye kusus kanggone Anggota Langganan VIP Dulur Wasgitel.
                 </p>
@@ -565,8 +565,28 @@
         </div>
     </div>
 
+    <!-- Global Accessible Confirmation Dialog (Replaces native browser confirm()) -->
+    <div id="confirmActionModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirmModalTitle" aria-describedby="confirmModalDesc">
+        <div class="modal-box" style="max-width: 440px;">
+            <button type="button" class="modal-close" id="confirmModalCloseBtn" aria-label="Tutup dialog konfirmasi">✕</button>
+            <div style="display: flex; align-items: flex-start; gap: 0.85rem; margin-bottom: 1.25rem;">
+                <div class="confirm-modal-icon" aria-hidden="true">
+                    <x-icon name="alert-triangle" :size="20" />
+                </div>
+                <div>
+                    <h3 id="confirmModalTitle" style="font-size: 1.18rem; color: var(--text-main); font-weight: 800; margin-bottom: 0.35rem;">Konfirmasi Tindakan</h3>
+                    <p id="confirmModalDesc" style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; margin: 0;">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
+                </div>
+            </div>
+            <div class="confirm-modal-actions">
+                <button type="button" id="confirmModalCancelBtn" class="btn btn-secondary">Batal</button>
+                <button type="button" id="confirmModalProceedBtn" class="btn btn-crimson">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Global Cinematic Video Preview Modal -->
-    <div id="videoPreviewModal" class="video-preview-modal" style="display: none;">
+    <div id="videoPreviewModal" class="video-preview-modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" style="display: none;">
         <div class="video-preview-backdrop" onclick="closeTrailerModal()"></div>
         <div class="video-preview-dialog">
             <div class="video-preview-header">
@@ -636,9 +656,130 @@
         };
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') window.closeTrailerModal();
+            if (e.key !== 'Escape') return;
+            window.closeTrailerModal();
+            document.querySelectorAll('.modal-backdrop.is-open').forEach((m) => m.classList.remove('is-open'));
+            const lyricsDrawer = document.getElementById('lyricsDrawer');
+            const lyricsBtn = document.getElementById('lyricsToggleBtn');
+            if (lyricsDrawer && lyricsDrawer.classList.contains('is-open')) {
+                lyricsDrawer.classList.remove('is-open');
+                if (lyricsBtn) lyricsBtn.setAttribute('aria-expanded', 'false');
+            }
+            const bottomPlayer = document.getElementById('bottomPlayer');
+            const playlistBtn = document.getElementById('playlistToggleBtn');
+            if (bottomPlayer && bottomPlayer.classList.contains('playlist-is-open')) {
+                bottomPlayer.classList.remove('playlist-is-open');
+                if (playlistBtn) playlistBtn.setAttribute('aria-expanded', 'false');
+            }
         });
         document.addEventListener('DOMContentLoaded', () => {
+            // Backdrop click-outside to close modals
+            document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) {
+                        backdrop.classList.remove('is-open');
+                    }
+                });
+            });
+
+            // Password visibility toggle buttons
+            document.querySelectorAll('[data-password-toggle]').forEach((toggleBtn) => {
+                toggleBtn.addEventListener('click', () => {
+                    const targetId = toggleBtn.getAttribute('data-password-toggle');
+                    const input = document.getElementById(targetId);
+                    if (!input) return;
+                    const showing = input.type === 'password';
+                    input.type = showing ? 'text' : 'password';
+                    toggleBtn.setAttribute('aria-pressed', String(showing));
+                    toggleBtn.setAttribute('aria-label', showing ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+                    const iconShow = toggleBtn.querySelector('.icon-show');
+                    const iconHide = toggleBtn.querySelector('.icon-hide');
+                    if (iconShow) iconShow.hidden = showing;
+                    if (iconHide) iconHide.hidden = !showing;
+                });
+            });
+
+            // Accessible Confirmation Dialog for destructive actions (replaces native confirm())
+            const confirmModal = document.getElementById('confirmActionModal');
+            const confirmTitleEl = document.getElementById('confirmModalTitle');
+            const confirmDescEl = document.getElementById('confirmModalDesc');
+            const confirmProceedBtn = document.getElementById('confirmModalProceedBtn');
+            const confirmCancelBtn = document.getElementById('confirmModalCancelBtn');
+            const confirmCloseBtn = document.getElementById('confirmModalCloseBtn');
+            let pendingConfirmForm = null;
+
+            const closeConfirmModal = () => {
+                if (confirmModal) confirmModal.classList.remove('is-open');
+                pendingConfirmForm = null;
+            };
+
+            if (confirmCancelBtn) confirmCancelBtn.addEventListener('click', closeConfirmModal);
+            if (confirmCloseBtn) confirmCloseBtn.addEventListener('click', closeConfirmModal);
+            if (confirmProceedBtn) {
+                confirmProceedBtn.addEventListener('click', () => {
+                    if (!pendingConfirmForm) return;
+                    const formToSubmit = pendingConfirmForm;
+                    formToSubmit.dataset.confirmed = '1';
+                    closeConfirmModal();
+                    if (typeof formToSubmit.requestSubmit === 'function') {
+                        formToSubmit.requestSubmit();
+                    } else {
+                        formToSubmit.submit();
+                    }
+                });
+            }
+
+            // Form submission confirmation + double-submit loading guard
+            document.addEventListener('submit', (e) => {
+                const form = e.target;
+                if (!(form instanceof HTMLFormElement)) return;
+
+                const confirmMsg = form.getAttribute('data-confirm-message');
+                if (confirmMsg && form.dataset.confirmed !== '1' && confirmModal) {
+                    e.preventDefault();
+                    pendingConfirmForm = form;
+                    if (confirmTitleEl) {
+                        confirmTitleEl.textContent = form.getAttribute('data-confirm-title') || 'Konfirmasi Tindakan';
+                    }
+                    if (confirmDescEl) {
+                        confirmDescEl.textContent = confirmMsg;
+                    }
+                    if (confirmProceedBtn) {
+                        confirmProceedBtn.textContent = form.getAttribute('data-confirm-label') || 'Ya, Lanjutkan';
+                    }
+                    confirmModal.classList.add('is-open');
+                    if (confirmCancelBtn) confirmCancelBtn.focus();
+                    return;
+                }
+
+                const submitBtn = e.submitter || form.querySelector('button[type="submit"][data-loading-text]');
+                if (submitBtn && submitBtn.hasAttribute('data-loading-text')) {
+                    if (submitBtn.dataset.submitting === '1') {
+                        e.preventDefault();
+                        return;
+                    }
+                    submitBtn.dataset.submitting = '1';
+                    submitBtn.dataset.originalHtml = submitBtn.innerHTML;
+                    submitBtn.classList.add('is-loading');
+                    submitBtn.setAttribute('aria-busy', 'true');
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = submitBtn.getAttribute('data-loading-text');
+                }
+            });
+
+            // Restore buttons if browser navigates back via bfcache
+            window.addEventListener('pageshow', () => {
+                document.querySelectorAll('button[data-submitting="1"]').forEach((btn) => {
+                    btn.dataset.submitting = '0';
+                    btn.classList.remove('is-loading');
+                    btn.removeAttribute('aria-busy');
+                    btn.disabled = false;
+                    if (btn.dataset.originalHtml) {
+                        btn.innerHTML = btn.dataset.originalHtml;
+                    }
+                });
+            });
+
             const mobileMenuBtn = document.getElementById('mobileMenuBtn');
             const mobileNavDrawer = document.getElementById('mobileNavDrawer');
             if (mobileMenuBtn && mobileNavDrawer) {

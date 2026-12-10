@@ -119,12 +119,12 @@
 </div>
 
 <!-- Modal Checkout Langganan VIP -->
-<div id="subModal" class="modal-backdrop">
+<div id="subModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
     <div class="modal-box">
-        <button class="modal-close" onclick="document.getElementById('subModal').classList.remove('is-open')">✕</button>
+        <button type="button" class="modal-close" aria-label="Tutup dialog langganan" onclick="document.getElementById('subModal').classList.remove('is-open')">✕</button>
         <div style="margin-bottom: 1.5rem;">
             <span class="badge badge-vip" style="margin-bottom: 0.5rem;">KONFIRMASI LANGGANAN</span>
-            <h3 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem;">Langganan VIP Sebayu</h3>
+            <h3 id="subModalTitle" style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.25rem;">Langganan VIP Sebayu</h3>
             <p id="subPlanTitle" style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;"></p>
         </div>
 
@@ -213,8 +213,8 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.92rem;">
-                Konfirmasi Pembayaran & Aktifkan VIP
+            <button type="submit" class="btn btn-primary" data-loading-text="Memproses langganan..." style="width: 100%; padding: 0.75rem; font-size: 0.92rem;">
+                Konfirmasi Pembayaran &amp; Aktifkan VIP
             </button>
         </form>
     </div>

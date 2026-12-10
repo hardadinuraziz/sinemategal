@@ -183,6 +183,7 @@
                 <div class="movie-card">
                     <div class="movie-poster-wrap">
                         <img decoding="async" src="{{ $rel->poster_url }}" alt="{{ $rel->title }}" class="movie-poster" loading="lazy">
+                        <a href="{{ route('movies.show', $rel->slug) }}" class="movie-poster-link" aria-label="Buka detail {{ $rel->title }}"></a>
                         <div class="movie-badge-top">
                             <span class="badge {{ $rel->access_badge['class'] }}">{{ $rel->access_badge['label'] }}</span>
                         </div>
@@ -211,12 +212,12 @@
 
 <!-- Modal Beli Tiket (Pay-Per-View Checkout) -->
 @if($movie->access_type === 'ticket')
-<div id="ticketModal" class="modal-backdrop">
+<div id="ticketModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
     <div class="modal-box">
-        <button class="modal-close" onclick="document.getElementById('ticketModal').classList.remove('is-open')">✕</button>
+        <button type="button" class="modal-close" aria-label="Tutup dialog pembelian tiket" onclick="document.getElementById('ticketModal').classList.remove('is-open')">✕</button>
         <div style="margin-bottom: 1.5rem;">
             <span class="badge badge-ticket" style="margin-bottom: 0.5rem;">PEMBELIAN TIKET</span>
-            <h3 style="font-size: 1.35rem; color: var(--text-main); font-weight: 800; margin-bottom: 0.2rem;">Konfirmasi Pembelian Tiket</h3>
+            <h3 id="ticketModalTitle" style="font-size: 1.35rem; color: var(--text-main); font-weight: 800; margin-bottom: 0.2rem;">Konfirmasi Pembelian Tiket</h3>
             <p style="color: var(--text-muted); font-size: 0.88rem;">{{ $movie->title }}</p>
         </div>
 
@@ -308,8 +309,8 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.92rem;">
-                Konfirmasi Pembayaran & Aktifkan Tiket
+            <button type="submit" class="btn btn-primary" data-loading-text="Memproses pembelian..." style="width: 100%; padding: 0.75rem; font-size: 0.92rem;">
+                Konfirmasi Pembayaran &amp; Aktifkan Tiket
             </button>
         </form>
     </div>

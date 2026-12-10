@@ -117,8 +117,8 @@
                     </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.8rem; font-size: 0.92rem;">
-                    Simulasikan Bayar & Isi Ulang Saldo
+                <button type="submit" class="btn btn-primary" data-loading-text="Memproses isi ulang..." style="width: 100%; padding: 0.8rem; font-size: 0.92rem;">
+                    Simulasikan Bayar &amp; Isi Ulang Saldo
                 </button>
             </form>
         </div>

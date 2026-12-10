@@ -201,6 +201,7 @@
                 <div class="movie-card">
                     <div class="movie-poster-wrap" data-trailer="{{ $movie->trailer_url }}">
                         <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
+                        <a href="{{ route('movies.show', $movie->slug) }}" class="movie-poster-link" aria-label="Buka detail {{ $movie->title }}"></a>
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-rank-badge tabular-nums">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</div>
                         <div class="movie-badge-top movie-badge-top--after-rank">
@@ -302,6 +303,7 @@
                 <div class="movie-card">
                     <div class="movie-poster-wrap" data-trailer="{{ $movie->trailer_url }}">
                         <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
+                        <a href="{{ route('movies.show', $movie->slug) }}" class="movie-poster-link" aria-label="Buka detail {{ $movie->title }}"></a>
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-badge-top">
                             <span class="badge badge-vip">VIP SEBAYU</span>
@@ -361,6 +363,7 @@
                 <div class="movie-card">
                     <div class="movie-poster-wrap" data-trailer="{{ $movie->trailer_url }}">
                         <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
+                        <a href="{{ route('movies.show', $movie->slug) }}" class="movie-poster-link" aria-label="Buka detail {{ $movie->title }}"></a>
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-badge-top">
                             <span class="badge badge-free">GRATIS</span>
@@ -467,75 +470,77 @@
             }
         };
 
-        // Load Dear God if no other track is actively playing
-        if (audio.paused && (!audio.currentSrc || !audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3'))) {
-            audio.src = dearGodSrc;
-            audio.loop = true;
-            audio.autoplay = true;
-            audio.playsInline = true;
-            audio.volume = audio.volume || 0.75;
-            audio.muted = false;
-            setDearGodUI(false);
-        }
-
-        const showUnlockPill = (isMutedPlaying = false) => {
-            if (document.getElementById('dearGodUnlockBtn')) {
-                return;
-            }
-            const btn = document.createElement('button');
-            btn.id = 'dearGodUnlockBtn';
-            btn.type = 'button';
-            btn.className = 'btn btn-primary audio-unlock-pill';
-            btn.innerHTML = isMutedPlaying
-                ? '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg><span>Aktifkan Suara: Dear God</span>'
-                : '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Putar: Dear God</span>';
-            btn.addEventListener('click', () => startDearGod());
-            document.body.appendChild(btn);
-        };
-
         const removeUnlockPill = () => {
             document.getElementById('dearGodUnlockBtn')?.remove();
         };
 
         const startDearGod = () => {
             if (!audio.currentSrc || !audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3')) {
-                return;
+                audio.src = dearGodSrc;
             }
             audio.muted = false;
             audio.play().then(() => {
                 setDearGodUI(true);
                 removeUnlockPill();
             }).catch(() => {
-                showUnlockPill(false);
+                if (typeof window.showSinemaToast === 'function') {
+                    window.showSinemaToast('Audio belum dapat diputar otomatis oleh browser.');
+                }
             });
         };
 
-        if (audio.paused && audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3')) {
-            // 1. Try full unmuted autoplay immediately
-            audio.play().then(() => {
-                audio.muted = false;
-                setDearGodUI(true);
-            }).catch(() => {
-                // 2. Browser blocked unmuted autoplay: start muted autoplay immediately so track runs from 0:00,
-                //    then unmute seamlessly on the first user gesture
-                audio.muted = true;
-                audio.play().then(() => {
-                    setDearGodUI(true);
-                    showUnlockPill(true);
-                }).catch(() => {
-                    showUnlockPill(false);
-                });
+        const showOptInPill = () => {
+            if (document.getElementById('dearGodUnlockBtn')) {
+                return;
+            }
+            try {
+                if (sessionStorage.getItem('sinema_dismiss_deargod_pill') === '1') {
+                    return;
+                }
+            } catch (e) {}
 
-                const unmuteOnGesture = () => {
-                    if (audio.currentSrc && audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3')) {
-                        startDearGod();
-                    }
-                };
-                document.addEventListener('pointerdown', unmuteOnGesture, { once: true, passive: true });
-                document.addEventListener('touchstart', unmuteOnGesture, { once: true, passive: true });
-                document.addEventListener('keydown', unmuteOnGesture, { once: true, passive: true });
+            const wrapper = document.createElement('div');
+            wrapper.id = 'dearGodUnlockBtn';
+            wrapper.className = 'audio-unlock-group';
+            wrapper.setAttribute('role', 'region');
+            wrapper.setAttribute('aria-label', 'Kontrol musik latar');
+
+            const playBtn = document.createElement('button');
+            playBtn.type = 'button';
+            playBtn.className = 'btn btn-primary audio-unlock-pill';
+            playBtn.innerHTML = '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>Putar: Dear God</span>';
+            playBtn.addEventListener('click', startDearGod);
+
+            const closeBtn = document.createElement('button');
+            closeBtn.type = 'button';
+            closeBtn.className = 'audio-unlock-dismiss';
+            closeBtn.setAttribute('aria-label', 'Tutup saran putar Dear God');
+            closeBtn.textContent = '✕';
+            closeBtn.addEventListener('click', () => {
+                try {
+                    sessionStorage.setItem('sinema_dismiss_deargod_pill', '1');
+                } catch (e) {}
+                removeUnlockPill();
             });
+
+            wrapper.appendChild(playBtn);
+            wrapper.appendChild(closeBtn);
+            document.body.appendChild(wrapper);
+        };
+
+        // Respect User Control & Freedom (WCAG 1.4.2): cue track paused without forced autoplay
+        if (audio.paused && (!audio.currentSrc || !audio.currentSrc.includes('dear-god-avenged-sevenfold.mp3'))) {
+            audio.src = dearGodSrc;
+            audio.loop = true;
+            audio.autoplay = false;
+            audio.playsInline = true;
+            audio.volume = audio.volume || 0.75;
+            audio.muted = false;
+            setDearGodUI(false);
+            showOptInPill();
         }
+
+        audio.addEventListener('play', removeUnlockPill);
     });
 </script>
 @endsection

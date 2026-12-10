@@ -199,7 +199,12 @@
       const current = ytPlayer.getCurrentTime() || 0;
       const duration = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
       if (duration > 0) {
-        if (seekFill) seekFill.style.width = `${Math.min(100, (current / duration) * 100)}%`;
+        const pct = Math.min(100, Math.max(0, (current / duration) * 100));
+        if (seekFill) seekFill.style.width = `${pct}%`;
+        if (seekBar) {
+          seekBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+          seekBar.setAttribute('aria-valuetext', `${formatTime(current)} dari ${formatTime(duration)}`);
+        }
         if (totalTimeEl) totalTimeEl.textContent = formatTime(duration);
       }
       if (currentTimeEl) currentTimeEl.textContent = formatTime(current);
@@ -423,8 +428,8 @@
           const msgEl = document.getElementById('paywallMessage');
           if (msgEl) msgEl.textContent = data.message || 'Tembang kiye butuh Akses VIP.';
           paywallModal.classList.add('is-open');
-        } else {
-          alert(data.message || 'Tembang kiye khusus Anggota VIP Dulur Wasgitel.');
+        } else if (typeof window.showSinemaToast === 'function') {
+          window.showSinemaToast(data.message || 'Tembang kiye khusus Anggota VIP Dulur Wasgitel.');
         }
         return;
       }
@@ -486,8 +491,12 @@
     if (!isDraggingSeek && !activeYoutubeVideoId) {
       const current = audio.currentTime;
       const duration = audio.duration || 1;
-      const pct = (current / duration) * 100;
+      const pct = Math.min(100, Math.max(0, (current / duration) * 100));
       if (seekFill) seekFill.style.width = `${pct}%`;
+      if (seekBar && !isNaN(audio.duration)) {
+        seekBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+        seekBar.setAttribute('aria-valuetext', `${formatTime(current)} dari ${formatTime(audio.duration)}`);
+      }
       if (currentTimeEl) currentTimeEl.textContent = formatTime(current);
       if (totalTimeEl && !isNaN(audio.duration)) totalTimeEl.textContent = formatTime(audio.duration);
     }
@@ -547,20 +556,68 @@
     });
   }
 
-  // Seekbar click & drag
+  function seekToFraction(fraction) {
+    const clamped = Math.max(0, Math.min(1, fraction));
+    if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getDuration === 'function') {
+      const duration = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
+      if (duration > 0 && typeof ytPlayer.seekTo === 'function') {
+        ytPlayer.seekTo(clamped * duration, true);
+        if (seekFill) seekFill.style.width = `${clamped * 100}%`;
+        if (seekBar) {
+          seekBar.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+          seekBar.setAttribute('aria-valuetext', `${formatTime(clamped * duration)} dari ${formatTime(duration)}`);
+        }
+      }
+      return;
+    }
+    if (!audio.duration || isNaN(audio.duration)) return;
+    audio.currentTime = clamped * audio.duration;
+    if (seekFill) seekFill.style.width = `${clamped * 100}%`;
+    if (seekBar) {
+      seekBar.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+      seekBar.setAttribute('aria-valuetext', `${formatTime(audio.currentTime)} dari ${formatTime(audio.duration)}`);
+    }
+  }
+
+  // Seekbar click & keyboard slider controls
   if (seekBar) {
     seekBar.addEventListener('click', (e) => {
       const rect = seekBar.getBoundingClientRect();
-      const clickPos = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getDuration === 'function') {
-        const duration = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
-        if (duration > 0 && typeof ytPlayer.seekTo === 'function') {
-          ytPlayer.seekTo(clickPos * duration, true);
+      if (!rect.width) return;
+      seekToFraction((e.clientX - rect.left) / rect.width);
+    });
+
+    seekBar.addEventListener('keydown', (e) => {
+      const getProgress = () => {
+        if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getDuration === 'function' && typeof ytPlayer.getCurrentTime === 'function') {
+          const dur = ytPlayer.getDuration() || (currentTrackData?.duration_seconds || 0);
+          return dur > 0 ? { cur: ytPlayer.getCurrentTime() || 0, dur } : null;
         }
-        return;
+        return audio.duration && !isNaN(audio.duration) ? { cur: audio.currentTime, dur: audio.duration } : null;
+      };
+
+      const progress = getProgress();
+      if (!progress) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        seekToFraction((progress.cur + 5) / progress.dur);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        seekToFraction((progress.cur - 5) / progress.dur);
+      } else if (e.key === 'PageUp') {
+        e.preventDefault();
+        seekToFraction((progress.cur + 15) / progress.dur);
+      } else if (e.key === 'PageDown') {
+        e.preventDefault();
+        seekToFraction((progress.cur - 15) / progress.dur);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        seekToFraction(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        seekToFraction(1);
       }
-      if (!audio.duration) return;
-      audio.currentTime = clickPos * audio.duration;
     });
   }
 
@@ -579,7 +636,8 @@
   // Lyrics drawer toggle
   if (lyricsToggleBtn && lyricsDrawer) {
     lyricsToggleBtn.addEventListener('click', () => {
-      lyricsDrawer.classList.toggle('is-open');
+      const isOpen = lyricsDrawer.classList.toggle('is-open');
+      lyricsToggleBtn.setAttribute('aria-expanded', String(isOpen));
     });
   }
 
@@ -594,6 +652,7 @@
   if (closeLyricsBtn && lyricsDrawer) {
     closeLyricsBtn.addEventListener('click', () => {
       lyricsDrawer.classList.remove('is-open');
+      if (lyricsToggleBtn) lyricsToggleBtn.setAttribute('aria-expanded', 'false');
     });
   }
 

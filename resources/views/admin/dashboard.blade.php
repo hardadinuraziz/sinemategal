@@ -161,7 +161,7 @@
                                 <div style="display: flex; justify-content: flex-end; gap: 0.35rem;">
                                     <a href="{{ route('movies.show', $m->slug) }}" class="btn btn-secondary btn-sm" title="Lihat film">Lihat</a>
                                     <button type="button" class="btn btn-secondary btn-sm" onclick='openEditMovieModal(@json($m))' title="Edit data & ganti video" style="font-weight: 600;">Edit / Ganti Video</button>
-                                    <form action="{{ route('admin.movies.destroy', $m->id) }}" method="POST" onsubmit="return confirm('Hapus film {{ $m->title }}?');" style="display: inline;">
+                                    <form action="{{ route('admin.movies.destroy', $m->id) }}" method="POST" data-confirm-title="Hapus Film?" data-confirm-message="Film &quot;{{ $m->title }}&quot; akan dihapus permanen dari katalog Sinema Tegal." data-confirm-label="Ya, Hapus Film" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--rose-600);" title="Hapus">Hapus</button>
@@ -227,7 +227,7 @@
                             <td style="text-align: right;">
                                 <div style="display: flex; justify-content: flex-end; gap: 0.35rem;">
                                     <button type="button" class="btn btn-secondary btn-sm" onclick='openEditTrackModal(@json($t))'>Edit</button>
-                                    <form action="{{ route('admin.tracks.destroy', $t->id) }}" method="POST" onsubmit="return confirm('Hapus tembang {{ $t->title }}?');" style="display: inline;">
+                                    <form action="{{ route('admin.tracks.destroy', $t->id) }}" method="POST" data-confirm-title="Hapus Tembang?" data-confirm-message="Tembang &quot;{{ $t->title }}&quot; akan dihapus permanen dari katalog musik." data-confirm-label="Ya, Hapus Tembang" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-secondary btn-sm" style="color: var(--rose-600);">Hapus</button>

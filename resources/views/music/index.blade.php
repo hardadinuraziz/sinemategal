@@ -120,7 +120,11 @@
 
                     <div class="track-card-right">
                         <div style="display: flex; align-items: center; gap: 0.65rem;">
-                            <span class="badge badge-free">GRATIS</span>
+                            @if($track->access_type === 'vip')
+                                <span class="badge badge-vip">VIP</span>
+                            @else
+                                <span class="badge badge-free">GRATIS</span>
+                            @endif
 
                             <a href="{{ route('music.show', $track->slug) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;" title="Lirik &amp; Terjemahan">
                                 Lirik
