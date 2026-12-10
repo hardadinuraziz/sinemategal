@@ -333,7 +333,26 @@
             </div>
         </div>
         <section id="rightPlaylistPanel" class="right-playlist-panel" aria-label="Koleksi musik">
-          <section class="right-playlist-collection" aria-labelledby="tembangDolananTitle">
+          <div class="playlist-sheet-header">
+              <div class="playlist-sheet-top">
+                  <div>
+                      <div class="playlist-sheet-title">Koleksi Musik</div>
+                      <div class="playlist-sheet-subtitle">5 album pilihan &bull; ketuk lagu untuk memutar</div>
+                  </div>
+                  <button type="button" id="closePlaylistBtn" class="playlist-sheet-close" aria-label="Tutup Koleksi Musik">✕</button>
+              </div>
+              <div class="playlist-filter-tabs" role="tablist" aria-label="Filter album musik">
+                  <button type="button" class="playlist-filter-tab is-active" data-playlist-filter="all" aria-pressed="true">Semua</button>
+                  <button type="button" class="playlist-filter-tab" data-playlist-filter="tembang-dolanan" aria-pressed="false">Dolanan</button>
+                  <button type="button" class="playlist-filter-tab" data-playlist-filter="musik-jawa" aria-pressed="false">Musik Jawa</button>
+                  <button type="button" class="playlist-filter-tab" data-playlist-filter="lagu-populer" aria-pressed="false">Populer</button>
+                  <button type="button" class="playlist-filter-tab" data-playlist-filter="cover-ajeng-febria" aria-pressed="false">Ajeng Febria</button>
+                  <button type="button" class="playlist-filter-tab" data-playlist-filter="lagu-jawa-populer" aria-pressed="false">Jawa Populer</button>
+              </div>
+          </div>
+
+          <div class="right-playlist-scroll">
+          <section class="right-playlist-collection" data-playlist-group="tembang-dolanan" aria-labelledby="tembangDolananTitle">
             <div class="right-playlist-heading">
                 <div>
                     <span class="right-playlist-eyebrow">KOLEKSI LAGU ANAK</span>
@@ -342,7 +361,7 @@
                 </div>
                 @if($tembangDolananPlaylist)
                     <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $tembangDolananPlaylist->id }})" aria-label="Putar semua Tembang Dolanan">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                 @endif
             </div>
@@ -352,12 +371,12 @@
                     @foreach($tembangDolananPlaylist->tracks as $index => $track)
                         <li>
                             <button type="button" class="tembang-dolanan-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
-                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
                                 </span>
-                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                                <span class="playlist-track-duration tabular-nums">{{ $track->duration_string }}</span>
                             </button>
                         </li>
                     @endforeach
@@ -365,14 +384,14 @@
                 <p class="playlist-attribution">
                     Audio: <a href="https://commons.wikimedia.org/wiki/File:Gundul-Gundul_Pacul.ogg" target="_blank" rel="noopener">Putri Sari Wahyuningsih &amp; Sekar Kinanthi</a>,
                     <a href="https://commons.wikimedia.org/wiki/File:Gending_Lir-Ilir.ogg" target="_blank" rel="noopener">Dewinta Sanggar Seni Laras Siwi</a>, dan
-                    <a href="https://commons.wikimedia.org/wiki/File:Cublak-Cublak_Suweng.ogg" target="_blank" rel="noopener">Kinanthi Nugroho &amp; Fandy Aprianto Rohman</a> (CC BY-SA 4.0). Suwe Ora Jamu dan Menthok-Menthok memakai audio demo sementara.
+                    <a href="https://commons.wikimedia.org/wiki/File:Cublak-Cublak_Suweng.ogg" target="_blank" rel="noopener">Kinanthi Nugroho &amp; Fandy Aprianto Rohman</a> (CC BY-SA 4.0).
                 </p>
             @else
                 <p class="playlist-empty">Koleksi lagu akan tampil setelah data playlist dimuat.</p>
             @endif
           </section>
 
-          <section class="right-playlist-collection" aria-labelledby="musikJawaTitle">
+          <section class="right-playlist-collection" data-playlist-group="musik-jawa" aria-labelledby="musikJawaTitle">
             <div class="right-playlist-heading">
                 <div>
                     <span class="right-playlist-eyebrow">PILIHAN LAGU JAWA</span>
@@ -381,7 +400,7 @@
                 </div>
                 @if($musikJawaPlaylist)
                     <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $musikJawaPlaylist->id }})" aria-label="Putar semua Musik Jawa">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                 @endif
             </div>
@@ -391,25 +410,25 @@
                     @foreach($musikJawaPlaylist->tracks as $index => $track)
                         <li>
                             <button type="button" class="musik-jawa-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
-                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
                                 </span>
-                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                                <span class="playlist-track-duration tabular-nums">{{ $track->duration_string }}</span>
                             </button>
                         </li>
                     @endforeach
                 </ol>
                 <p class="playlist-attribution">
-                    Semua lagu memakai berkas MP3 lokal yang disediakan pengguna.
+                    Berkas MP3 lokal pilihan pengguna.
                 </p>
             @else
                 <p class="playlist-empty">Koleksi Musik Jawa akan tampil setelah data playlist dimuat.</p>
             @endif
           </section>
 
-          <section class="right-playlist-collection" aria-labelledby="laguPopulerTitle">
+          <section class="right-playlist-collection" data-playlist-group="lagu-populer" aria-labelledby="laguPopulerTitle">
             <div class="right-playlist-heading">
                 <div>
                     <span class="right-playlist-eyebrow">ALBUM PILIHAN</span>
@@ -418,7 +437,7 @@
                 </div>
                 @if($laguPopulerPlaylist)
                     <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $laguPopulerPlaylist->id }})" aria-label="Putar semua Lagu Populer">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                 @endif
             </div>
@@ -428,12 +447,12 @@
                     @foreach($laguPopulerPlaylist->tracks as $index => $track)
                         <li>
                             <button type="button" class="lagu-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
-                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
                                 </span>
-                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                                <span class="playlist-track-duration tabular-nums">{{ $track->duration_string }}</span>
                             </button>
                         </li>
                     @endforeach
@@ -446,7 +465,7 @@
             @endif
           </section>
 
-          <section class="right-playlist-collection" aria-labelledby="coverAjengFebriaTitle">
+          <section class="right-playlist-collection" data-playlist-group="cover-ajeng-febria" aria-labelledby="coverAjengFebriaTitle">
             <div class="right-playlist-heading">
                 <div>
                     <span class="right-playlist-eyebrow">ALBUM COVER</span>
@@ -455,7 +474,7 @@
                 </div>
                 @if($coverAjengFebriaPlaylist)
                     <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $coverAjengFebriaPlaylist->id }})" aria-label="Putar semua Cover Ajeng Febria">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                 @endif
             </div>
@@ -465,12 +484,12 @@
                     @foreach($coverAjengFebriaPlaylist->tracks as $index => $track)
                         <li>
                             <button type="button" class="ajeng-febria-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
-                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
                                 </span>
-                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                                <span class="playlist-track-duration tabular-nums">{{ $track->duration_string }}</span>
                             </button>
                         </li>
                     @endforeach
@@ -483,7 +502,7 @@
             @endif
           </section>
 
-          <section class="right-playlist-collection" aria-labelledby="laguJawaPopulerTitle">
+          <section class="right-playlist-collection" data-playlist-group="lagu-jawa-populer" aria-labelledby="laguJawaPopulerTitle">
             <div class="right-playlist-heading">
                 <div>
                     <span class="right-playlist-eyebrow">KOLEKSI HITS JAWA</span>
@@ -492,7 +511,7 @@
                 </div>
                 @if($laguJawaPopulerPlaylist)
                     <button type="button" class="playlist-play-all" onclick="window.playPlaylist({{ $laguJawaPopulerPlaylist->id }})" aria-label="Putar semua Lagu Jawa Populer">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
                     </button>
                 @endif
             </div>
@@ -502,12 +521,12 @@
                     @foreach($laguJawaPopulerPlaylist->tracks as $index => $track)
                         <li>
                             <button type="button" class="lagu-jawa-populer-track" data-track-id="{{ $track->id }}" onclick="window.playTrackById({{ $track->id }})">
-                                <span class="playlist-track-number">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                                <span class="playlist-track-number tabular-nums">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="playlist-track-copy">
                                     <span class="playlist-track-title">{{ $track->title }}</span>
                                     <span class="playlist-track-artist">{{ $track->artist }}</span>
                                 </span>
-                                <span class="playlist-track-duration">{{ $track->duration_string }}</span>
+                                <span class="playlist-track-duration tabular-nums">{{ $track->duration_string }}</span>
                             </button>
                         </li>
                     @endforeach
@@ -519,6 +538,7 @@
                 <p class="playlist-empty">Koleksi Lagu Jawa Populer akan tampil setelah data playlist dimuat.</p>
             @endif
           </section>
+          </div>
         </section>
     </div>
 
@@ -697,6 +717,45 @@
             }
         });
         document.addEventListener('DOMContentLoaded', () => {
+            // Streamax Playlist Sheet: close button, outside click & album filter tabs
+            const bottomPlayerEl = document.getElementById('bottomPlayer');
+            const playlistToggleEl = document.getElementById('playlistToggleBtn');
+            const closePlaylistBtn = document.getElementById('closePlaylistBtn');
+            const playlistScroll = document.querySelector('#rightPlaylistPanel .right-playlist-scroll');
+            const playlistFilterBtns = document.querySelectorAll('[data-playlist-filter]');
+            const playlistGroups = document.querySelectorAll('.right-playlist-collection[data-playlist-group]');
+
+            const closePlaylistSheet = () => {
+                if (bottomPlayerEl) bottomPlayerEl.classList.remove('playlist-is-open');
+                if (playlistToggleEl) playlistToggleEl.setAttribute('aria-expanded', 'false');
+            };
+
+            if (closePlaylistBtn) {
+                closePlaylistBtn.addEventListener('click', closePlaylistSheet);
+            }
+
+            document.addEventListener('click', (e) => {
+                if (bottomPlayerEl && bottomPlayerEl.classList.contains('playlist-is-open') && !bottomPlayerEl.contains(e.target)) {
+                    closePlaylistSheet();
+                }
+            });
+
+            playlistFilterBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.getAttribute('data-playlist-filter');
+                    playlistFilterBtns.forEach((b) => {
+                        const active = b === btn;
+                        b.classList.toggle('is-active', active);
+                        b.setAttribute('aria-pressed', String(active));
+                    });
+                    playlistGroups.forEach((group) => {
+                        const match = target === 'all' || group.getAttribute('data-playlist-group') === target;
+                        group.hidden = !match;
+                    });
+                    if (playlistScroll) playlistScroll.scrollTop = 0;
+                });
+            });
+
             // Backdrop click-outside to close modals
             document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
                 backdrop.addEventListener('click', (e) => {

@@ -6920,8 +6920,15 @@ html[data-skin="cinema-classic"] .culture-gallery-card {
   }
 
   .bottom-player.playlist-is-open .right-playlist-panel {
-    bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important;
-    max-height: 55dvh !important;
+    position: absolute !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(100% + 0.5rem) !important;
+    height: auto !important;
+    max-height: min(64dvh, 470px) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 18px !important;
   }
 
   .lyrics-drawer {
@@ -7092,6 +7099,312 @@ html[data-skin="cinema-classic"] .culture-gallery-card {
     font-size: 1.15rem !important;
   }
 }
+
+/* ==========================================================================
+   STREAMAX PLAYLIST SHEET & ZERO-AERO MUSIC TRACKLIST POLISH
+   ========================================================================== */
+html[data-skin="cinema-classic"] .player-play-btn,
+html[data-skin="cinema-classic"] .playlist-play-all,
+html[data-skin="cinema-classic"] .track-play-btn {
+  background: #c81e1e !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 4px 12px rgba(200, 30, 30, 0.35) !important;
+  text-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .player-play-btn:hover,
+html[data-skin="cinema-classic"] .playlist-play-all:hover,
+html[data-skin="cinema-classic"] .track-play-btn:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  transform: scale(1.04) !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-panel {
+  background: #111218 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html[data-skin="cinema-classic"] .bottom-player.playlist-is-open .right-playlist-panel {
+  background: #111218 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.72) !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.playlist-sheet-header {
+  flex: 0 0 auto;
+  padding: 0.85rem 1rem 0.7rem;
+  background: #15161e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.playlist-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.playlist-sheet-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #f4f4f5;
+  line-height: 1.2;
+}
+
+.playlist-sheet-subtitle {
+  font-size: 0.7rem;
+  color: #8e8e99;
+  margin-top: 0.14rem;
+}
+
+.playlist-sheet-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+  font-size: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.playlist-sheet-close:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.playlist-filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0.1rem;
+}
+
+.playlist-filter-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.playlist-filter-tab {
+  flex: 0 0 auto;
+  padding: 0.34rem 0.78rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #a1a1aa;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.playlist-filter-tab:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.playlist-filter-tab.is-active {
+  background: #c81e1e;
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #ffffff;
+}
+
+.right-playlist-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.75rem 0.85rem 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-collection {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: none !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-collection[hidden] {
+  display: none !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-collection:not([hidden]) ~ .right-playlist-collection:not([hidden]) {
+  margin-top: 1rem !important;
+  padding-top: 1rem !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-heading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  margin-bottom: 0.55rem !important;
+  padding: 0 0.25rem;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-heading h2 {
+  font-size: 0.96rem !important;
+  font-weight: 800 !important;
+  color: #f4f4f5 !important;
+  line-height: 1.25 !important;
+  margin: 0.12rem 0 0 !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-heading p {
+  font-size: 0.7rem !important;
+  color: #8e8e99 !important;
+  margin: 0.1rem 0 0 !important;
+}
+
+html[data-skin="cinema-classic"] .playlist-play-all {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+html[data-skin="cinema-classic"] .right-playlist-tracks {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  list-style: none !important;
+}
+
+html[data-skin="cinema-classic"] .tembang-dolanan-track,
+html[data-skin="cinema-classic"] .musik-jawa-track,
+html[data-skin="cinema-classic"] .lagu-populer-track,
+html[data-skin="cinema-classic"] .ajeng-febria-track,
+html[data-skin="cinema-classic"] .lagu-jawa-populer-track {
+  display: flex !important;
+  width: 100% !important;
+  align-items: center !important;
+  gap: 0.7rem !important;
+  padding: 0.54rem 0.65rem !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #f4f4f5 !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: background-color 0.16s ease, border-color 0.16s ease !important;
+  transform: none !important;
+}
+
+html[data-skin="cinema-classic"] .tembang-dolanan-track:hover,
+html[data-skin="cinema-classic"] .musik-jawa-track:hover,
+html[data-skin="cinema-classic"] .lagu-populer-track:hover,
+html[data-skin="cinema-classic"] .ajeng-febria-track:hover,
+html[data-skin="cinema-classic"] .lagu-jawa-populer-track:hover {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(255, 255, 255, 0.09) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+html[data-skin="cinema-classic"] .tembang-dolanan-track.is-playing,
+html[data-skin="cinema-classic"] .musik-jawa-track.is-playing,
+html[data-skin="cinema-classic"] .lagu-populer-track.is-playing,
+html[data-skin="cinema-classic"] .ajeng-febria-track.is-playing,
+html[data-skin="cinema-classic"] .lagu-jawa-populer-track.is-playing {
+  background: rgba(200, 30, 30, 0.16) !important;
+  border-color: rgba(239, 68, 68, 0.45) !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .is-playing .playlist-track-number {
+  color: #f87171 !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .is-playing .playlist-track-title {
+  color: #ffffff !important;
+}
+
+html[data-skin="cinema-classic"] .is-playing .playlist-track-duration {
+  color: #eab763 !important;
+}
+
+html[data-skin="cinema-classic"] .playlist-track-number {
+  width: 22px;
+  flex-shrink: 0;
+  font-size: 0.72rem !important;
+  color: #71717a !important;
+}
+
+html[data-skin="cinema-classic"] .playlist-track-copy {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+html[data-skin="cinema-classic"] .playlist-track-title {
+  font-size: 0.83rem !important;
+  font-weight: 700 !important;
+  color: #f4f4f5 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-skin="cinema-classic"] .playlist-track-artist {
+  font-size: 0.72rem !important;
+  color: #a1a1aa !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+html[data-skin="cinema-classic"] .playlist-track-duration {
+  flex-shrink: 0;
+  font-size: 0.72rem !important;
+  color: #8e8e99 !important;
+}
+
+html[data-skin="cinema-classic"] .playlist-attribution {
+  margin-top: 0.5rem !important;
+  padding: 0 0.25rem !important;
+  font-size: 0.66rem !important;
+  line-height: 1.45 !important;
+  color: #71717a !important;
+}
+
+@media (min-width: 1200px) {
+  .playlist-sheet-close {
+    display: none;
+  }
+
+  html[data-skin="cinema-classic"] .right-playlist-panel {
+    padding: 0 !important;
+  }
+}
+
 
 
 
