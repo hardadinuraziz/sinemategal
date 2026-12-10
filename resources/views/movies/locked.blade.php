@@ -5,72 +5,77 @@
 @section('content')
 <div class="container" style="padding-top: 3rem;">
     <div class="paywall-card">
-        <div class="paywall-icon">🔒</div>
+        <div class="paywall-icon">
+            <x-icon name="lock" :size="28" />
+        </div>
 
-        <h1 style="font-size: 2rem; color: #fff; margin-bottom: 0.5rem;">
+        <h1 style="font-size: 2rem; color: var(--text-main); margin-bottom: 0.5rem;">
             Akses Film Dikunci
         </h1>
-        <div style="font-size: 1.1rem; color: var(--gold-400); font-weight: 700; margin-bottom: 1rem;">
+        <div style="font-size: 1.1rem; color: var(--gold-500); font-weight: 700; margin-bottom: 1rem;">
             "{{ $movie->title }}"
         </div>
 
-        <p style="color: #cbd5e1; font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">
+        <p style="color: var(--text-body); font-size: 1rem; line-height: 1.6; margin-bottom: 2rem;">
             {{ $accessCheck['message'] ?? 'Film kiye butuh hak akses kusus nggo nonton.' }}
         </p>
 
         @if($movie->access_type === 'ticket')
             <!-- Ticket Paywall Option -->
-            <div style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.4); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+            <div style="background: rgba(200, 30, 30, 0.08); border: 1px solid rgba(220, 38, 38, 0.35); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; gap: 1rem; flex-wrap: wrap;">
                     <div>
-                        <div style="font-weight: 800; color: #fff; font-size: 1.1rem;">Tiket Premiere Bioskop Rakyat</div>
-                        <div style="font-size: 0.8rem; color: #fda4af;">Aktif 7 dina, bisa diputer bola-bali sak karepe</div>
+                        <div style="font-weight: 800; color: var(--text-main); font-size: 1.1rem;">Tiket Premiere Bioskop Rakyat</div>
+                        <div style="font-size: 0.82rem; color: var(--text-muted);">Aktif 7 dina, bisa diputer bola-bali sak karepe</div>
                     </div>
-                    <div style="font-size: 1.6rem; font-weight: 900; color: #fff;">
+                    <div class="tabular-nums" style="font-size: 1.55rem; font-weight: 800; color: var(--text-main);">
                         {{ $movie->formatted_price }}
                     </div>
                 </div>
 
-                <div style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 1.25rem;">
-                    Saldo Dompet Bahari Sampeyan: <strong style="color: var(--gold-400);">Rp {{ number_format(Auth::user()->wallet_balance ?? 0, 0, ',', '.') }}</strong>
+                <div style="font-size: 0.85rem; color: var(--text-body); margin-bottom: 1.25rem;">
+                    Saldo Dompet Bahari Sampeyan: <strong class="tabular-nums" style="color: var(--gold-500);">Rp {{ number_format(Auth::user()->wallet_balance ?? 0, 0, ',', '.') }}</strong>
                 </div>
 
                 <form method="POST" action="{{ route('movies.buy-ticket', $movie->id) }}">
                     @csrf
                     <div class="form-group" style="margin-bottom: 1rem;">
-                        <label class="form-label" style="font-size: 0.8rem; font-weight: 700; color: #fff;">Pilih Metode Pembayaran (Simulasi Dummy):</label>
-                        <select name="payment_method" class="form-control" style="background: var(--bg-surface); color: var(--text-main); border-color: var(--border-color);">
+                        <label for="lockedPaymentMethod" class="form-label" style="font-size: 0.82rem; font-weight: 700;">Pilih Metode Pembayaran:</label>
+                        <select id="lockedPaymentMethod" name="payment_method" class="form-control">
                             <option value="dompet_bahari">Dompet Bahari (Potong Saldo Akun)</option>
                             <option value="qris">QRIS Instan (GoPay / OVO / DANA / ShopeePay)</option>
-                            <option value="tf_bca">Transfer Bank — Virtual Account BCA (8801 0283 9941 001)</option>
-                            <option value="tf_bri">Transfer Bank — BRIVA BRI (1120 0098 7761 234)</option>
-                            <option value="tf_mandiri">Transfer Bank — Mandiri VA (8902 2001 4451 889)</option>
-                            <option value="tf_bni">Transfer Bank — Virtual Account BNI (9881 4420 7781 002)</option>
+                            <option value="tf_bca">Transfer Bank &mdash; Virtual Account BCA</option>
+                            <option value="tf_bri">Transfer Bank &mdash; BRIVA BRI</option>
+                            <option value="tf_mandiri">Transfer Bank &mdash; Mandiri VA</option>
+                            <option value="tf_bni">Transfer Bank &mdash; Virtual Account BNI</option>
                         </select>
                     </div>
-                    <button type="submit" class="btn btn-crimson" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
-                        🎟️ Bayar & Aktifkan Tiket Sekarang
+                    <button type="submit" class="btn btn-crimson" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+                        <x-icon name="ticket" :size="17" />
+                        <span>Bayar &amp; Aktifkan Tiket Sekarang</span>
                     </button>
                 </form>
             </div>
         @else
             <!-- VIP Subscription Option -->
-            <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
-                <div style="font-weight: 800; color: var(--gold-400); font-size: 1.1rem; margin-bottom: 0.4rem;">
+            <div style="background: rgba(217, 119, 6, 0.08); border: 1px solid rgba(217, 119, 6, 0.35); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
+                <div style="font-weight: 800; color: var(--gold-500); font-size: 1.1rem; margin-bottom: 0.4rem;">
                     Langganan VIP Sebayu
                 </div>
-                <div style="font-size: 0.88rem; color: #cbd5e1; margin-bottom: 1.25rem;">
+                <div style="font-size: 0.88rem; color: var(--text-body); margin-bottom: 1.25rem;">
                     Kanthi langganan VIP, sampeyan bisa nonton kabeh film arsip wayang lan tembang audio kualitas dhuwur tanpa wates.
                 </div>
-                <a href="{{ route('subscriptions.index') }}" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem;">
-                    👑 Deleng Pilihan Paket VIP (Mulai Rp 29.000)
+                <a href="{{ route('subscriptions.index') }}" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.95rem;">
+                    <x-icon name="crown" :size="17" />
+                    <span>Deleng Pilihan Paket VIP (Mulai Rp 29.000)</span>
                 </a>
             </div>
         @endif
 
-        <div style="display: flex; gap: 1rem; justify-content: center;">
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap;">
             <a href="{{ route('movies.show', $movie->slug) }}" class="btn btn-secondary">
-                ← Bali menyang Detail Film
+                <x-icon name="arrow-left" :size="15" />
+                <span>Bali menyang Detail Film</span>
             </a>
             <a href="{{ route('movies.index') }}" class="btn btn-secondary">
                 Deleng Film Liyane

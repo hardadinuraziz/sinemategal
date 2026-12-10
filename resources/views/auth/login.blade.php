@@ -20,8 +20,8 @@
                 </div>
 
                 @if($errors->any())
-                    <div class="flash-message flash-error" style="margin-bottom: 1.25rem;">
-                        <span>⚠️</span>
+                    <div class="flash-message flash-error" role="alert" style="margin-bottom: 1.25rem;">
+                        <x-icon name="alert-triangle" :size="17" />
                         <span>{{ $errors->first() }}</span>
                     </div>
                 @endif
@@ -29,23 +29,23 @@
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
                     <div class="form-group">
-                        <label class="form-label">Alamat Email:</label>
-                        <input type="email" name="email" value="{{ old('email', 'vip@sinemategal.id') }}" class="form-control" placeholder="jeneng@domain.com" required>
+                        <label for="loginEmail" class="form-label">Alamat Email</label>
+                        <input id="loginEmail" type="email" name="email" value="{{ old('email') }}" autocomplete="email" class="form-control" placeholder="nama@email.com" required autofocus>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Kata Sandi (Password):</label>
-                        <input type="password" name="password" value="password" class="form-control" placeholder="••••••••" required>
+                        <label for="loginPassword" class="form-label">Kata Sandi</label>
+                        <input id="loginPassword" type="password" name="password" autocomplete="current-password" class="form-control" placeholder="Masukkan kata sandi" required>
                     </div>
 
-                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 1rem; margin-top: 0.5rem;">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 0.85rem; font-size: 0.98rem; margin-top: 0.5rem;">
                         Mlebu Saiki
                     </button>
                 </form>
 
-                <div style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-muted);">
+                <div style="text-align: center; margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.85rem; color: var(--text-muted);">
                     Durung duwe akun?
-                    <a href="{{ route('register') }}" style="color: var(--gold-400); font-weight: 700;">Daftar Akun Anyar</a>
+                    <a href="{{ route('register') }}" style="color: var(--gold-500); font-weight: 700;">Daftar Akun Anyar</a>
                 </div>
             </div>
         </div>

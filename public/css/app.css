@@ -3,7 +3,7 @@
    Design System Inspired by Halobun.com (Clean Slate, Pure White, Crisp Typography)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&family=Special+Elite&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Minimalist Professional Palette (Clean Slate, Pure White, Refined Accents) */
@@ -4998,6 +4998,1471 @@ html[data-skin="hantu-indonesia"] .admin-tab.is-active {
 html[data-skin="hantu-indonesia"] .stat-icon {
   background: linear-gradient(145deg, #10b981, #065f46) !important;
   color: #ffffff !important;
+}
+
+/* ==========================================================================
+   UI/UX PRO MAX — EDITORIAL CINEMA & ANTI-SLOP DESIGN SYSTEM
+   Typography: Playfair Display + Plus Jakarta Sans + JetBrains Mono
+   Accessibility: WCAG AA (>= 4.5:1), :focus-visible, prefers-reduced-motion
+   ========================================================================== */
+
+:root {
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Screen-reader & keyboard skip navigation */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.65rem 1.1rem;
+  background: #18181b;
+  color: #f4f4f5;
+  border: 2px solid #eab763;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: top 140ms var(--ease-editorial);
+}
+
+.skip-to-content:focus {
+  top: 1rem;
+  outline: none;
+}
+
+/* Crisp WCAG-compliant keyboard focus indicator across all interactive controls */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid #eab763 !important;
+  outline-offset: 2px !important;
+}
+
+/* Consistent SVG icon alignment & pointer affordance */
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+[role="button"],
+a,
+select {
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color 180ms var(--ease-editorial),
+    border-color 180ms var(--ease-editorial),
+    color 180ms var(--ease-editorial),
+    opacity 180ms var(--ease-editorial),
+    box-shadow 180ms var(--ease-editorial);
+}
+
+/* Eliminate gratuitous infinite pulsing CTA buttons (anti-slop) */
+.pulse-button {
+  animation: none !important;
+}
+
+/* Balanced editorial headings */
+h1, h2, h3, .hero-title, .section-title, .movie-detail-title, .vip-banner-heading {
+  text-wrap: balance;
+}
+
+/* Semantic Editorial Section Kickers */
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.3rem;
+}
+
+.section-kicker--gold { color: #eab763; }
+.section-kicker--crimson { color: #f87171; }
+.section-kicker--emerald { color: #34d399; }
+
+.view-all-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* Movie Card Rank Badge & Rating Alignment */
+.movie-rank-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background: rgba(9, 9, 11, 0.88);
+  color: #f4f4f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.movie-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+/* Music Showcase & Responsive Track List */
+.music-showcase-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.track-genre-label {
+  color: var(--gold-500);
+  font-weight: 600;
+}
+
+.track-genre-col {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--gold-500);
+  font-weight: 500;
+  width: 150px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .track-genre-col {
+    display: block;
+  }
+}
+
+.playlist-showcase-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial);
+}
+
+.playlist-showcase-card:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+
+.music-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 2rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (max-width: 900px) {
+  .music-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lyrics-sheet-box {
+  font-size: 1.02rem;
+  line-height: 2;
+  color: var(--text-body);
+  white-space: pre-line;
+  background: var(--bg-subtle);
+  padding: 1.75rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  max-width: 62ch;
+}
+
+.related-track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  transition: background-color 160ms var(--ease-editorial);
+}
+
+.related-track-row:hover {
+  background: var(--bg-hover);
+}
+
+/* Watch Page Editorial Components */
+.watch-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.watch-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.watch-meta-rating {
+  color: #eab763;
+  font-weight: 600;
+}
+
+.watch-tagline {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: #eab763;
+  margin-bottom: 0.9rem;
+  font-size: 1.02rem;
+}
+
+.watch-synopsis {
+  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+  max-width: 64ch;
+}
+
+.cultural-note-box {
+  background: rgba(217, 155, 56, 0.08);
+  border: 1px solid rgba(234, 183, 99, 0.25);
+  border-left: 3px solid #d99b38;
+  border-radius: 10px;
+  padding: 1.2rem 1.35rem;
+}
+
+.cultural-note-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #eab763;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.cultural-note-body {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+.upnext-item {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  text-decoration: none;
+  padding: 0.5rem;
+  border-radius: 8px;
+  transition: background-color 160ms var(--ease-editorial);
+}
+
+.upnext-item:hover {
+  background: var(--bg-hover);
+}
+
+/* VIP Banner Typography */
+.vip-banner-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.vip-banner-copy {
+  color: rgba(244, 244, 245, 0.86);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  max-width: 54ch;
+}
+
+.vip-banner-secondary-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+
+.vip-banner-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Modal & Paywall Icon Emblem */
+.paywall-modal-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: rgba(217, 155, 56, 0.12);
+  border: 1px solid rgba(234, 183, 99, 0.35);
+  color: #eab763;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+
+/* Theme-Aware Editorial Footer */
+.site-footer {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 3.25rem 0 2rem;
+  margin-top: 4rem;
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer-heading {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  transition: color 160ms var(--ease-editorial);
+}
+
+.footer-links a:hover {
+  color: var(--text-main);
+}
+
+.footer-quote-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.2rem;
+}
+
+.footer-quote-title {
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.footer-quote-body {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.site-footer-bottom {
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Accessible Toast Notifications */
+.sinema-toast-region {
+  position: fixed;
+  bottom: calc(var(--player-height) + 1.25rem);
+  right: 1.25rem;
+  z-index: 2400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.sinema-toast {
+  background: #18181b;
+  color: #f4f4f5;
+  border: 1px solid rgba(234, 183, 99, 0.4);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 180ms var(--ease-editorial), transform 180ms var(--ease-editorial);
+}
+
+.sinema-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clean Audio Unlock Pill (never overlaps bottom player) */
+.audio-unlock-pill {
+  position: fixed;
+  bottom: calc(var(--player-height) + 1rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2100;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   DEFAULT EDITORIAL DARK CINEMA REFINEMENT (html[data-skin="cinema-classic"])
+   Obsidian Canvas + Hairline Borders + Playfair Display + Warm Teh Poci Gold
+   -------------------------------------------------------------------------- */
+html[data-skin="cinema-classic"] {
+  --bg-main: #09090b;
+  --bg-surface: #111115;
+  --bg-card: #15151a;
+  --bg-card-hover: #1b1b22;
+  --bg-subtle: #18181e;
+  --bg-hover: #202028;
+  --text-main: #f4f4f5;
+  --text-body: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-dim: #8e8e99;
+  --border-color: rgba(255, 255, 255, 0.09);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-focus: #eab763;
+  --primary: #c81e1e;
+  --primary-hover: #dc2626;
+  --gold-500: #d99b38;
+  --gold-600: #eab763;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --neu-surface-grad: #111115;
+  --aero-card-grad: #15151a;
+  --aero-gel-primary: #c81e1e;
+  --aero-gel-primary-hover: #dc2626;
+  --aero-gel-pill: #18181e;
+  --neu-raised: 0 1px 0 rgba(255, 255, 255, 0.04), 0 12px 28px rgba(0, 0, 0, 0.42);
+  --neu-raised-sm: 0 1px 0 rgba(255, 255, 255, 0.04), 0 6px 16px rgba(0, 0, 0, 0.32);
+  --neu-raised-xs: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --neu-raised-lg: 0 18px 42px rgba(0, 0, 0, 0.56);
+}
+
+html[data-skin="cinema-classic"] body {
+  background: #09090b !important;
+  color: #f4f4f5 !important;
+}
+
+html[data-skin="cinema-classic"] .frutiger-aero-scene {
+  background-image:
+    radial-gradient(ellipse 75% 42% at 50% -12%, rgba(200, 30, 30, 0.11), transparent 60%),
+    linear-gradient(180deg, #0c0c10 0%, #09090b 50%, #09090b 100%),
+    url('/images/batik-beras-wutah.svg') !important;
+  background-size: auto, auto, 280px 280px !important;
+  opacity: 0.96;
+}
+
+/* Remove glossy glass/gel highlights from cards and surfaces in Editorial Cinema */
+html[data-skin="cinema-classic"] .home-dashboard,
+html[data-skin="cinema-classic"] .movie-card,
+html[data-skin="cinema-classic"] .stat-card,
+html[data-skin="cinema-classic"] .track-card,
+html[data-skin="cinema-classic"] .pricing-card,
+html[data-skin="cinema-classic"] .wallet-card,
+html[data-skin="cinema-classic"] .ticket-card,
+html[data-skin="cinema-classic"] .cinema-info-card,
+html[data-skin="cinema-classic"] .music-showcase-panel,
+html[data-skin="cinema-classic"] .auth-card,
+html[data-skin="cinema-classic"] .paywall-card {
+  background: #131318 !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34) !important;
+}
+
+html[data-skin="cinema-classic"] .home-dashboard {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .site-navbar,
+html[data-skin="cinema-classic"] .bottom-player {
+  background: rgba(13, 13, 17, 0.96) !important;
+  border-color: rgba(255, 255, 255, 0.085) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Editorial Hero Banner: refined vignette, crisp serif display typography */
+html[data-skin="cinema-classic"] .hero-banner,
+html[data-skin="cinema-classic"] .home-dashboard .hero-banner {
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-skin="cinema-classic"] .hero-title {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.12 !important;
+}
+
+html[data-skin="cinema-classic"] .section-title {
+  font-family: var(--font-display) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+
+/* Editorial Fact Strip: clean unified hairline bar instead of bulky SaaS boxes */
+html[data-skin="cinema-classic"] .editorial-fact-strip {
+  background: #111115 !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  border-radius: 14px !important;
+  padding: 0.35rem !important;
+  gap: 0 !important;
+}
+
+html[data-skin="cinema-classic"] .editorial-fact-strip .stat-card {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  padding: 0.95rem 1.1rem !important;
+}
+
+html[data-skin="cinema-classic"] .editorial-fact-strip .stat-icon {
+  background: rgba(234, 183, 99, 0.1) !important;
+  border: 1px solid rgba(234, 183, 99, 0.24) !important;
+  color: #eab763 !important;
+  border-radius: 10px !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+/* Editorial Buttons: flat crisp cinema craft, zero plastic gel sheen */
+html[data-skin="cinema-classic"] .btn-primary,
+html[data-skin="cinema-classic"] .btn-crimson {
+  background: #c81e1e !important;
+  border: 1px solid rgba(248, 113, 113, 0.35) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 10px rgba(200, 30, 30, 0.28) !important;
+}
+
+html[data-skin="cinema-classic"] .btn-primary:hover,
+html[data-skin="cinema-classic"] .btn-crimson:hover {
+  background: #dc2626 !important;
+  border-color: rgba(248, 113, 113, 0.55) !important;
+}
+
+html[data-skin="cinema-classic"] .btn-secondary {
+  background: #18181f !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #e4e4e7 !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .btn-secondary:hover {
+  background: #22222b !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #ffffff !important;
+}
+
+html[data-skin="cinema-classic"] .home-category-chip {
+  background: #141419 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #d4d4d8 !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .home-category-chip:hover {
+  border-color: rgba(234, 183, 99, 0.45) !important;
+  color: #ffffff !important;
+}
+
+html[data-skin="cinema-classic"] .home-category-chip.is-active {
+  background: #c81e1e !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Calm, non-jittery hover state on editorial cards */
+html[data-skin="cinema-classic"] .movie-card {
+  border-radius: 12px !important;
+  transition: border-color 180ms var(--ease-editorial), background-color 180ms var(--ease-editorial) !important;
+}
+
+html[data-skin="cinema-classic"] .movie-card:hover {
+  transform: none !important;
+  border-color: rgba(234, 183, 99, 0.35) !important;
+  background: #18181f !important;
+}
+
+html[data-skin="cinema-classic"] .track-card:hover {
+  border-color: rgba(234, 183, 99, 0.3) !important;
+  background: #1b1b23 !important;
+}
+
+html[data-skin="cinema-classic"] .movie-card-overlay,
+html[data-skin="cinema-classic"] .culture-gallery-overlay {
+  background: linear-gradient(0deg, rgba(9, 9, 11, 0.92) 0%, rgba(9, 9, 11, 0.42) 48%, transparent 100%) !important;
+}
+
+/* Editorial Footer on Dark Cinema */
+html[data-skin="cinema-classic"] .site-footer {
+  background: #0c0c10 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Form inputs contrast in Editorial Cinema */
+html[data-skin="cinema-classic"] .form-control {
+  background: #0e0e12 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #f4f4f5 !important;
+}
+
+html[data-skin="cinema-classic"] .form-control::placeholder {
+  color: #8e8e99 !important;
+}
+
+html[data-skin="cinema-classic"] .form-control:focus {
+  border-color: #eab763 !important;
+  box-shadow: 0 0 0 3px rgba(234, 183, 99, 0.16) !important;
+}
+
+/* Eradicate residual Frutiger Aero blue water wells, thick white borders & glossy reflections */
+html[data-skin="cinema-classic"] .pricing-card::before,
+html[data-skin="cinema-classic"] .wallet-card::before,
+html[data-skin="cinema-classic"] .culture-gallery-card::before,
+html[data-skin="cinema-classic"] .cinema-info-card::before {
+  display: none !important;
+}
+
+html[data-skin="cinema-classic"] .admin-header,
+html[data-skin="cinema-classic"] .admin-table-container,
+html[data-skin="cinema-classic"] .modal-dialog,
+html[data-skin="cinema-classic"] .modal-box,
+html[data-skin="cinema-classic"] .music-header-card,
+html[data-skin="cinema-classic"] .music-tracklist-card,
+html[data-skin="cinema-classic"] .lyrics-drawer,
+html[data-skin="cinema-classic"] .mobile-nav-drawer,
+html[data-skin="cinema-classic"] .neu-panel,
+html[data-skin="cinema-classic"] .section[style],
+html[data-skin="cinema-classic"] div[style*="background: var(--bg-surface)"] {
+  background: #131318 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 16px;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-drawer {
+  border-radius: 0 0 16px 16px !important;
+  border-top: none !important;
+  background: rgba(14, 14, 18, 0.98) !important;
+}
+
+html[data-skin="cinema-classic"] .admin-tabs,
+html[data-skin="cinema-classic"] .seek-bar-container,
+html[data-skin="cinema-classic"] .volume-slider,
+html[data-skin="cinema-classic"] .player-seeker,
+html[data-skin="cinema-classic"] div[style*="background: var(--bg-main)"],
+html[data-skin="cinema-classic"] div[style*="background: var(--bg-subtle)"] {
+  background: #18181f !important;
+  border: 1px solid rgba(255, 255, 255, 0.085) !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .seek-bar-container,
+html[data-skin="cinema-classic"] .volume-slider {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: none !important;
+}
+
+html[data-skin="cinema-classic"] .bottom-player.playlist-is-open .right-playlist-panel {
+  background: #131318 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65) !important;
+}
+
+/* Editorial Cinema Badges, Buttons, Hero Title, Eyebrows, Flash Alerts & Admin Table (Zero Aero Leaks) */
+html[data-skin="cinema-classic"] .hero-title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-skin="cinema-classic"] .home-category-heading .eyebrow,
+html[data-skin="cinema-classic"] .right-playlist-eyebrow {
+  color: #eab763 !important;
+  text-shadow: none !important;
+  font-family: var(--font-mono);
+}
+
+html[data-skin="cinema-classic"] .badge-neutral,
+html[data-skin="cinema-classic"] .brand-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #e4e4e7 !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .badge-vip {
+  background: rgba(217, 155, 56, 0.16) !important;
+  color: #f3ca7a !important;
+  border: 1px solid rgba(234, 183, 99, 0.42) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .badge-ticket {
+  background: rgba(200, 30, 30, 0.2) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(248, 113, 113, 0.4) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .badge-free {
+  background: rgba(16, 185, 129, 0.16) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.36) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+html[data-skin="cinema-classic"] .btn,
+html[data-skin="cinema-classic"] .btn-secondary,
+html[data-skin="cinema-classic"] .btn-primary,
+html[data-skin="cinema-classic"] .btn-crimson {
+  border-radius: 10px !important;
+  text-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .btn:hover,
+html[data-skin="cinema-classic"] .btn-secondary:hover,
+html[data-skin="cinema-classic"] .btn-primary:hover,
+html[data-skin="cinema-classic"] .btn-crimson:hover,
+html[data-skin="cinema-classic"] .home-category-chip:hover,
+html[data-skin="cinema-classic"] .nav-link:hover,
+html[data-skin="cinema-classic"] .demo-pill:hover,
+html[data-skin="cinema-classic"] .user-wallet-badge:hover {
+  transform: none !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link,
+html[data-skin="cinema-classic"] .user-wallet-badge,
+html[data-skin="cinema-classic"] .mobile-menu-toggle,
+html[data-skin="cinema-classic"] .modal-close,
+html[data-skin="cinema-classic"] .demo-pill {
+  background: #18181f !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  color: #e4e4e7 !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link {
+  border-radius: 10px !important;
+}
+
+html[data-skin="cinema-classic"] .mobile-nav-link.active,
+html[data-skin="cinema-classic"] .demo-pill.is-active {
+  background: #c81e1e !important;
+  border-color: #dc2626 !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .flash-message,
+html[data-skin="cinema-classic"] .flash-success,
+html[data-skin="cinema-classic"] .flash-error,
+html[data-skin="cinema-classic"] .flash-warning {
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table th {
+  background-color: #18181f !important;
+  color: #a1a1aa !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #e4e4e7 !important;
+}
+
+html[data-skin="cinema-classic"] .admin-table tr:hover td {
+  background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Strict zero-overflow guards for flex/grid ancestors on narrow mobile screens */
+main,
+.home-dashboard,
+.home-category-strip,
+.home-category-links,
+.hero-banner,
+.hero-content,
+.hero-meta-row,
+.hero-meta-list {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.home-category-strip {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .hero-meta-list > span {
+    white-space: normal !important;
+  }
+}
+
+/* Responsive Component Primitives */
+.video-embed-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: none;
+  border-radius: var(--radius-lg);
+  display: block;
+  background: #000000;
+}
+
+.movie-badge-top--after-rank {
+  left: 3.15rem;
+}
+
+.music-header-artwork {
+  width: 180px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.music-tracklist-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  margin-bottom: 3.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.music-search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.music-search-form .form-control {
+  width: 240px;
+  max-width: 100%;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+.track-index-num {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 26px;
+  text-align: center;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.admin-form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   MOBILE & TABLET RESPONSIVE OVERHAUL (360px / 375px / 768px / 1024px)
+   ========================================================================== */
+html, body {
+  overflow-x: clip;
+  max-width: 100vw;
+}
+
+/* Desktop-only top bar: on <1200px the sticky navbar already displays the full logo */
+@media (max-width: 1199px) {
+  .winamp-top-brand-bar {
+    display: none !important;
+  }
+
+  main, body > footer {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body {
+    padding-bottom: 92px !important;
+  }
+
+  .mobile-nav-drawer {
+    top: var(--nav-height);
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .bottom-player.playlist-is-open .right-playlist-panel {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: calc(100% + 0.55rem) !important;
+    height: min(64dvh, 440px) !important;
+    padding: 0.9rem !important;
+    border-radius: 16px !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 60px;
+  }
+
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Prevent .home-dashboard horizontal overflow caused by width:100% + horizontal margins */
+  .home-dashboard {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0.85rem 1rem 1.75rem !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+  }
+
+  /* Hero Banner Mobile Composition */
+  .home-dashboard .hero-banner {
+    min-height: 360px !important;
+    padding: 1.5rem 1.15rem !important;
+    border-radius: 14px !important;
+    display: flex;
+    align-items: flex-end;
+    background-position: center 22% !important;
+  }
+
+  html[data-skin="cinema-classic"] .home-dashboard .hero-overlay {
+    background: linear-gradient(0deg, rgba(9, 9, 11, 0.96) 0%, rgba(9, 9, 11, 0.72) 52%, rgba(9, 9, 11, 0.22) 100%) !important;
+  }
+
+  .home-dashboard .hero-content {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .home-dashboard .hero-title {
+    font-size: clamp(1.5rem, 6.4vw, 2.15rem) !important;
+    line-height: 1.15 !important;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.55rem !important;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Section Header Clean Wrap */
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .home-dashboard .section {
+    margin-bottom: 2rem;
+  }
+
+  .home-dashboard .section-title {
+    font-size: 1.2rem;
+  }
+
+  /* Horizontal Swipe Carousel for Culture Gallery on Mobile */
+  .culture-gallery-grid {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 0.75rem !important;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .culture-gallery-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .culture-gallery-card {
+    flex: 0 0 74%;
+    min-width: 210px;
+    max-width: 270px;
+    scroll-snap-align: start;
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Music Page Header Mobile */
+  .music-header-card {
+    flex-direction: column-reverse !important;
+    align-items: flex-start !important;
+    padding: 1.35rem !important;
+    gap: 1.25rem !important;
+  }
+
+  .music-header-artwork {
+    width: 120px;
+    height: 120px;
+  }
+
+  .music-tracklist-card {
+    padding: 1.25rem 1rem;
+    border-radius: 16px;
+  }
+
+  .music-search-form {
+    width: 100%;
+  }
+
+  .music-search-form .form-control {
+    flex: 1 1 180px;
+    width: auto;
+    min-width: 0;
+  }
+
+  /* Admin Responsive Tabs & Tables */
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem !important;
+  }
+
+  .admin-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .admin-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .admin-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Footer Mobile Spacing */
+  .site-footer {
+    padding: 2.25rem 0 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .site-footer-grid {
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Clean Single-Row Mobile Navbar (user profile lives inside Mobile Drawer) */
+  .nav-container {
+    padding: 0 0.85rem !important;
+    gap: 0.5rem !important;
+  }
+
+  .logo-mobile-full {
+    height: 36px !important;
+    max-width: 145px !important;
+    width: auto !important;
+  }
+
+  .nav-actions .user-menu-pill {
+    display: none !important;
+  }
+
+  .nav-actions {
+    gap: 0.4rem !important;
+  }
+
+  .nav-actions > .btn {
+    padding: 0.42rem 0.72rem !important;
+    font-size: 0.78rem !important;
+    min-height: 36px;
+  }
+
+  .nav-actions .user-wallet-badge {
+    padding: 0.36rem 0.65rem !important;
+    font-size: 0.74rem !important;
+    min-height: 36px;
+    gap: 0.3rem;
+  }
+
+  .nav-actions .user-wallet-badge svg {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+  }
+
+  /* Editorial Fact Strip: Crisp 2x2 Hairline Grid on Mobile */
+  .editorial-fact-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  html[data-skin="cinema-classic"] .editorial-fact-strip .stat-card {
+    padding: 0.7rem 0.65rem !important;
+    gap: 0.55rem !important;
+    background: rgba(255, 255, 255, 0.025) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    min-width: 0;
+  }
+
+  html[data-skin="cinema-classic"] .editorial-fact-strip .stat-icon {
+    width: 34px !important;
+    height: 34px !important;
+    flex-shrink: 0;
+  }
+
+  .editorial-fact-strip .stat-value {
+    font-size: 0.88rem !important;
+    line-height: 1.2;
+  }
+
+  .editorial-fact-strip .stat-label {
+    font-size: 0.68rem !important;
+    line-height: 1.25;
+  }
+
+  /* 2-Column Movie Cards: Zero Badge Overlap on 360px/375px Phones */
+  .grid-movies,
+  .home-dashboard .grid-movies {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.7rem !important;
+  }
+
+  .movie-card {
+    padding: 0.4rem !important;
+  }
+
+  .movie-rank-badge {
+    top: 0.45rem;
+    left: 0.45rem;
+    min-width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
+    padding: 0 4px;
+  }
+
+  .movie-badge-top {
+    top: 0.45rem !important;
+    left: 0.45rem !important;
+  }
+
+  .movie-badge-top--after-rank {
+    left: 2.15rem !important;
+  }
+
+  .movie-badge-top .badge {
+    font-size: 0.6rem !important;
+    padding: 2px 6px !important;
+  }
+
+  /* Move rating badge to bottom-right of poster on narrow mobile cards so top badges never collide */
+  .movie-rating {
+    top: auto !important;
+    bottom: 0.45rem !important;
+    right: 0.45rem !important;
+    font-size: 0.66rem !important;
+    padding: 2px 6px !important;
+  }
+
+  .movie-card .movie-info {
+    padding: 0.55rem 0.25rem 0.2rem !important;
+  }
+
+  .movie-title,
+  .home-dashboard .movie-title {
+    font-size: 0.84rem !important;
+    line-height: 1.3 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .movie-meta,
+  .home-dashboard .movie-meta {
+    font-size: 0.68rem !important;
+    gap: 0.25rem !important;
+    flex-wrap: wrap;
+  }
+
+  /* Music Showcase & Track Cards Mobile */
+  .music-showcase-panel {
+    padding: 1.15rem 0.9rem !important;
+  }
+
+  .track-card {
+    padding: 0.65rem 0.7rem !important;
+    gap: 0.65rem !important;
+  }
+
+  .track-index-num {
+    display: none;
+  }
+
+  .track-card-right {
+    gap: 0.4rem !important;
+  }
+
+  .track-card-right .badge-free,
+  .track-card-right .badge-vip {
+    display: none;
+  }
+
+  .track-card-duration {
+    font-size: 0.72rem !important;
+  }
+
+  /* VIP Banner Mobile */
+  .vip-cinematic-banner {
+    padding: 1.5rem 1.15rem !important;
+    min-height: auto !important;
+  }
+
+  /* Watch Page Mobile */
+  .cinema-info-card {
+    padding: 1.15rem !important;
+  }
+
+  .watch-meta-row {
+    font-size: 0.78rem;
+    gap: 0.4rem 0.55rem;
+  }
+
+  /* Wallet, Pricing, Auth, Admin Forms Mobile Padding & Single-Column Rows */
+  .admin-form-row-2 {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .auth-card,
+  .paywall-card,
+  .wallet-card {
+    padding: 1.35rem 1.1rem !important;
+  }
+
+  .modal-box,
+  .modal-dialog {
+    width: calc(100vw - 1.5rem) !important;
+    max-height: 88dvh;
+    overflow-y: auto;
+    padding: 1.25rem !important;
+  }
+
+  /* Compact Spotify-Style Mobile Bottom Audio Dock */
+  .bottom-player,
+  .bottom-player:not(.is-hidden) {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    bottom: 0.5rem !important;
+    padding: 0.5rem 0.7rem !important;
+    border-radius: 14px !important;
+  }
+
+  .bottom-player .winamp-eq-bars {
+    display: none !important;
+  }
+
+  .player-inner {
+    gap: 0.5rem !important;
+  }
+
+  .player-thumb {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+  }
+
+  .player-track-title {
+    font-size: 0.8rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .player-track-artist {
+    font-size: 0.68rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .player-play-btn {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  #playlistToggleBtn,
+  #lyricsToggleBtn {
+    padding: 0.35rem 0.55rem !important;
+    font-size: 0.7rem !important;
+    min-height: 34px;
+    white-space: nowrap;
+  }
+
+  .lyrics-drawer {
+    left: 0.5rem !important;
+    right: 0.5rem !important;
+    width: auto !important;
+    bottom: 4.75rem !important;
+    max-height: 60dvh !important;
+    padding: 1.1rem !important;
+  }
+
+  .sinema-toast-region {
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 5rem;
+  }
+}
+
+@media (max-width: 440px) {
+  /* Extra breathing room for 360px-440px phones in Bottom Player */
+  #playerPrevBtn,
+  #playerNextBtn {
+    display: none !important;
+  }
+
+  #playlistToggleBtn {
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .logo-mobile-full {
+    height: 32px !important;
+    max-width: 126px !important;
+  }
+}
+
+/* Touch devices: avoid sticky hover overlays blocking card taps */
+@media (hover: none) {
+  .movie-card-hover-actions,
+  .movie-video-badge {
+    display: none !important;
+  }
+}
+
+/* Full reduced-motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .aero-fx-layer,
+  .ghost-fx-layer,
+  .aero-waves {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================

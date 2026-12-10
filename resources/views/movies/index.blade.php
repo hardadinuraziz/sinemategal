@@ -18,9 +18,11 @@
     <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 2rem; box-shadow: var(--shadow-xs);">
         <form method="GET" action="{{ route('movies.index') }}" style="display: flex; flex-direction: column; gap: 1rem;">
             <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" style="flex: 1 1 200px; min-width: 0;" placeholder="Cari judul film, sutradara, paraga (pemeran), atau latar lokasi...">
+                <label for="movieSearchInput" class="sr-only">Cari film</label>
+                <input id="movieSearchInput" type="text" name="q" value="{{ request('q') }}" class="form-control" style="flex: 1 1 200px; min-width: 0;" placeholder="Cari judul film, sutradara, paraga (pemeran), atau latar lokasi...">
                 
-                <select name="access" class="form-control" style="flex: 0 1 auto; min-width: 140px;">
+                <label for="movieAccessFilter" class="sr-only">Filter tipe akses</label>
+                <select id="movieAccessFilter" name="access" class="form-control" style="flex: 0 1 auto; min-width: 160px;">
                     <option value="">Semua Tipe Akses</option>
                     <option value="free" {{ request('access') === 'free' ? 'selected' : '' }}>Gratis</option>
                     <option value="vip" {{ request('access') === 'vip' ? 'selected' : '' }}>VIP Sebayu</option>
@@ -60,25 +62,28 @@
             @foreach($movies as $movie)
                 <div class="movie-card">
                     <div class="movie-poster-wrap" data-trailer="{{ $movie->trailer_url }}">
-                        <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster" loading="lazy">
+                        <img loading="lazy" decoding="async" src="{{ $movie->poster_url }}" alt="{{ $movie->title }}" class="movie-poster">
                         <div class="movie-video-badge"><span class="video-pulse-dot"></span><span>Cuplikan</span></div>
                         <div class="movie-badge-top">
                             <span class="badge {{ $movie->access_badge['class'] }}">
                                 {{ $movie->access_badge['label'] }}
                             </span>
                         </div>
-                        <div class="movie-rating">★ {{ $movie->rating }}</div>
+                        <div class="movie-rating tabular-nums">
+                            <x-icon name="star" :size="12" />
+                            <span>{{ $movie->rating }}</span>
+                        </div>
                         <div class="movie-card-overlay"></div>
                         
                         <!-- Hover Video & Play Actions -->
                         <div class="movie-card-hover-actions">
                             <a href="{{ route('movies.show', $movie->slug) }}" class="btn-card-action btn-card-play">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                                <x-icon name="play" :size="14" />
                                 <span>Putar</span>
                             </a>
                             @if($movie->trailer_url)
                                 <button type="button" class="btn-card-action btn-card-trailer" onclick="openTrailerModal('{{ addslashes($movie->title) }}', '{{ $movie->trailer_url }}', '{{ route('movies.show', $movie->slug) }}')">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8" fill="currentColor"></polygon></svg>
+                                    <x-icon name="play-circle" :size="14" />
                                     <span>Cuplikan</span>
                                 </button>
                             @endif
@@ -90,10 +95,10 @@
                         </a>
                         <div class="movie-meta">
                             <span>{{ $movie->category->name }}</span>
-                            <span>•</span>
-                            <span>{{ $movie->duration_string }}</span>
-                            <span>•</span>
-                            <span>{{ $movie->release_year }}</span>
+                            <span>&bull;</span>
+                            <span class="tabular-nums">{{ $movie->duration_string }}</span>
+                            <span>&bull;</span>
+                            <span class="tabular-nums">{{ $movie->release_year }}</span>
                         </div>
                     </div>
                 </div>

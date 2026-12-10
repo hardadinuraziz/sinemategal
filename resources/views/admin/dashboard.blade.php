@@ -8,16 +8,19 @@
     @if(!$isAdmin)
         <!-- Access Gate for Non-Admin Testing -->
         <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 3.5rem 2rem; text-align: center; max-width: 680px; margin: 3rem auto; box-shadow: var(--shadow-lg);">
-            <div style="font-size: 3.5rem; margin-bottom: 1rem;">🔐</div>
-            <h2 style="font-size: 1.8rem; font-weight: 900; color: var(--text-main); margin-bottom: 0.75rem;">
-                Gerbang Kurator & Admin Sinema Tegal
+            <div class="paywall-modal-emblem" style="margin-bottom: 1.25rem;">
+                <x-icon name="shield-lock" :size="28" />
+            </div>
+            <h2 style="font-size: 1.8rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.75rem;">
+                Gerbang Kurator &amp; Admin Sinema Tegal
             </h2>
             <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
                 Halaman iki kusus nggo Kurator Budaya lan Administrator Sinema Tegal nggo ngatur film, lagu, tiket bioskop rakyat, sarta anggota VIP.
             </p>
             <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
                 <a href="{{ route('demo.switch', 1) }}" class="btn btn-primary btn-lg">
-                    👑 Masuk sebagai Kurator Admin (Ki Patih)
+                    <x-icon name="crown" :size="17" />
+                    <span>Masuk sebagai Kurator Admin (Ki Patih)</span>
                 </a>
                 <a href="{{ route('home') }}" class="btn btn-secondary btn-lg">
                     Balik maring Beranda
@@ -25,12 +28,12 @@
             </div>
         </div>
     @else
-        <!-- Admin Header (Clean Minimalist SaaS Style) -->
+        <!-- Admin Header -->
         <div class="admin-header">
             <div class="admin-title-wrap">
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
-                    <span class="badge badge-vip">ADMINISTRATOR & KURATOR</span>
-                    <span style="font-size: 0.75rem; color: var(--text-muted);">Sinema & Tembang Pantura</span>
+                    <span class="badge badge-vip">ADMINISTRATOR &amp; KURATOR</span>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Sinema &amp; Tembang Pantura</span>
                 </div>
                 <h1>Pusat Kendali Sinema Tegal</h1>
                 <p>Kelola katalog film budaya, tembang tradisi, transaksi tiket bioskop rakyat, dan status keanggotaan VIP.</p>
@@ -45,52 +48,52 @@
             </div>
         </div>
 
-        <!-- KPI Stat Cards Grid (Minimalist Cards) -->
+        <!-- KPI Stat Cards Grid -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
             <div class="stat-card">
-                <div class="stat-label">Film & Dokumenter</div>
-                <div class="stat-num">{{ $stats['total_movies'] }}</div>
+                <div class="stat-label">Film &amp; Dokumenter</div>
+                <div class="stat-num tabular-nums">{{ $stats['total_movies'] }}</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim);">Katalog Aktif</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">Tembang Tradisi</div>
-                <div class="stat-num">{{ $stats['total_tracks'] }}</div>
+                <div class="stat-num tabular-nums">{{ $stats['total_tracks'] }}</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim);">Tersedia di Audio Player</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">Anggota VIP</div>
-                <div class="stat-num">{{ $stats['active_vips'] }}</div>
+                <div class="stat-num tabular-nums">{{ $stats['active_vips'] }}</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim);">Pelanggan Wasgitel</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">Tiket Terjual</div>
-                <div class="stat-num">{{ $stats['tickets_sold'] }}</div>
+                <div class="stat-num tabular-nums">{{ $stats['tickets_sold'] }}</div>
                 <div style="font-size: 0.75rem; color: var(--text-dim);">Sistem Pay-Per-View</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">Total Pendapatan</div>
-                <div class="stat-num" style="font-size: 1.45rem;">
+                <div class="stat-num tabular-nums" style="font-size: 1.45rem;">
                     Rp {{ number_format($stats['ticket_revenue'] + $stats['sub_revenue'], 0, ',', '.') }}
                 </div>
-                <div style="font-size: 0.75rem; color: var(--text-dim);">Tiket & Langganan</div>
+                <div style="font-size: 0.75rem; color: var(--text-dim);">Tiket &amp; Langganan</div>
             </div>
         </div>
 
         <!-- Segmented Tab Navigation -->
         <div class="admin-tabs">
-            <button class="admin-tab-btn active" id="btn-moviesTab" onclick="switchAdminTab('moviesTab')">
+            <button type="button" class="admin-tab-btn active" id="btn-moviesTab" onclick="switchAdminTab('moviesTab')">
                 Katalog Film ({{ $movies->count() }})
             </button>
-            <button class="admin-tab-btn" id="btn-tracksTab" onclick="switchAdminTab('tracksTab')">
+            <button type="button" class="admin-tab-btn" id="btn-tracksTab" onclick="switchAdminTab('tracksTab')">
                 Tembang Musik ({{ $tracks->count() }})
             </button>
-            <button class="admin-tab-btn" id="btn-ticketsTab" onclick="switchAdminTab('ticketsTab')">
+            <button type="button" class="admin-tab-btn" id="btn-ticketsTab" onclick="switchAdminTab('ticketsTab')">
                 Transaksi Tiket ({{ $recentTickets->count() }})
             </button>
-            <button class="admin-tab-btn" id="btn-usersTab" onclick="switchAdminTab('usersTab')">
-                Pengguna & VIP ({{ $users->count() }})
+            <button type="button" class="admin-tab-btn" id="btn-usersTab" onclick="switchAdminTab('usersTab')">
+                Pengguna &amp; VIP ({{ $users->count() }})
             </button>
-            <button class="admin-tab-btn" id="btn-formTab" onclick="switchAdminTab('formTab')">
+            <button type="button" class="admin-tab-btn" id="btn-formTab" onclick="switchAdminTab('formTab')">
                 Tambah Konten
             </button>
         </div>
@@ -98,18 +101,18 @@
         <!-- ================= TAB 1: KELOLA FILM ================= -->
         <div id="moviesTab" class="admin-tab-content">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
-                <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">Daftar Film & Dokumenter Budaya</h3>
-                <button onclick="switchAdminTab('formTab')" class="btn btn-primary btn-sm">+ Tambah Film Baru</button>
+                <h3 style="font-size: 1.2rem; font-weight: 800; color: var(--text-main);">Daftar Film &amp; Dokumenter Budaya</h3>
+                <button type="button" onclick="switchAdminTab('formTab')" class="btn btn-primary btn-sm">+ Tambah Film Baru</button>
             </div>
 
             <div class="admin-table-container">
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th>Poster & Judul</th>
+                            <th>Poster &amp; Judul</th>
                             <th>Kategori Budaya</th>
                             <th>Tipe Akses</th>
-                            <th>Sutradara & Durasi</th>
+                            <th>Sutradara &amp; Durasi</th>
                             <th>Penayangan</th>
                             <th style="text-align: right;">Aksi</th>
                         </tr>
@@ -122,13 +125,13 @@
                                     <img loading="lazy" decoding="async" src="{{ $m->poster_url }}" alt="{{ $m->title }}" style="width: 44px; height: 56px; border-radius: 8px; object-fit: cover; box-shadow: var(--shadow-xs);">
                                     <div>
                                         <div style="font-weight: 800; color: var(--text-main); font-size: 0.95rem;">{{ $m->title }}</div>
-                                        <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.25rem;">{{ $m->release_year }} • {{ $m->location_tag ?? 'Tegal' }}</div>
+                                        <div style="font-size: 0.78rem; color: var(--text-dim); margin-bottom: 0.25rem;">{{ $m->release_year }} &bull; {{ $m->location_tag ?? 'Tegal' }}</div>
                                         <div style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
-                                            <span style="font-size: 0.7rem; background: rgba(217, 119, 6, 0.1); color: var(--amber-500); font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(217, 119, 6, 0.2);">
-                                                🎬 Trailer Hover: {{ $m->trailer_url ? 'Aktif' : 'Belum Ada' }}
+                                            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; background: rgba(217, 119, 6, 0.1); color: var(--gold-500); font-weight: 600; padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid rgba(217, 119, 6, 0.25);">
+                                                <x-icon name="film" :size="11" /> Trailer: {{ $m->trailer_url ? 'Aktif' : 'Belum Ada' }}
                                             </span>
-                                            <span style="font-size: 0.7rem; background: var(--surface-subtle); color: var(--text-muted); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid var(--border-subtle);">
-                                                🎥 Full Video: {{ $m->video_url ? 'Tersedia' : 'Kosong' }}
+                                            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem; background: var(--bg-subtle); color: var(--text-muted); padding: 0.15rem 0.45rem; border-radius: 4px; border: 1px solid var(--border-subtle);">
+                                                <x-icon name="video" :size="11" /> Video: {{ $m->video_url ? 'Tersedia' : 'Kosong' }}
                                             </span>
                                         </div>
                                     </div>
@@ -139,11 +142,11 @@
                             </td>
                             <td>
                                 @if($m->access_type === 'ticket')
-                                    <span class="badge badge-ticket">🎟️ Tiket ({{ $m->formatted_price }})</span>
+                                    <span class="badge badge-ticket" style="display: inline-flex; align-items: center; gap: 4px;"><x-icon name="ticket" :size="12" /> Tiket ({{ $m->formatted_price }})</span>
                                 @elseif($m->access_type === 'vip')
-                                    <span class="badge badge-vip">👑 VIP Wasgitel</span>
+                                    <span class="badge badge-vip" style="display: inline-flex; align-items: center; gap: 4px;"><x-icon name="crown" :size="12" /> VIP Wasgitel</span>
                                 @else
-                                    <span class="badge badge-free">✨ Gratis</span>
+                                    <span class="badge badge-free" style="display: inline-flex; align-items: center; gap: 4px;"><x-icon name="sparkles" :size="12" /> Gratis</span>
                                 @endif
                             </td>
                             <td>
@@ -386,12 +389,13 @@
 
         <!-- ================= TAB 5: UNGGAH KONTEN ANYAR ================= -->
         <div id="formTab" class="admin-tab-content" style="display: none;">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 1.5rem;">
                 
                 <!-- Form Tambah Film -->
                 <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
                     <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <span>🎬</span> Tambah Film / Dokumenter Anyar
+                        <x-icon name="film" :size="18" />
+                        <span>Tambah Film / Dokumenter Anyar</span>
                     </h3>
 
                     <form method="POST" action="{{ route('admin.movies.store') }}" enctype="multipart/form-data">
@@ -401,7 +405,7 @@
                             <input type="text" name="title" class="form-control" placeholder="Contoh: Sang Sintren saka Muarareja" required>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Kategori Budaya:</label>
                                 <select name="category_id" class="form-control" required>
@@ -413,14 +417,14 @@
                             <div class="form-group">
                                 <label class="form-label">Tipe Akses:</label>
                                 <select name="access_type" class="form-control" required>
-                                    <option value="free">✨ Gratis nggo Kabeh</option>
-                                    <option value="vip">👑 Kusus Anggota VIP</option>
-                                    <option value="ticket">🎟️ Tiket Pay-Per-View</option>
+                                    <option value="free">Gratis nggo Kabeh</option>
+                                    <option value="vip">Kusus Anggota VIP</option>
+                                    <option value="ticket">Tiket Pay-Per-View</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Harga Tiket (Rp):</label>
                                 <input type="number" name="ticket_price" class="form-control" value="15000">
@@ -431,7 +435,7 @@
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Sutradara / Sutradoro:</label>
                                 <input type="text" name="director" class="form-control" placeholder="Nama sutradara" required>
@@ -463,9 +467,10 @@
                         </div>
 
                         <!-- PENGATURAN VIDEO UTAMA & TRAILER -->
-                        <div style="background: var(--surface-subtle); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+                        <div style="background: var(--bg-subtle); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
                             <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
-                                <span>🎥</span> Kelola Video Film & Cuplikan Trailer
+                                <x-icon name="video" :size="17" />
+                                <span>Kelola Video Film &amp; Cuplikan Trailer</span>
                             </div>
                             
                             <div class="form-group">
@@ -484,7 +489,7 @@
                         </div>
 
                         <!-- PENGATURAN POSTER & BANNER -->
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Poster Vertikal (URL / Path):</label>
                                 <input type="text" name="poster_url" value="/images/poster-sintren.jpg" class="form-control" required>
@@ -501,14 +506,14 @@
                         </div>
 
                         <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem;">
-                            <input type="checkbox" name="featured" id="chkFeatured" value="1" style="width: 18px; height: 18px; accent-color: var(--amber-500);">
+                            <input type="checkbox" name="featured" id="chkFeatured" value="1" style="width: 18px; height: 18px; accent-color: var(--gold-500);">
                             <label for="chkFeatured" style="font-size: 0.9rem; font-weight: 600; color: var(--text-main); cursor: pointer;">
                                 Tampilna dadi Film Utama (Hero Banner)
                             </label>
                         </div>
 
                         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
-                            Simpan & Terbitna Film
+                            Simpan &amp; Terbitna Film
                         </button>
                     </form>
                 </div>
@@ -516,7 +521,8 @@
                 <!-- Form Tambah Lagu -->
                 <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 2rem; box-shadow: var(--shadow-sm);">
                     <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--text-main); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
-                        <span>🎵</span> Tambah Tembang / Musik Tegalan
+                        <x-icon name="music" :size="18" />
+                        <span>Tambah Tembang / Musik Tegalan</span>
                     </h3>
 
                     <form method="POST" action="{{ route('admin.tracks.store') }}">
@@ -526,7 +532,7 @@
                             <input type="text" name="title" class="form-control" placeholder="Contoh: Tegal Laka-Laka" required>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Artis / Penyanyi:</label>
                                 <input type="text" name="artist" class="form-control" placeholder="Contoh: Alm. Ki Enthus Susmono" required>
@@ -534,13 +540,13 @@
                             <div class="form-group">
                                 <label class="form-label">Tipe Akses:</label>
                                 <select name="access_type" class="form-control" required>
-                                    <option value="free">✨ Gratis Diputer</option>
-                                    <option value="vip">👑 Kusus Anggota VIP</option>
+                                    <option value="free">Gratis Diputer</option>
+                                    <option value="vip">Kusus Anggota VIP</option>
                                 </select>
                             </div>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="admin-form-row-2">
                             <div class="form-group">
                                 <label class="form-label">Genre:</label>
                                 <input type="text" name="genre" class="form-control" placeholder="Pop Ngapak / Tarling">
@@ -600,7 +606,7 @@
                         <input type="text" id="editMovieTitle" name="title" class="form-control" required>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Kategori Budaya:</label>
                             <select id="editMovieCategory" name="category_id" class="form-control" required>
@@ -619,7 +625,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Harga Tiket (Rp):</label>
                             <input type="number" id="editMoviePrice" name="ticket_price" class="form-control">
@@ -630,7 +636,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Sutradara:</label>
                             <input type="text" id="editMovieDirector" name="director" class="form-control" required>
@@ -641,7 +647,7 @@
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Lokasi Cerita:</label>
                             <input type="text" id="editMovieLocation" name="location_tag" class="form-control" placeholder="Contoh: Muarareja, Kota Tegal">
@@ -658,9 +664,10 @@
                     </div>
 
                     <!-- KELOLA & GANTI VIDEO -->
-                    <div style="background: var(--surface-subtle); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
+                    <div style="background: var(--bg-subtle); padding: 1.25rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); margin-bottom: 1.25rem;">
                         <div style="font-weight: 700; color: var(--text-main); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.5rem;">
-                            <span>🎥</span> Kelola & Ganti Video Film
+                            <x-icon name="video" :size="17" />
+                            <span>Kelola &amp; Ganti Video Film</span>
                         </div>
 
                         <div class="form-group">
@@ -679,7 +686,7 @@
                     </div>
 
                     <!-- KELOLA & GANTI POSTER / BANNER -->
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">URL / Path Poster Vertikal:</label>
                             <input type="text" id="editMoviePoster" name="poster_url" class="form-control">
@@ -718,7 +725,7 @@
                         <input type="text" id="editTrackTitle" name="title" class="form-control" required>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-row-2">
                         <div class="form-group">
                             <label class="form-label">Artis:</label>
                             <input type="text" id="editTrackArtist" name="artist" class="form-control" required>

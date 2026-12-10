@@ -29,7 +29,7 @@
             </div>
         </div>
 
-        <div style="width: 180px; height: 180px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-subtle); flex-shrink: 0; box-shadow: var(--shadow-xs);">
+        <div class="music-header-artwork">
             <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500" alt="Music Cover" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
     </div>
@@ -45,23 +45,24 @@
             </div>
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem;">
             @foreach($playlists as $pl)
-                <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; box-shadow: var(--shadow-xs); transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform='translateY(0)'">
+                <div class="playlist-showcase-card">
                     <div style="position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden;">
                         <img loading="lazy" decoding="async" src="{{ $pl->cover_url }}" alt="{{ $pl->title }}" style="width: 100%; height: 100%; object-fit: cover;">
-                        <button onclick="window.playPlaylist({{ $pl->id }})" class="movie-play-btn" style="opacity: 1;" title="Putar Playlist">
-                            ▶
+                        <button type="button" onclick="window.playPlaylist({{ $pl->id }})" class="movie-play-btn" style="opacity: 1;" title="Putar Playlist {{ $pl->title }}" aria-label="Putar Playlist {{ $pl->title }}">
+                            <x-icon name="play" :size="18" />
                         </button>
                     </div>
                     <div>
                         <h3 style="font-size: 1.1rem; color: var(--text-main); margin-bottom: 0.35rem;">{{ $pl->title }}</h3>
-                        <p style="font-size: 0.82rem; color: var(--text-dim); line-height: 1.5;">{{ $pl->description }}</p>
+                        <p style="font-size: 0.84rem; color: var(--text-muted); line-height: 1.55;">{{ $pl->description }}</p>
                     </div>
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: auto; border-top: 1px solid var(--border-subtle); padding-top: 0.75rem; font-size: 0.8rem; color: var(--text-muted);">
-                        <span>{{ $pl->tracks->count() }} Tembang</span>
-                        <button onclick="window.playPlaylist({{ $pl->id }})" class="btn btn-secondary btn-sm" style="font-size: 0.75rem;">
-                            ▶ Putar Kabeh
+                        <span class="tabular-nums">{{ $pl->tracks->count() }} Tembang</span>
+                        <button type="button" onclick="window.playPlaylist({{ $pl->id }})" class="btn btn-secondary btn-sm" style="font-size: 0.75rem;">
+                            <x-icon name="play" :size="12" />
+                            <span>Putar Kabeh</span>
                         </button>
                     </div>
                 </div>
@@ -69,8 +70,8 @@
         </div>
     </div>
 
-    <!-- All Tracks List (Spotify Tracklist Table View) -->
-    <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-xl); padding: 2rem; margin-bottom: 3.5rem; box-shadow: var(--shadow-sm);">
+    <!-- All Tracks List -->
+    <div class="music-tracklist-card">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.25rem;">
             <div>
                 <h2 style="font-size: 1.35rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.2rem;">
@@ -81,8 +82,9 @@
                 </p>
             </div>
 
-            <form method="GET" action="{{ route('music.index') }}" style="display: flex; gap: 0.5rem;">
-                <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari tembang atau artis..." style="width: 240px; padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+            <form method="GET" action="{{ route('music.index') }}" class="music-search-form">
+                <label for="musicSearchInput" class="sr-only">Cari tembang atau artis</label>
+                <input id="musicSearchInput" type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari tembang atau artis...">
                 <button type="submit" class="btn btn-primary btn-sm">Cari</button>
                 @if(request('q'))
                     <a href="{{ route('music.index') }}" class="btn btn-secondary btn-sm">Reset</a>
@@ -94,39 +96,41 @@
         <div style="display: flex; flex-direction: column; gap: 0.6rem;">
             @foreach($tracks as $index => $track)
                 <div class="track-card" data-track-id="{{ $track->id }}">
-                    <div style="font-family: monospace; font-size: 0.85rem; color: var(--text-muted); width: 24px; text-align: center; font-weight: 600;">
-                        {{ $index + 1 }}
+                    <div class="track-index-num tabular-nums">
+                        {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
                     </div>
 
-                    <div class="track-cover-wrap" onclick="window.playTrackById({{ $track->id }})">
+                    <div class="track-cover-wrap" onclick="window.playTrackById({{ $track->id }})" role="button" tabindex="0" aria-label="Putar {{ $track->title }}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playTrackById({{ $track->id }});}">
                         <img loading="lazy" decoding="async" src="{{ $track->cover_url }}" alt="{{ $track->title }}" class="track-cover">
-                        <div class="track-play-hover">▶</div>
+                        <div class="track-play-hover" aria-hidden="true">
+                            <x-icon name="play" :size="15" />
+                        </div>
                     </div>
 
                     <div class="track-card-info" onclick="window.playTrackById({{ $track->id }})">
                         <div class="track-card-title">{{ $track->title }}</div>
                         <div class="track-card-artist">
-                            {{ $track->artist }} • <span style="color: var(--text-muted);">{{ $track->album ?? 'Single Tegalan' }}</span>
+                            {{ $track->artist }} &bull; <span style="color: var(--text-muted);">{{ $track->album ?? 'Single Tegalan' }}</span>
                         </div>
                     </div>
 
-                    <div style="font-size: 0.82rem; color: var(--gold-700); font-weight: 600; width: 140px; display: none; @media(min-width: 768px){display:block;}">
+                    <div class="track-genre-col">
                         {{ $track->genre ?? 'Pop Ngapak' }}
                     </div>
 
                     <div class="track-card-right">
-                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.65rem;">
                             <span class="badge badge-free">GRATIS</span>
 
-                            <a href="{{ route('music.show', $track->slug) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.6rem;" title="Lirik & Terjemahan">
+                            <a href="{{ route('music.show', $track->slug) }}" class="btn btn-secondary btn-sm" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;" title="Lirik &amp; Terjemahan">
                                 Lirik
                             </a>
 
-                            <button onclick="window.playTrackById({{ $track->id }})" class="track-play-btn" title="Putar">
-                                ▶
+                            <button type="button" onclick="window.playTrackById({{ $track->id }})" class="track-play-btn" title="Putar {{ $track->title }}" aria-label="Putar {{ $track->title }}">
+                                <x-icon name="play" :size="14" />
                             </button>
                         </div>
-                        <span class="track-card-duration">{{ $track->duration_string }}</span>
+                        <span class="track-card-duration tabular-nums">{{ $track->duration_string }}</span>
                     </div>
                 </div>
             @endforeach
