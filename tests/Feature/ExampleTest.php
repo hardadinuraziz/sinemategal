@@ -21,9 +21,16 @@ class ExampleTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('Mlebu Akun Sinema Tegal');
-        $response->assertSee('Ora Lagu Jowo Yo Ora Kepenak');
+        $response->assertSee('Sintren: Tembang Asmara Muarareja');
         $response->assertSee('/images/logo.svg', false);
+    }
+
+    public function test_login_page_renders_split_auth_layout(): void
+    {
+        $response = $this->get('/login');
+
+        $response->assertStatus(200);
+        $response->assertSee('Mlebu Akun Sinema Tegal');
         $response->assertSee('auth-split-left', false);
         $response->assertSee('auth-split-right', false);
     }

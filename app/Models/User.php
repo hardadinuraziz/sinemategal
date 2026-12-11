@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Carbon\Carbon;
 
 class User extends Authenticatable
 {
@@ -39,13 +38,18 @@ class User extends Authenticatable
         ];
     }
 
+    public function isAdmin(): bool
+    {
+        return in_array($this->role, ['admin', 'creator'], true);
+    }
+
     public function hasVipAccess(): bool
     {
         if ($this->role === 'admin') {
             return true;
         }
 
-        if (!$this->is_vip) {
+        if (! $this->is_vip) {
             return false;
         }
 

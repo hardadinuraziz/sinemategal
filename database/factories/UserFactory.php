@@ -29,6 +29,9 @@ class UserFactory extends Factory
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => 'user',
+            'is_vip' => false,
+            'wallet_balance' => 100000.00,
             'remember_token' => Str::random(10),
         ];
     }
@@ -38,8 +41,32 @@ class UserFactory extends Factory
      */
     public function unverified(): static
     {
-        return $this->state(fn (array $attributes) => [
+        return $this->state(fn (array $attributes): array => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => 'admin',
+            'is_vip' => true,
+        ]);
+    }
+
+    public function creator(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'role' => 'creator',
+        ]);
+    }
+
+    public function vip(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_vip' => true,
+            'vip_plan' => 'Paket Wasgitel (3 Bulan)',
+            'vip_expires_at' => now()->addDays(90),
         ]);
     }
 }

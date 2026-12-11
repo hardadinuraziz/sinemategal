@@ -7,19 +7,22 @@ use App\Models\Movie;
 use App\Models\Ticket;
 use App\Models\WalletTransaction;
 use Carbon\Carbon;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class MovieController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $query = Movie::with('category');
 
         if ($request->filled('q')) {
             $q = $request->q;
-            $query->where(function ($sub) use ($q) {
+            $query->where(function ($sub) use ($q): void {
                 $sub->where('title', 'like', "%{$q}%")
                     ->orWhere('synopsis', 'like', "%{$q}%")
                     ->orWhere('director', 'like', "%{$q}%")
@@ -29,7 +32,7 @@ class MovieController extends Controller
         }
 
         if ($request->filled('category')) {
-            $query->whereHas('category', function ($c) use ($request) {
+            $query->whereHas('category', function ($c) use ($request): void {
                 $c->where('slug', $request->category);
             });
         }
@@ -44,7 +47,7 @@ class MovieController extends Controller
         return view('movies.index', compact('movies', 'categories'));
     }
 
-    public function show($slug)
+    public function show(string $slug): View
     {
         $movie = Movie::with('category')->where('slug', $slug)->firstOrFail();
         $relatedMovies = Movie::where('category_id', $movie->category_id)
@@ -59,7 +62,7 @@ class MovieController extends Controller
         return view('movies.show', compact('movie', 'relatedMovies', 'accessCheck', 'hasTicket'));
     }
 
-    public function watch($slug)
+    public function watch(string $slug): View|RedirectResponse
     {
         $movie = Movie::with('category')->where('slug', $slug)->firstOrFail();
         $user = Auth::user();
@@ -83,9 +86,8 @@ class MovieController extends Controller
         return view('movies.watch', compact('movie', 'relatedMovies', 'accessCheck'));
     }
 
-    public function buyTicket(Request $request, $id)
+    public function buyTicket(Request $request, Movie $movie): RedirectResponse
     {
-        $movie = Movie::findOrFail($id);
         $user = Auth::user();
 
         if (! $user) {
@@ -96,48 +98,38 @@ class MovieController extends Controller
             return redirect()->route('movies.watch', $movie->slug)->with('info', 'Sampeyan wis duwe tiket aktif nggo film kiye!');
         }
 
-        $paymentMethod = $request->input('payment_method', 'dompet_bahari');
+        $paymentMethod = (string) $request->input('payment_method', 'dompet_bahari');
         $ticketPrice = $movie->ticket_price;
-
-        $methodLabels = [
-            'dompet_bahari' => 'Dompet Bahari',
-            'qris' => 'QRIS Instan',
-            'tf_bca' => 'Transfer Bank BCA (VA)',
-            'tf_bri' => 'Transfer Bank BRI (VA)',
-            'tf_mandiri' => 'Transfer Bank Mandiri (VA)',
-            'tf_bni' => 'Transfer Bank BNI (VA)',
-        ];
-        $methodLabel = $methodLabels[$paymentMethod] ?? strtoupper($paymentMethod);
+        $methodLabel = PaymentController::methodLabel($paymentMethod);
 
         if ($paymentMethod === 'dompet_bahari') {
             if ($user->wallet_balance < $ticketPrice) {
                 return back()->with('error', 'Saldo Dompet Bahari sampeyan ora cukup (Kurang Rp '.number_format($ticketPrice - $user->wallet_balance, 0, ',', '.').'). Mangga top-up saldo dhisik utawa pilih metode QRIS / Transfer Bank.');
             }
 
-            // Kurangi saldo user
-            $user->wallet_balance -= $ticketPrice;
-            $user->save();
-
-            // Buat tiket
             $ticketCode = 'TGL-'.strtoupper(Str::random(8));
-            Ticket::create([
-                'ticket_code' => $ticketCode,
-                'user_id' => $user->id,
-                'movie_id' => $movie->id,
-                'price_paid' => $ticketPrice,
-                'payment_method' => $paymentMethod,
-                'status' => 'active',
-                'valid_until' => Carbon::now()->addDays(7),
-            ]);
 
-            // Catat transaksi
-            WalletTransaction::create([
-                'user_id' => $user->id,
-                'type' => 'purchase_ticket',
-                'amount' => $ticketPrice,
-                'reference_id' => $ticketCode,
-                'description' => "Pembelian Tiket Premiere: {$movie->title} ({$methodLabel})",
-            ]);
+            DB::transaction(function () use ($user, $movie, $ticketPrice, $paymentMethod, $ticketCode, $methodLabel): void {
+                $user->decrement('wallet_balance', $ticketPrice);
+
+                Ticket::create([
+                    'ticket_code' => $ticketCode,
+                    'user_id' => $user->id,
+                    'movie_id' => $movie->id,
+                    'price_paid' => $ticketPrice,
+                    'payment_method' => $paymentMethod,
+                    'status' => 'active',
+                    'valid_until' => Carbon::now()->addDays(7),
+                ]);
+
+                WalletTransaction::create([
+                    'user_id' => $user->id,
+                    'type' => 'purchase_ticket',
+                    'amount' => $ticketPrice,
+                    'reference_id' => $ticketCode,
+                    'description' => "Pembelian Tiket Premiere: {$movie->title} ({$methodLabel})",
+                ]);
+            });
 
             return redirect()->route('movies.watch', $movie->slug)->with('success', "Pembayaran via {$methodLabel} berhasil! Kode Tiket: {$ticketCode}. Selamat nonton, dulur!");
         }

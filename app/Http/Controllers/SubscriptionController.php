@@ -2,15 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SubscribePlanRequest;
 use App\Models\Subscription;
 use App\Models\WalletTransaction;
 use Carbon\Carbon;
-use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class SubscriptionController extends Controller
 {
-    public function index()
+    public function index(): View
     {
         $plans = [
             [
@@ -70,17 +73,14 @@ class SubscriptionController extends Controller
         return view('subscriptions.index', compact('plans', 'activeSubscription'));
     }
 
-    public function subscribe(Request $request)
+    public function subscribe(SubscribePlanRequest $request): RedirectResponse
     {
         $user = Auth::user();
         if (! $user) {
             return redirect()->route('login')->with('warning', 'Mangga mlebu akun dhisit nggo langganan VIP.');
         }
 
-        $validated = $request->validate([
-            'plan_code' => 'required|in:cilik_1m,wasgitel_3m,lakalaka_1y',
-            'payment_method' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
         $planDetails = [
             'cilik_1m' => ['name' => 'Paket Cilik (1 Bulan)', 'price' => 29000, 'days' => 30],
@@ -91,53 +91,44 @@ class SubscriptionController extends Controller
         $plan = $planDetails[$validated['plan_code']];
         $price = $plan['price'];
         $paymentMethod = $validated['payment_method'];
-
-        $methodLabels = [
-            'dompet_bahari' => 'Dompet Bahari',
-            'qris' => 'QRIS Instan',
-            'tf_bca' => 'Transfer Bank BCA (VA)',
-            'tf_bri' => 'Transfer Bank BRI (VA)',
-            'tf_mandiri' => 'Transfer Bank Mandiri (VA)',
-            'tf_bni' => 'Transfer Bank BNI (VA)',
-        ];
-        $methodLabel = $methodLabels[$paymentMethod] ?? strtoupper($paymentMethod);
+        $methodLabel = PaymentController::methodLabel($paymentMethod);
 
         if ($paymentMethod === 'dompet_bahari') {
             if ($user->wallet_balance < $price) {
                 return back()->with('error', 'Saldo Dompet Bahari sampeyan ora cukup (Kurang Rp '.number_format($price - $user->wallet_balance, 0, ',', '.').'). Mangga top-up saldo dhisik utawa pilih metode QRIS / Transfer Bank.');
             }
 
-            $user->wallet_balance -= $price;
-
-            // Hitung masa aktif
             $startsAt = Carbon::now();
             $expiresAt = ($user->hasVipAccess() && $user->vip_expires_at)
                 ? $user->vip_expires_at->copy()->addDays($plan['days'])
                 : $startsAt->copy()->addDays($plan['days']);
 
-            $user->is_vip = true;
-            $user->vip_plan = $plan['name'];
-            $user->vip_expires_at = $expiresAt;
-            $user->save();
+            DB::transaction(function () use ($user, $price, $plan, $validated, $paymentMethod, $startsAt, $expiresAt, $methodLabel): void {
+                $user->wallet_balance -= $price;
+                $user->is_vip = true;
+                $user->vip_plan = $plan['name'];
+                $user->vip_expires_at = $expiresAt;
+                $user->save();
 
-            Subscription::create([
-                'user_id' => $user->id,
-                'plan_code' => $validated['plan_code'],
-                'plan_name' => $plan['name'],
-                'price_paid' => $price,
-                'payment_method' => $paymentMethod,
-                'status' => 'active',
-                'starts_at' => $startsAt,
-                'expires_at' => $expiresAt,
-            ]);
+                Subscription::create([
+                    'user_id' => $user->id,
+                    'plan_code' => $validated['plan_code'],
+                    'plan_name' => $plan['name'],
+                    'price_paid' => $price,
+                    'payment_method' => $paymentMethod,
+                    'status' => 'active',
+                    'starts_at' => $startsAt,
+                    'expires_at' => $expiresAt,
+                ]);
 
-            WalletTransaction::create([
-                'user_id' => $user->id,
-                'type' => 'purchase_subscription',
-                'amount' => $price,
-                'reference_id' => 'SUB-'.strtoupper(uniqid()),
-                'description' => "Langganan VIP: {$plan['name']} ({$methodLabel})",
-            ]);
+                WalletTransaction::create([
+                    'user_id' => $user->id,
+                    'type' => 'purchase_subscription',
+                    'amount' => $price,
+                    'reference_id' => 'SUB-'.strtoupper(uniqid()),
+                    'description' => "Langganan VIP: {$plan['name']} ({$methodLabel})",
+                ]);
+            });
 
             return redirect()->route('subscriptions.index')->with('success', "Pembayaran via {$methodLabel} berhasil! Sampeyan saiki dadi Anggota VIP Sinema Tegal ({$plan['name']}) tekan tanggal ".$expiresAt->format('d M Y').'!');
         }

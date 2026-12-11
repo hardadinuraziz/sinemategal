@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\TopupWalletRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class WalletController extends Controller
 {
-    public function index()
+    public function index(): View|RedirectResponse
     {
         $user = Auth::user();
         if (! $user) {
@@ -19,17 +21,14 @@ class WalletController extends Controller
         return view('wallet.index', compact('user', 'transactions'));
     }
 
-    public function topup(Request $request)
+    public function topup(TopupWalletRequest $request): RedirectResponse
     {
         $user = Auth::user();
         if (! $user) {
             return redirect()->route('login');
         }
 
-        $validated = $request->validate([
-            'amount' => 'required|numeric|min:10000|max:2000000',
-            'method' => 'required|string',
-        ]);
+        $validated = $request->validated();
 
         $amount = (int) $validated['amount'];
         $method = $validated['method'];

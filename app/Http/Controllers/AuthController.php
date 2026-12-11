@@ -3,13 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class AuthController extends Controller
 {
-    public function showLogin()
+    public function showLogin(): View|RedirectResponse
     {
         if (Auth::check()) {
             return redirect()->route('home');
@@ -18,11 +20,11 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
+    public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required',
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string'],
         ]);
 
         if (Auth::attempt($credentials)) {
@@ -30,7 +32,7 @@ class AuthController extends Controller
 
             if ($request->input('redirect_to') === '/admin') {
                 $user = Auth::user();
-                if ($user && in_array($user->role, ['admin', 'creator'], true)) {
+                if ($user?->isAdmin()) {
                     return redirect()->route('admin.dashboard')->with('success', 'Sugeng rawuh di Pusat Kendali Admin Sinema Tegal.');
                 }
 
@@ -47,17 +49,17 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    public function showRegister()
+    public function showRegister(): View
     {
         return view('auth.register');
     }
 
-    public function register(Request $request)
+    public function register(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:6|confirmed',
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:6', 'confirmed'],
         ]);
 
         $user = User::create([
@@ -74,7 +76,7 @@ class AuthController extends Controller
         return redirect('/')->with('success', 'Akun kasil digawe! Sampeyan oleh bonus saldo Dompet Bahari Rp 100.000 nggo jajal nonton film & ngrungokna musik.');
     }
 
-    public function logout(Request $request)
+    public function logout(Request $request): RedirectResponse
     {
         Auth::logout();
         $request->session()->invalidate();
@@ -83,9 +85,10 @@ class AuthController extends Controller
         return redirect('/')->with('info', 'Sampeyan wis metu saka sistem. Matur suwun!');
     }
 
-    public function switchDemoUser($id)
+    public function switchDemoUser(User $user): RedirectResponse
     {
-        $user = User::findOrFail($id);
+        abort_unless(app()->environment(['local', 'testing']), 404);
+
         Auth::login($user);
 
         return back()->with('success', "Ganti profil berhasil dadi: {$user->name} ({$user->role}".($user->hasVipAccess() ? ' | VIP Aktif' : ' | Reguler').')');

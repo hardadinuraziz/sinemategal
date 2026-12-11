@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Admin\AddUserBalanceRequest;
+use App\Http\Requests\Admin\SaveMovieRequest;
+use App\Http\Requests\Admin\SaveTrackRequest;
+use App\Http\Requests\Admin\UpdateUserRoleRequest;
 use App\Models\Category;
 use App\Models\Movie;
 use App\Models\Subscription;
@@ -9,17 +13,20 @@ use App\Models\Ticket;
 use App\Models\Track;
 use App\Models\User;
 use App\Models\WalletTransaction;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\View\View;
 
 class AdminController extends Controller
 {
-    public function dashboard()
+    public function dashboard(): View
     {
         $user = Auth::user();
-        $isAdmin = $user && in_array($user->role, ['admin', 'creator']);
+        $isAdmin = $user?->isAdmin() ?? false;
 
         $stats = [
             'total_movies' => Movie::count(),
@@ -50,30 +57,9 @@ class AdminController extends Controller
         ));
     }
 
-    public function storeMovie(Request $request)
+    public function storeMovie(SaveMovieRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
-            'tagline' => 'nullable|string|max:255',
-            'synopsis' => 'required|string',
-            'director' => 'required|string|max:255',
-            'cast' => 'nullable|string|max:255',
-            'release_year' => 'required|integer',
-            'duration_minutes' => 'required|integer',
-            'access_type' => 'required|in:free,vip,ticket',
-            'ticket_price' => 'nullable|numeric|min:0',
-            'video_url' => 'nullable|string',
-            'trailer_url' => 'nullable|string',
-            'poster_url' => 'nullable|string',
-            'banner_url' => 'nullable|string',
-            'location_tag' => 'nullable|string',
-            'featured' => 'nullable',
-            'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mkv,mov|max:512000',
-            'trailer_file' => 'nullable|file|mimes:mp4,webm,ogg,mkv,mov|max:512000',
-            'poster_file' => 'nullable|image|max:10240',
-            'banner_file' => 'nullable|image|max:10240',
-        ]);
+        $validated = $request->validated();
 
         $this->handleMovieMediaUploads($request, $validated);
 
@@ -83,7 +69,7 @@ class AdminController extends Controller
         $validated['video_url'] = $validated['video_url'] ?? '/videos/trailer-sintren.mp4';
         $validated['trailer_url'] = $validated['trailer_url'] ?? $validated['video_url'];
 
-        $validated['slug'] = Str::slug($validated['title']).'-'.rand(100, 999);
+        $validated['slug'] = Str::slug($validated['title']).'-'.random_int(100, 999);
         $validated['ticket_price'] = $validated['access_type'] === 'ticket' ? ($validated['ticket_price'] ?? 15000) : 0;
         $validated['featured'] = $request->has('featured');
 
@@ -94,32 +80,9 @@ class AdminController extends Controller
         return back()->with('success', "Film '{$validated['title']}' kasil ditambahna ning katalog Sinema Tegal!");
     }
 
-    public function updateMovie(Request $request, $id)
+    public function updateMovie(SaveMovieRequest $request, Movie $movie): RedirectResponse
     {
-        $movie = Movie::findOrFail($id);
-
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
-            'tagline' => 'nullable|string|max:255',
-            'synopsis' => 'required|string',
-            'director' => 'required|string|max:255',
-            'cast' => 'nullable|string|max:255',
-            'release_year' => 'required|integer',
-            'duration_minutes' => 'required|integer',
-            'access_type' => 'required|in:free,vip,ticket',
-            'ticket_price' => 'nullable|numeric|min:0',
-            'video_url' => 'nullable|string',
-            'trailer_url' => 'nullable|string',
-            'poster_url' => 'nullable|string',
-            'banner_url' => 'nullable|string',
-            'location_tag' => 'nullable|string',
-            'featured' => 'nullable',
-            'video_file' => 'nullable|file|mimes:mp4,webm,ogg,mkv,mov|max:512000',
-            'trailer_file' => 'nullable|file|mimes:mp4,webm,ogg,mkv,mov|max:512000',
-            'poster_file' => 'nullable|image|max:10240',
-            'banner_file' => 'nullable|image|max:10240',
-        ]);
+        $validated = $request->validated();
 
         $this->handleMovieMediaUploads($request, $validated);
 
@@ -139,25 +102,11 @@ class AdminController extends Controller
         return back()->with('success', "Data film '{$movie->title}' kasil dianyari!");
     }
 
-    public function storeTrack(Request $request)
+    public function storeTrack(SaveTrackRequest $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'artist' => 'required|string|max:255',
-            'album' => 'nullable|string|max:255',
-            'genre' => 'nullable|string|max:255',
-            'release_year' => 'required|integer',
-            'duration_seconds' => 'required|integer',
-            'access_type' => 'required|in:free,vip',
-            'audio_url' => 'required|string',
-            'cover_url' => 'required|string',
-            'lyrics' => 'nullable|string',
-            'description' => 'nullable|string',
-            'featured' => 'nullable',
-        ]);
+        $validated = $request->validated();
 
-        $validated['slug'] = Str::slug($validated['title']).'-'.rand(100, 999);
+        $validated['slug'] = Str::slug($validated['title']).'-'.random_int(100, 999);
         $validated['featured'] = $request->has('featured');
 
         Track::create($validated);
@@ -165,97 +114,72 @@ class AdminController extends Controller
         return back()->with('success', "Tembang '{$validated['title']}' kasil ditambahna ning Nada Tegalan!");
     }
 
-    public function updateTrack(Request $request, $id)
+    public function updateTrack(SaveTrackRequest $request, Track $track): RedirectResponse
     {
-        $track = Track::findOrFail($id);
-
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'category_id' => 'nullable|exists:categories,id',
-            'artist' => 'required|string|max:255',
-            'album' => 'nullable|string|max:255',
-            'genre' => 'nullable|string|max:255',
-            'release_year' => 'required|integer',
-            'duration_seconds' => 'required|integer',
-            'access_type' => 'required|in:free,vip',
-            'audio_url' => 'required|string',
-            'cover_url' => 'required|string',
-            'lyrics' => 'nullable|string',
-            'description' => 'nullable|string',
-            'featured' => 'nullable',
-        ]);
-
+        $validated = $request->validated();
         $validated['featured'] = $request->has('featured');
+
         $track->update($validated);
 
         return back()->with('success', "Data tembang '{$track->title}' kasil dianyari!");
     }
 
-    public function destroyMovie($id)
+    public function destroyMovie(Movie $movie): RedirectResponse
     {
-        $movie = Movie::findOrFail($id);
         $title = $movie->title;
         $movie->delete();
 
         return back()->with('success', "Film '{$title}' kasil dibusak.");
     }
 
-    public function destroyTrack($id)
+    public function destroyTrack(Track $track): RedirectResponse
     {
-        $track = Track::findOrFail($id);
         $title = $track->title;
         $track->delete();
 
         return back()->with('success', "Tembang '{$title}' kasil dibusak.");
     }
 
-    public function toggleUserVip($id)
+    public function toggleUserVip(User $user): RedirectResponse
     {
-        $targetUser = User::findOrFail($id);
-        $targetUser->is_vip = ! $targetUser->is_vip;
-        if ($targetUser->is_vip) {
-            $targetUser->vip_expires_at = now()->addDays(30);
+        $user->is_vip = ! $user->is_vip;
+        if ($user->is_vip) {
+            $user->vip_expires_at = now()->addDays(30);
         }
-        $targetUser->save();
+        $user->save();
 
-        $statusText = $targetUser->is_vip ? 'VIP Aktif (30 dina)' : 'VIP Dinonaktifkan';
+        $statusText = $user->is_vip ? 'VIP Aktif (30 dina)' : 'VIP Dinonaktifkan';
 
-        return back()->with('success', "Status pengguna {$targetUser->name} saiki: {$statusText}.");
+        return back()->with('success', "Status pengguna {$user->name} saiki: {$statusText}.");
     }
 
-    public function addUserBalance(Request $request, $id)
+    public function addUserBalance(AddUserBalanceRequest $request, User $user): RedirectResponse
     {
-        $targetUser = User::findOrFail($id);
-        $amount = (int) $request->input('amount', 50000);
+        $amount = (int) $request->validated('amount');
 
-        $targetUser->wallet_balance += $amount;
-        $targetUser->save();
+        DB::transaction(function () use ($user, $amount): void {
+            $user->increment('wallet_balance', $amount);
 
-        WalletTransaction::create([
-            'user_id' => $targetUser->id,
-            'amount' => $amount,
-            'type' => 'topup',
-            'description' => 'Top-up manual dening Kurator Admin Sinema Tegal',
-            'reference_id' => 'ADM-'.strtoupper(Str::random(8)),
-            'status' => 'completed',
-        ]);
+            WalletTransaction::create([
+                'user_id' => $user->id,
+                'amount' => $amount,
+                'type' => 'topup',
+                'description' => 'Top-up manual dening Kurator Admin Sinema Tegal',
+                'reference_id' => 'ADM-'.strtoupper(Str::random(8)),
+            ]);
+        });
 
-        return back()->with('success', 'Kasil nambahi saldo Rp '.number_format($amount, 0, ',', '.')." maring {$targetUser->name}.");
+        return back()->with('success', 'Kasil nambahi saldo Rp '.number_format($amount, 0, ',', '.')." maring {$user->name}.");
     }
 
-    public function updateUserRole(Request $request, $id)
+    public function updateUserRole(UpdateUserRoleRequest $request, User $user): RedirectResponse
     {
-        $targetUser = User::findOrFail($id);
-        $role = $request->input('role', 'user');
+        $role = $request->validated('role');
 
-        if (! in_array($role, ['user', 'creator', 'admin'])) {
-            $role = 'user';
-        }
+        $user->role = $role;
+        $user->save();
 
-        $targetUser->role = $role;
-        $targetUser->save();
-
-        return back()->with('success', "Peran {$targetUser->name} kasil diubah dadi {$role}.");
+        return back()->with('success', "Peran {$user->name} kasil diubah dadi {$role}.");
     }
 
     /**

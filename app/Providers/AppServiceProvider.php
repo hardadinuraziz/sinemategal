@@ -4,9 +4,12 @@ namespace App\Providers;
 
 use App\Models\Movie;
 use App\Models\Playlist;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -26,8 +29,10 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if (isset($_ENV['VERCEL']) || isset($_SERVER['VERCEL']) || env('VERCEL')) {
+            $debugEnabled = filter_var($_ENV['APP_DEBUG'] ?? $_SERVER['APP_DEBUG'] ?? false, FILTER_VALIDATE_BOOL);
+
             config([
-                'app.debug' => true,
+                'app.debug' => $debugEnabled,
                 'database.default' => 'sqlite',
                 'database.connections.sqlite.database' => '/tmp/database.sqlite',
                 'database.connections.sqlite.url' => null,
@@ -47,6 +52,12 @@ class AppServiceProvider extends ServiceProvider
         if ($this->shouldForceHttps()) {
             URL::forceScheme('https');
         }
+
+        RateLimiter::for('login', function (Request $request): Limit {
+            $key = strtolower((string) $request->input('email')).'|'.$request->ip();
+
+            return Limit::perMinute(10)->by($key);
+        });
 
         $this->ensureDatabaseReady();
 
