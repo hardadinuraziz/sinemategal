@@ -4,9 +4,12 @@
 
 @section('content')
 @php
-    $introMovies = collect([$featuredMovie])
-        ->merge($trendingMovies ?? collect())
+    $introMovies = collect($trendingMovies ?? collect())
+        ->merge($freeMovies ?? collect())
+        ->merge($vipMovies ?? collect())
+        ->merge($ticketMovies ?? collect())
         ->filter()
+        ->reject(fn ($m) => str_contains(strtolower((string) ($m->slug ?? '').' '.($m->title ?? '')), 'sintren'))
         ->unique('id')
         ->take(4)
         ->values();
@@ -23,7 +26,7 @@
             'year' => $m->release_year,
             'rating' => $m->rating,
             'category' => $m->category?->name ?? 'Sinema Tegal',
-            'poster' => $m->poster_url ?: '/images/intro-trailer-poster.jpg',
+            'poster' => $m->poster_url ?: '/images/poster-warteg.jpg',
             'detail_url' => route('movies.show', $m->slug),
             'yt_id' => $ytId,
             'video_url' => $ytId ? null : ($rawUrl ?: '/videos/trailer-sinema-tegal.mp4'),
@@ -34,7 +37,7 @@
 <div id="siteIntroTrailer" class="site-intro-overlay" role="dialog" aria-modal="true" aria-label="Preview Trailer Film Sinema Tegal" aria-hidden="true">
     <div class="site-intro-media-wrap" aria-hidden="true">
         <iframe id="introYtFrame" class="site-intro-yt" title="Trailer Film Sinema Tegal" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="auto" poster="/images/intro-trailer-poster.jpg">
+        <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="auto" poster="/images/poster-warteg.jpg">
             <source src="/videos/trailer-sinema-tegal.mp4" type="video/mp4">
         </video>
     </div>
