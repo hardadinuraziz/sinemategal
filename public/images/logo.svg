@@ -1,38 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 220" width="580" height="220" role="img" aria-label="Sinema Tegal - Indosiar Style Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220" role="img" aria-label="Sinema Tegal - Indosiar Style Logo">
   <defs>
     <!-- Top Dome: Magenta to Crimson Red -->
-    <linearGradient id="indoTopRed" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="indoTopRed" x1="146" y1="0" x2="334" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#B8007A"/>
       <stop offset="50%" stop-color="#D1003F"/>
       <stop offset="100%" stop-color="#C81409"/>
     </linearGradient>
 
     <!-- Middle Bands: Bright Lime Green to Deep Forest Green -->
-    <linearGradient id="indoGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="indoGreen" x1="146" y1="0" x2="334" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#86BD00"/>
       <stop offset="50%" stop-color="#349200"/>
       <stop offset="100%" stop-color="#106900"/>
     </linearGradient>
 
     <!-- Bottom Dome: Turquoise Cyan to Deep Royal Blue -->
-    <linearGradient id="indoBottomBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="indoBottomBlue" x1="146" y1="0" x2="334" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#00A8C8"/>
       <stop offset="50%" stop-color="#0067A5"/>
       <stop offset="100%" stop-color="#003D7E"/>
     </linearGradient>
 
-    <!-- Wordmark Text Gradient: Cyan-Teal to Deep Blue -->
-    <linearGradient id="indoTextBlue" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#009AB8"/>
-      <stop offset="50%" stop-color="#0068A3"/>
-      <stop offset="100%" stop-color="#003E7E"/>
-    </linearGradient>
-
-    <!-- Center Red Ring Gradient (Iconic Red 'O') -->
-    <linearGradient id="indoCenterRed" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#EE352E"/>
-      <stop offset="55%" stop-color="#D41B22"/>
-      <stop offset="100%" stop-color="#A60E18"/>
+    <!-- Continuous Wordmark Gradient: Cyan-Teal to Deep Royal Blue -->
+    <linearGradient id="indoTextBlue" x1="40" y1="0" x2="440" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00A1BE"/>
+      <stop offset="50%" stop-color="#0069A3"/>
+      <stop offset="100%" stop-color="#003B7A"/>
     </linearGradient>
 
     <filter id="indoShadow" x="-4%" y="-6%" width="108%" height="116%">
@@ -40,45 +33,29 @@
     </filter>
 
     <clipPath id="indoGlobeClip">
-      <circle cx="304" cy="110" r="90"/>
+      <circle cx="240" cy="110" r="94"/>
     </clipPath>
   </defs>
 
   <g filter="url(#indoShadow)">
-    <!-- Clean Rounded White Tile matching Indosiar Badge -->
-    <rect x="8" y="8" width="564" height="204" rx="44" fill="#FFFFFF"/>
+    <!-- Snug Rounded White Tile -->
+    <rect x="6" y="6" width="468" height="208" rx="44" fill="#FFFFFF"/>
 
-    <!-- 4 Iconic Indosiar Sliced Globe Bands -->
+    <!-- 4 Iconic Indosiar Sliced Globe Bands (Perfectly Centered at x=240) -->
     <g clip-path="url(#indoGlobeClip)">
-      <!-- Band 1: Top Magenta-Red Dome -->
-      <rect x="208" y="20" width="192" height="32" fill="url(#indoTopRed)"/>
-      <!-- Band 2: Upper Green Stripe -->
-      <rect x="208" y="60" width="192" height="20" fill="url(#indoGreen)"/>
-      <!-- Band 3: Lower Green Stripe -->
-      <rect x="208" y="140" width="192" height="20" fill="url(#indoGreen)"/>
-      <!-- Band 4: Bottom Cyan-Blue Dome -->
-      <rect x="208" y="168" width="192" height="32" fill="url(#indoBottomBlue)"/>
+      <rect x="142" y="16" width="196" height="34" fill="url(#indoTopRed)"/>
+      <rect x="142" y="58" width="196" height="21" fill="url(#indoGreen)"/>
+      <rect x="142" y="141" width="196" height="21" fill="url(#indoGreen)"/>
+      <rect x="142" y="170" width="196" height="34" fill="url(#indoBottomBlue)"/>
     </g>
 
-    <!-- Bold Geometric Uppercase Wordmark Across Center -->
-    <text x="276" y="129"
-          text-anchor="end"
+    <!-- Perfectly Centered Bold Uppercase Wordmark -->
+    <text x="240" y="128.5"
+          text-anchor="middle"
           font-family="'Outfit', 'Futura', 'Montserrat', 'Arial Black', sans-serif"
-          font-size="55"
+          font-size="52"
           font-weight="900"
-          letter-spacing="-1.5"
-          fill="url(#indoTextBlue)">SINEMA</text>
-
-    <!-- Signature Center Red Ring (like Indosiar's Red 'O') -->
-    <circle cx="304" cy="110" r="21.5" fill="url(#indoCenterRed)"/>
-    <circle cx="304" cy="110" r="8.5" fill="#FFFFFF"/>
-
-    <text x="332" y="129"
-          text-anchor="start"
-          font-family="'Outfit', 'Futura', 'Montserrat', 'Arial Black', sans-serif"
-          font-size="55"
-          font-weight="900"
-          letter-spacing="-1.5"
-          fill="url(#indoTextBlue)">TEGAL</text>
+          letter-spacing="-0.5"
+          fill="url(#indoTextBlue)">SINEMA TEGAL</text>
   </g>
 </svg>
