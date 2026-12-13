@@ -3,76 +3,70 @@
 @section('title', 'Beranda - Sinema Tegal Streaming & Nada Tegalan')
 
 @section('content')
-<!-- Cinematic First-Visit Website Sneak Peek Trailer Overlay -->
-<div id="siteIntroTrailer" class="site-intro-overlay" role="dialog" aria-modal="true" aria-label="Preview Trailer Sinema Tegal" aria-hidden="true">
-    <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="auto" poster="/images/intro-trailer-poster.jpg">
-        <source src="/videos/trailer-sinema-tegal.mp4" type="video/mp4">
-    </video>
+@php
+    $introMovies = collect([$featuredMovie])
+        ->merge($trendingMovies ?? collect())
+        ->filter()
+        ->unique('id')
+        ->take(4)
+        ->values();
+
+    $introReels = $introMovies->map(function ($m) {
+        $rawUrl = (string) ($m->trailer_url ?: $m->video_url ?: '');
+        $ytId = null;
+        if (preg_match('/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/', $rawUrl, $match)) {
+            $ytId = $match[1];
+        }
+        return [
+            'title' => $m->title,
+            'tagline' => $m->tagline ?: \Illuminate\Support\Str::limit($m->synopsis, 120),
+            'year' => $m->release_year,
+            'rating' => $m->rating,
+            'category' => $m->category?->name ?? 'Sinema Tegal',
+            'poster' => $m->poster_url ?: '/images/intro-trailer-poster.jpg',
+            'detail_url' => route('movies.show', $m->slug),
+            'yt_id' => $ytId,
+            'video_url' => $ytId ? null : ($rawUrl ?: '/videos/trailer-sinema-tegal.mp4'),
+        ];
+    })->values();
+@endphp
+<!-- Fullscreen Multi-Movie Live Video Preview Trailer Overlay -->
+<div id="siteIntroTrailer" class="site-intro-overlay" role="dialog" aria-modal="true" aria-label="Preview Trailer Film Sinema Tegal" aria-hidden="true">
+    <div class="site-intro-media-wrap" aria-hidden="true">
+        <iframe id="introYtFrame" class="site-intro-yt" title="Trailer Film Sinema Tegal" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="auto" poster="/images/intro-trailer-poster.jpg">
+            <source src="/videos/trailer-sinema-tegal.mp4" type="video/mp4">
+        </video>
+    </div>
     <div class="site-intro-vignette" aria-hidden="true"></div>
 
     <div class="site-intro-stage">
-        <!-- Top Story-Style Chapter Progress Bar -->
+        <!-- Top Story-Style Chapter Progress Bar (1 segment per movie trailer) -->
         <div class="site-intro-topbar">
-            <div class="site-intro-segments" role="tablist" aria-label="Babak Preview Trailer">
-                <button type="button" class="site-intro-seg" data-intro-jump="0" aria-label="Babak 1: Pembuka"><span class="site-intro-seg-fill"></span></button>
-                <button type="button" class="site-intro-seg" data-intro-jump="1" aria-label="Babak 2: Film Lokal"><span class="site-intro-seg-fill"></span></button>
-                <button type="button" class="site-intro-seg" data-intro-jump="2" aria-label="Babak 3: Musik & Lirik"><span class="site-intro-seg-fill"></span></button>
-                <button type="button" class="site-intro-seg" data-intro-jump="3" aria-label="Babak 4: Multi-Skin"><span class="site-intro-seg-fill"></span></button>
+            <div class="site-intro-segments" style="grid-template-columns: repeat({{ max(1, $introReels->count()) }}, 1fr);" role="tablist" aria-label="Trailer Film">
+                @foreach($introReels as $idx => $reel)
+                    <button type="button" class="site-intro-seg" data-intro-jump="{{ $idx }}" aria-label="Trailer {{ $idx + 1 }}: {{ $reel['title'] }}"><span class="site-intro-seg-fill"></span></button>
+                @endforeach
             </div>
             <div class="site-intro-top-actions">
-                <button type="button" id="introMuteBtn" class="site-intro-chip-btn" aria-label="Nyalakan atau bisukan suara trailer">🔇 Suara</button>
-                <button type="button" id="skipIntroBtn" class="site-intro-chip-btn">Lewati Intro ✕</button>
+                <img src="/images/logo.svg" alt="Sinema Tegal" class="site-intro-mini-logo">
+                <div style="display: flex; gap: 0.5rem; align-items: center;">
+                    <button type="button" id="introMuteBtn" class="site-intro-chip-btn" aria-label="Nyalakan atau bisukan suara trailer">🔇 Suara</button>
+                    <button type="button" id="skipIntroBtn" class="site-intro-chip-btn">Lewati Intro ✕</button>
+                </div>
             </div>
         </div>
 
-        <!-- 4 Cinematic Sneak Peek Scenes -->
+        <!-- Per-Movie Live Trailer Scenes -->
         <div class="site-intro-scenes">
-            <!-- Scene 1: Brand Reveal -->
-            <div class="site-intro-scene is-active" data-intro-scene="0">
-                <span class="site-intro-eyebrow">SNEAK PEEK • OFFICIAL TRAILER</span>
-                <img src="/images/logo.svg" alt="Sinema Tegal" class="site-intro-logo">
-                <h1 class="site-intro-heading">Bioskop Digital &amp; Nada Budaya Pantura</h1>
-                <p class="site-intro-sub">Menghadirkan sinema khas Tegal, wayang cepak, komedi ngapak, dan musik Jawa dalam satu layar sinematik.</p>
-            </div>
-
-            <!-- Scene 2: Movies Showcase -->
-            <div class="site-intro-scene" data-intro-scene="1">
-                <span class="site-intro-eyebrow">01 • SINEMA &amp; TIKET PREMIERE</span>
-                <div class="site-intro-posters" aria-hidden="true">
-                    <img src="/images/poster-enthus.jpg" alt="" class="intro-poster p-left">
-                    <img src="{{ $featuredMovie?->poster_url ?? '/images/poster-sintren.jpg' }}" alt="" class="intro-poster p-center">
-                    <img src="/images/poster-warteg.jpg" alt="" class="intro-poster p-right">
+            @foreach($introReels as $idx => $reel)
+                <div class="site-intro-scene {{ $idx === 0 ? 'is-active' : '' }}" data-intro-scene="{{ $idx }}">
+                    <span class="site-intro-eyebrow">TRAILER {{ $idx + 1 }}/{{ $introReels->count() }} • {{ strtoupper($reel['category']) }} • {{ $reel['year'] }} • ★ {{ $reel['rating'] }}</span>
+                    <h1 class="site-intro-heading">{{ $reel['title'] }}</h1>
+                    <p class="site-intro-sub">{{ $reel['tagline'] }}</p>
+                    <a href="{{ $reel['detail_url'] }}" class="site-intro-detail-link">Lihat Detail Film →</a>
                 </div>
-                <h2 class="site-intro-heading">Karya Lokal Rasa Bioskop Rakyat</h2>
-                <p class="site-intro-sub">Tonton <strong>{{ $featuredMovie?->title ?? 'Sintren: Tembang Asmara Muarareja' }}</strong>, cuplikan HD, dan koleksi film budaya pilihan.</p>
-            </div>
-
-            <!-- Scene 3: Music & Live Synced Lyrics -->
-            <div class="site-intro-scene" data-intro-scene="2">
-                <span class="site-intro-eyebrow">02 • NADA TEGALAN &amp; LIRIK REAL-TIME</span>
-                <div class="site-intro-lyric-card" aria-hidden="true">
-                    <div class="intro-eq-bars"><span></span><span></span><span></span><span></span><span></span></div>
-                    <div class="intro-lyric-dim">Bengawan Solo, riwayatmu ini...</div>
-                    <div class="intro-lyric-live">Sedari dulu jadi perhatian insani</div>
-                    <div class="intro-lyric-dim">Air mengalir sampai jauh, akhirnya ke laut</div>
-                </div>
-                <h2 class="site-intro-heading">Streaming Musik Gratis &amp; Lirik Sinkron</h2>
-                <p class="site-intro-sub">Pemutar musik layar penuh ala iPod dengan lirik yang otomatis mengikuti vokal lagu.</p>
-            </div>
-
-            <!-- Scene 4: Skins & Ready to Enter -->
-            <div class="site-intro-scene" data-intro-scene="3">
-                <span class="site-intro-eyebrow">03 • TEMA &amp; PENGALAMAN INTERAKTIF</span>
-                <div class="site-intro-skins" aria-hidden="true">
-                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #0ea5e9, #10b981);">Frutiger Aero</span>
-                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #272a34, #16a34a);">Winamp Classic</span>
-                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #cbd5e1, #1d4ed8);">Winamp Silver</span>
-                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #18181b, #dc2626);">Cinema Film</span>
-                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #06090e, #059669);">Hantu Indonesia</span>
-                </div>
-                <h2 class="site-intro-heading">Pilih Skin Favoritmu, Mulai Menjelajah</h2>
-                <p class="site-intro-sub">Ganti suasana tampilan kapan saja langsung dari bilah atas.</p>
-            </div>
+            @endforeach
         </div>
 
         <!-- Bottom CTA & Countdown -->
@@ -81,7 +75,7 @@
                 <span>Masuk ke Beranda</span>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
-            <div id="introCountdownText" class="site-intro-countdown">Preview otomatis selesai dalam 12d</div>
+            <div id="introCountdownText" class="site-intro-countdown">Memutar cuplikan film...</div>
         </div>
     </div>
 </div>
@@ -583,11 +577,12 @@
         }
     });
 
-    // First-Visit Website Sneak Peek Trailer Engine
+    // Per-Movie Live Video Sneak Peek Trailer Engine
     (() => {
-        const INTRO_KEY = 'sinema_tegal_intro_seen';
-        const SCENE_MS = 3200;
+        const REELS = @json($introReels);
+        const SCENE_MS = 6000;
         const overlay = document.getElementById('siteIntroTrailer');
+        const ytFrame = document.getElementById('introYtFrame');
         const bgVideo = document.getElementById('introBgVideo');
         const scenes = Array.from(document.querySelectorAll('[data-intro-scene]'));
         const segments = Array.from(document.querySelectorAll('[data-intro-jump]'));
@@ -607,6 +602,37 @@
         let sceneTimer = null;
         let countdownTimer = null;
         let remainingSec = Math.ceil((scenes.length * SCENE_MS) / 1000);
+        let isMuted = true;
+
+        function loadReelMedia(index) {
+            const reel = REELS[index];
+            if (!reel) return;
+
+            if (reel.yt_id && ytFrame) {
+                if (bgVideo) {
+                    bgVideo.pause();
+                    bgVideo.style.display = 'none';
+                }
+                const muteParam = isMuted ? 1 : 0;
+                const originParam = encodeURIComponent(window.location.origin);
+                ytFrame.style.display = 'block';
+                ytFrame.src = `https://www.youtube.com/embed/${reel.yt_id}?autoplay=1&mute=${muteParam}&controls=0&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&loop=1&playlist=${reel.yt_id}&start=12&origin=${originParam}`;
+            } else if (bgVideo) {
+                if (ytFrame) {
+                    ytFrame.src = '';
+                    ytFrame.style.display = 'none';
+                }
+                bgVideo.style.display = 'block';
+                const targetSrc = reel.video_url || '/videos/trailer-sinema-tegal.mp4';
+                if (bgVideo.getAttribute('data-src') !== targetSrc) {
+                    bgVideo.setAttribute('data-src', targetSrc);
+                    bgVideo.src = targetSrc;
+                }
+                bgVideo.muted = isMuted;
+                bgVideo.currentTime = 0;
+                bgVideo.play().catch(() => {});
+            }
+        }
 
         function renderScene(index) {
             currentScene = Math.max(0, Math.min(scenes.length - 1, index));
@@ -623,6 +649,7 @@
                     }
                 }
             });
+            loadReelMedia(currentScene);
             remainingSec = Math.max(1, Math.ceil(((scenes.length - currentScene) * SCENE_MS) / 1000));
             if (countdownEl) countdownEl.textContent = `Otomatis masuk beranda dalam ${remainingSec}d`;
         }
@@ -660,10 +687,6 @@
             document.body.style.overflow = 'hidden';
             renderScene(0);
             scheduleNext();
-            if (bgVideo) {
-                bgVideo.currentTime = 0;
-                bgVideo.play().catch(() => {});
-            }
         }
 
         function closeIntro() {
@@ -673,6 +696,9 @@
             document.body.classList.remove('is-intro-open');
             document.documentElement.classList.remove('intro-pending');
             document.body.style.overflow = '';
+            if (ytFrame) {
+                ytFrame.src = '';
+            }
             if (bgVideo) {
                 bgVideo.pause();
             }
@@ -682,18 +708,21 @@
         skipBtn?.addEventListener('click', closeIntro);
 
         muteBtn?.addEventListener('click', () => {
-            if (!bgVideo) return;
-            bgVideo.muted = !bgVideo.muted;
-            muteBtn.textContent = bgVideo.muted ? '🔇 Suara' : '🔊 Suara';
+            isMuted = !isMuted;
+            muteBtn.textContent = isMuted ? '🔇 Suara' : '🔊 Suara';
+            if (bgVideo) bgVideo.muted = isMuted;
+            if (ytFrame && ytFrame.contentWindow) {
+                ytFrame.contentWindow.postMessage(
+                    JSON.stringify({ event: 'command', func: isMuted ? 'mute' : 'unMute', args: [] }),
+                    '*'
+                );
+            }
         });
 
         segments.forEach((seg) => {
             seg.addEventListener('click', () => {
                 const idx = Number(seg.dataset.introJump || 0);
                 renderScene(idx);
-                if (bgVideo && bgVideo.readyState >= 1) {
-                    bgVideo.currentTime = idx * (SCENE_MS / 1000);
-                }
                 scheduleNext();
             });
         });

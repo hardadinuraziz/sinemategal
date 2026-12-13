@@ -7800,15 +7800,60 @@ body.is-intro-open .aero-waves {
   pointer-events: auto;
 }
 
+.site-intro-media-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-intro-yt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78dvh);
+  height: max(100dvh, 56.25vw);
+  transform: translate(-50%, -50%) scale(1.12);
+  border: 0;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
 .site-intro-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.56;
+  opacity: 0.64;
   transform: scale(1.04);
   pointer-events: none;
+}
+
+.site-intro-mini-logo {
+  height: 36px;
+  width: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+.site-intro-detail-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1.15rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 18, 26, 0.62);
+  color: #f8fafc;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-intro-detail-link:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .site-intro-vignette {
@@ -7872,7 +7917,8 @@ body.is-intro-open .aero-waves {
 
 .site-intro-top-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 0.55rem;
 }
 
