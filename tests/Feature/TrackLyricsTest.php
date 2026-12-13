@@ -45,6 +45,7 @@ class TrackLyricsTest extends TestCase
             'https://lrclib.net/api/search*' => Http::response([
                 [
                     'plainLyrics' => "A lonely road, crossed another cold state line\nMiles away from those I love",
+                    'syncedLyrics' => "[00:10.50] A lonely road, crossed another cold state line\n[00:16.20] Miles away from those I love",
                 ],
             ], 200),
         ]);
@@ -68,6 +69,7 @@ class TrackLyricsTest extends TestCase
 
         $response->assertOk();
         $this->assertStringContainsString('lonely road', (string) $response->json('lyrics'));
+        $this->assertStringContainsString('[00:10.50]', (string) $response->json('synced_lyrics'));
         $this->assertStringContainsString('lonely road', (string) $track->fresh()->lyrics);
     }
 

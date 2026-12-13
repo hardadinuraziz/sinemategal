@@ -372,11 +372,15 @@
     if (artistEl) artistEl.textContent = track.artist + (track.album ? ` • ${track.album}` : '');
     if (totalTimeEl && track.duration_string) totalTimeEl.textContent = track.duration_string;
     if (lyricsTitle) lyricsTitle.textContent = `${track.title} - ${track.artist}`;
-    const fallbackText = track.lyrics || 'Lirik tembang kiye durung kasedia.';
-    if (lyricsContent) lyricsContent.textContent = fallbackText;
-    const npLyricsBodyEl = document.getElementById('npLyricsBody');
-    if (npLyricsBodyEl) npLyricsBodyEl.textContent = fallbackText;
-    if (!track.lyrics && track.id && (lyricsDrawer?.classList.contains('is-open') || document.getElementById('nowPlayingOverlay')?.classList.contains('is-lyrics-open'))) {
+    if (typeof window.__renderTrackLyrics === 'function') {
+      window.__renderTrackLyrics(track);
+    } else {
+      const fallbackText = track.lyrics || 'Lirik tembang kiye durung kasedia.';
+      if (lyricsContent) lyricsContent.textContent = fallbackText;
+      const npLyricsBodyEl = document.getElementById('npLyricsBody');
+      if (npLyricsBodyEl) npLyricsBodyEl.textContent = fallbackText;
+    }
+    if ((!track.synced_lyrics) && track.id && (lyricsDrawer?.classList.contains('is-open') || document.getElementById('nowPlayingOverlay')?.classList.contains('is-lyrics-open'))) {
       if (typeof window.__fetchTrackLyrics === 'function') {
         window.__fetchTrackLyrics(track);
       }
@@ -698,6 +702,144 @@
   const npQueueBtn = document.getElementById('npQueueBtn');
   const lyricsFetchedTrackIds = new Set();
 
+  const npLyricsPane = document.getElementById('npLyricsPane');
+  let activeLyricLines = [];
+  let activeLyricIndex = -1;
+  let lastUserLyricsScrollAt = 0;
+
+  if (npLyricsPane) {
+    const markUserScroll = () => { lastUserLyricsScrollAt = Date.now(); };
+    npLyricsPane.addEventListener('wheel', markUserScroll, { passive: true });
+    npLyricsPane.addEventListener('touchstart', markUserScroll, { passive: true });
+  }
+
+  function parseLrcLines(lrcText) {
+    if (!lrcText || !/\[\d{1,2}:\d{2}/.test(lrcText)) return [];
+    const parsed = [];
+    const lines = lrcText.split(/\r?\n/);
+    const tagRe = /\[(\d{1,2}):(\d{2})(?:\.(\d{1,3}))?\]/g;
+    for (const rawLine of lines) {
+      const matches = [...rawLine.matchAll(tagRe)];
+      if (!matches.length) continue;
+      const text = rawLine.replace(tagRe, '').trim();
+      if (!text) continue;
+      for (const m of matches) {
+        const mins = parseInt(m[1], 10);
+        const secs = parseInt(m[2], 10);
+        const fracStr = (m[3] || '0').padEnd(3, '0').slice(0, 3);
+        const time = mins * 60 + secs + parseInt(fracStr, 10) / 1000;
+        parsed.push({ time, text });
+      }
+    }
+    return parsed.sort((a, b) => a.time - b.time);
+  }
+
+  function buildTimedLyricLines(track, durationHint) {
+    const syncedSource = track?.synced_lyrics || (track?.lyrics && /\[\d{1,2}:\d{2}/.test(track.lyrics) ? track.lyrics : '');
+    if (syncedSource) {
+      const lrcLines = parseLrcLines(syncedSource);
+      if (lrcLines.length) return lrcLines;
+    }
+    const plain = (track?.lyrics || '').replace(/^\[[^\]]+\]\s*/gm, '').trim();
+    if (!plain) return [];
+    const rawLines = plain.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    if (!rawLines.length) return [];
+    const dur = durationHint || (audio.duration && !isNaN(audio.duration) ? audio.duration : (track?.duration_seconds || 210));
+    const startSec = Math.min(8, dur * 0.05);
+    const endSec = Math.max(startSec + 10, dur * 0.94);
+    const span = endSec - startSec;
+    return rawLines.map((text, idx) => ({
+      time: startSec + (rawLines.length > 1 ? (idx / (rawLines.length - 1)) * span : 0),
+      text,
+    }));
+  }
+
+  function seekToSeconds(sec) {
+    const target = Math.max(0, Number(sec) || 0);
+    if (activeYoutubeVideoId && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      ytPlayer.seekTo(target, true);
+    } else if (audio.src) {
+      audio.currentTime = target;
+    }
+    syncActiveLyricLine(target);
+  }
+
+  function renderLyricsIntoContainer(container, lines) {
+    if (!container) return;
+    container.innerHTML = '';
+    const frag = document.createDocumentFragment();
+    lines.forEach((line, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'np-lyric-line';
+      btn.dataset.idx = String(idx);
+      btn.dataset.time = String(line.time);
+      btn.textContent = line.text;
+      btn.addEventListener('click', () => seekToSeconds(line.time));
+      frag.appendChild(btn);
+    });
+    container.appendChild(frag);
+  }
+
+  function renderTrackLyrics(track) {
+    activeLyricIndex = -1;
+    const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : (track?.duration_seconds || 0);
+    activeLyricLines = buildTimedLyricLines(track, dur);
+    if (!activeLyricLines.length) {
+      const msg = 'Lirik tembang kiye durung kasedia.';
+      if (lyricsContent) lyricsContent.textContent = msg;
+      if (npLyricsBody) npLyricsBody.textContent = msg;
+      return;
+    }
+    renderLyricsIntoContainer(npLyricsBody, activeLyricLines);
+    renderLyricsIntoContainer(lyricsContent, activeLyricLines);
+    const cur = activeYoutubeVideoId && ytPlayer && typeof ytPlayer.getCurrentTime === 'function'
+      ? (ytPlayer.getCurrentTime() || 0)
+      : (audio.currentTime || 0);
+    syncActiveLyricLine(cur, true);
+  }
+  window.__renderTrackLyrics = renderTrackLyrics;
+
+  function syncActiveLyricLine(currentTime, forceScroll = false) {
+    if (!activeLyricLines.length) return;
+    let nextIdx = -1;
+    for (let i = 0; i < activeLyricLines.length; i++) {
+      if (activeLyricLines[i].time <= currentTime + 0.18) {
+        nextIdx = i;
+      } else {
+        break;
+      }
+    }
+    if (nextIdx === activeLyricIndex && !forceScroll) return;
+    activeLyricIndex = nextIdx;
+
+    [npLyricsBody, lyricsContent].forEach((container) => {
+      if (!container) return;
+      const nodes = container.querySelectorAll('.np-lyric-line');
+      nodes.forEach((node, idx) => {
+        node.classList.toggle('is-active', idx === activeLyricIndex);
+        node.classList.toggle('is-past', activeLyricIndex > -1 && idx < activeLyricIndex);
+      });
+    });
+
+    if (activeLyricIndex >= 0 && npLyricsPane && npOverlay?.classList.contains('is-lyrics-open')) {
+      const userRecentlyScrolled = (Date.now() - lastUserLyricsScrollAt) < 3200;
+      if (forceScroll || !userRecentlyScrolled) {
+        const activeEl = npLyricsBody?.querySelector(`.np-lyric-line[data-idx="${activeLyricIndex}"]`);
+        if (activeEl) {
+          const targetTop = activeEl.offsetTop - (npLyricsPane.clientHeight / 2) + (activeEl.clientHeight / 2);
+          npLyricsPane.scrollTo({ top: Math.max(0, targetTop), behavior: forceScroll ? 'auto' : 'smooth' });
+        }
+      }
+    }
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (!activeYoutubeVideoId && activeLyricLines.length) {
+      syncActiveLyricLine(audio.currentTime || 0);
+    }
+  });
+
   async function fetchFromLrclibClient(track) {
     const rawTitle = (track.title || '').trim();
     const cleanTitle = rawTitle.replace(/\s*\([^)]*\)/g, '').trim();
@@ -708,6 +850,9 @@
       cleanTitle
     ].filter(Boolean)));
 
+    let foundPlain = '';
+    let foundSynced = '';
+
     for (const q of queries) {
       try {
         const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, {
@@ -717,64 +862,68 @@
         const items = await res.json();
         if (!Array.isArray(items)) continue;
         for (const item of items) {
-          const plain = (item?.plainLyrics || '').trim();
-          if (plain) return plain;
           const synced = (item?.syncedLyrics || '').trim();
-          if (synced) {
-            const stripped = synced.replace(/^\[[^\]]+\]\s*/gm, '').trim();
-            if (stripped) return stripped;
-          }
+          const plain = (item?.plainLyrics || '').trim();
+          if (synced && !foundSynced) foundSynced = synced;
+          if (plain && !foundPlain) foundPlain = plain;
+          else if (synced && !foundPlain) foundPlain = synced.replace(/^\[[^\]]+\]\s*/gm, '').trim();
+          if (foundSynced && foundPlain) return { plain: foundPlain, synced: foundSynced };
         }
       } catch (e) {}
     }
-    return '';
+    return { plain: foundPlain, synced: foundSynced };
   }
 
   async function fetchTrackLyrics(track) {
     if (!track || !track.id) return;
-    if (track.lyrics) {
-      if (lyricsContent) lyricsContent.textContent = track.lyrics;
-      if (npLyricsBody) npLyricsBody.textContent = track.lyrics;
+    if (track.synced_lyrics) {
+      renderTrackLyrics(track);
       return;
     }
     if (lyricsFetchedTrackIds.has(track.id)) {
-      const emptyMsg = 'Lirik tembang kiye durung kasedia.';
-      if (lyricsContent) lyricsContent.textContent = emptyMsg;
-      if (npLyricsBody) npLyricsBody.textContent = emptyMsg;
+      renderTrackLyrics(track);
       return;
     }
 
-    const loadingMsg = 'Memuat lirik lagu...';
-    if (lyricsContent) lyricsContent.textContent = loadingMsg;
-    if (npLyricsBody) npLyricsBody.textContent = loadingMsg;
+    if (!track.lyrics) {
+      const loadingMsg = 'Memuat lirik lagu...';
+      if (lyricsContent) lyricsContent.textContent = loadingMsg;
+      if (npLyricsBody) npLyricsBody.textContent = loadingMsg;
+    } else {
+      renderTrackLyrics(track);
+    }
 
-    let resolved = '';
+    let resolvedPlain = track.lyrics || '';
+    let resolvedSynced = '';
     try {
       const res = await fetch(`/api/tracks/${encodeURIComponent(track.id)}/lyrics`, {
         headers: { 'Accept': 'application/json' },
       });
       if (res.ok) {
         const data = await res.json();
-        resolved = (data.lyrics || '').trim();
+        if (data.lyrics) resolvedPlain = String(data.lyrics).trim();
+        if (data.synced_lyrics) resolvedSynced = String(data.synced_lyrics).trim();
       }
     } catch (err) {}
 
-    if (!resolved) {
-      resolved = await fetchFromLrclibClient(track);
+    if (!resolvedSynced) {
+      const clientBundle = await fetchFromLrclibClient(track);
+      if (clientBundle.synced) resolvedSynced = clientBundle.synced;
+      if (!resolvedPlain && clientBundle.plain) resolvedPlain = clientBundle.plain;
     }
 
     lyricsFetchedTrackIds.add(track.id);
-    if (resolved) {
-      track.lyrics = resolved;
+    if (resolvedPlain || resolvedSynced) {
+      track.lyrics = resolvedPlain || resolvedSynced.replace(/^\[[^\]]+\]\s*/gm, '').trim();
+      if (resolvedSynced) track.synced_lyrics = resolvedSynced;
       if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
-        currentTrackData.lyrics = resolved;
+        currentTrackData.lyrics = track.lyrics;
+        if (resolvedSynced) currentTrackData.synced_lyrics = resolvedSynced;
         saveState();
       }
     }
     if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
-      const display = resolved || 'Lirik tembang kiye durung kasedia.';
-      if (lyricsContent) lyricsContent.textContent = display;
-      if (npLyricsBody) npLyricsBody.textContent = display;
+      renderTrackLyrics(currentTrackData);
     }
   }
   window.__fetchTrackLyrics = fetchTrackLyrics;
@@ -853,6 +1002,7 @@
     if (npTotalTime) {
       npTotalTime.textContent = duration > 0 ? formatTime(duration) : (totalTimeEl?.textContent || '00:00');
     }
+    syncActiveLyricLine(current);
   }
 
   let npSyncTimer = null;
@@ -886,7 +1036,7 @@
     npSyncTimer = window.setInterval(() => {
       syncNowPlayingMetadata();
       syncNowPlayingProgress();
-    }, 450);
+    }, 250);
   };
 
   window.closeNowPlaying = function () {

@@ -71,13 +71,41 @@ class MusicController extends Controller
     public function getLyrics(int $id): JsonResponse
     {
         $track = Track::findOrFail($id);
-        $lyrics = $this->resolveLyrics($track, fetchRemote: true);
+        $plain = $track->lyrics;
+        $synced = null;
+
+        if (filled($plain) && preg_match('/\[\d{1,2}:\d{2}/', $plain)) {
+            $synced = $plain;
+            $plain = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $plain));
+        }
+
+        if (blank($plain)) {
+            $builtIn = self::traditionalLyricsBySlug($track->slug);
+            if ($builtIn !== null) {
+                $plain = $builtIn;
+                $track->forceFill(['lyrics' => $builtIn])->save();
+            }
+        }
+
+        if ($synced === null) {
+            $remote = self::fetchRemoteLyricsBundle($track->title, $track->artist);
+            if (! empty($remote['synced'])) {
+                $synced = $remote['synced'];
+            }
+            if (blank($plain) && ! empty($remote['plain'])) {
+                $plain = $remote['plain'];
+            }
+            if (blank($track->lyrics) && filled($synced ?: $plain)) {
+                $track->forceFill(['lyrics' => $synced ?: $plain])->save();
+            }
+        }
 
         return response()->json([
             'id' => $track->id,
             'title' => $track->title,
             'artist' => $track->artist,
-            'lyrics' => $lyrics,
+            'lyrics' => $plain,
+            'synced_lyrics' => $synced,
         ]);
     }
 
@@ -115,12 +143,25 @@ class MusicController extends Controller
             }
         }
 
+        $bundle = self::fetchRemoteLyricsBundle($title, $artist);
+
+        return $bundle['synced'] ?? $bundle['plain'] ?? null;
+    }
+
+    /**
+     * @return array{plain: ?string, synced: ?string}
+     */
+    public static function fetchRemoteLyricsBundle(string $title, string $artist): array
+    {
         $cleanTitle = trim((string) preg_replace('/\s*\([^)]*\)/', '', $title));
         $queries = array_values(array_unique(array_filter([
             trim($title.' '.$artist),
             trim($cleanTitle.' '.$artist),
             $cleanTitle,
         ])));
+
+        $foundPlain = null;
+        $foundSynced = null;
 
         foreach ($queries as $q) {
             try {
@@ -133,16 +174,20 @@ class MusicController extends Controller
                     $items = $response->json();
                     if (is_array($items)) {
                         foreach ($items as $item) {
-                            $plain = trim((string) ($item['plainLyrics'] ?? ''));
-                            if ($plain !== '') {
-                                return $plain;
-                            }
                             $synced = trim((string) ($item['syncedLyrics'] ?? ''));
-                            if ($synced !== '') {
-                                $cleaned = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
-                                if ($cleaned !== '') {
-                                    return $cleaned;
-                                }
+                            $plain = trim((string) ($item['plainLyrics'] ?? ''));
+
+                            if ($synced !== '' && $foundSynced === null) {
+                                $foundSynced = $synced;
+                            }
+                            if ($plain !== '' && $foundPlain === null) {
+                                $foundPlain = $plain;
+                            } elseif ($synced !== '' && $foundPlain === null) {
+                                $foundPlain = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
+                            }
+
+                            if ($foundSynced !== null && $foundPlain !== null) {
+                                return ['plain' => $foundPlain, 'synced' => $foundSynced];
                             }
                         }
                     }
@@ -150,6 +195,10 @@ class MusicController extends Controller
             } catch (\Throwable) {
                 // Try next query/provider
             }
+        }
+
+        if ($foundPlain !== null || $foundSynced !== null) {
+            return ['plain' => $foundPlain, 'synced' => $foundSynced];
         }
 
         try {
@@ -160,14 +209,14 @@ class MusicController extends Controller
             if ($ovh->successful()) {
                 $ovhLyrics = trim((string) ($ovh->json('lyrics') ?? ''));
                 if ($ovhLyrics !== '') {
-                    return $ovhLyrics;
+                    return ['plain' => $ovhLyrics, 'synced' => null];
                 }
             }
         } catch (\Throwable) {
             // Gracefully ignore remote lookup failures
         }
 
-        return null;
+        return ['plain' => null, 'synced' => null];
     }
 
     public static function traditionalLyricsBySlug(string $slug): ?string
