@@ -7745,9 +7745,11 @@ html[data-skin="cinema-classic"] .playlist-attribution {
    FIRST-VISIT CINEMATIC WEBSITE SNEAK PEEK TRAILER OVERLAY
    ========================================================================== */
 .site-intro-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2600;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7758,6 +7760,17 @@ html[data-skin="cinema-classic"] .playlist-attribution {
   pointer-events: none;
   transition: opacity 0.42s ease, visibility 0.42s ease;
   overflow: hidden;
+}
+
+body.is-intro-open .site-navbar,
+body.is-intro-open .bottom-player,
+body.is-intro-open .mobile-bottom-tabs,
+body.is-intro-open .lyrics-drawer,
+body.is-intro-open .aero-fx-layer,
+body.is-intro-open .ghost-fx-layer,
+body.is-intro-open .aero-waves {
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 .site-intro-overlay.is-open {

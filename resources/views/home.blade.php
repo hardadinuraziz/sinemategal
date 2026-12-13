@@ -603,6 +603,11 @@
 
         if (!overlay || !scenes.length) return;
 
+        // Mount directly on <body> so no parent stacking context clips fullscreen intro
+        if (overlay.parentElement !== document.body) {
+            document.body.appendChild(overlay);
+        }
+
         let currentScene = 0;
         let sceneTimer = null;
         let countdownTimer = null;
@@ -654,6 +659,7 @@
         }
 
         function openIntro() {
+            document.body.classList.add('is-intro-open');
             overlay.classList.add('is-open');
             overlay.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -670,6 +676,7 @@
             try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
             overlay.classList.remove('is-open');
             overlay.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('is-intro-open');
             document.body.style.overflow = '';
             if (bgVideo) {
                 bgVideo.pause();
