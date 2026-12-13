@@ -1,14 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="sinemategal">
-  <!-- Pure Vevo-style Minimalist Geometric Monogram -->
-  <text x="60" y="86"
-        text-anchor="middle"
-        font-family="'Futura', 'Century Gothic', 'Outfit', 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
-        font-size="76"
-        font-weight="800"
-        letter-spacing="-5"
-        fill="#050505"
-        stroke="#FFFFFF"
-        stroke-width="9"
-        stroke-linejoin="round"
-        paint-order="stroke fill">st</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Sinema Tegal Icon - Indosiar Style">
+  <defs>
+    <linearGradient id="indoIconTopRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B8007A"/>
+      <stop offset="50%" stop-color="#D1003F"/>
+      <stop offset="100%" stop-color="#C81409"/>
+    </linearGradient>
+    <linearGradient id="indoIconGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#86BD00"/>
+      <stop offset="50%" stop-color="#349200"/>
+      <stop offset="100%" stop-color="#106900"/>
+    </linearGradient>
+    <linearGradient id="indoIconBottomBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00A8C8"/>
+      <stop offset="50%" stop-color="#0067A5"/>
+      <stop offset="100%" stop-color="#003D7E"/>
+    </linearGradient>
+    <linearGradient id="indoIconTextBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#009AB8"/>
+      <stop offset="50%" stop-color="#0068A3"/>
+      <stop offset="100%" stop-color="#003E7E"/>
+    </linearGradient>
+    <linearGradient id="indoIconCenterRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EE352E"/>
+      <stop offset="55%" stop-color="#D41B22"/>
+      <stop offset="100%" stop-color="#A60E18"/>
+    </linearGradient>
+    <filter id="indoIconShadow" x="-8%" y="-8%" width="116%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.24"/>
+    </filter>
+    <clipPath id="indoIconClip">
+      <circle cx="110" cy="110" r="92"/>
+    </clipPath>
+  </defs>
+
+  <g filter="url(#indoIconShadow)">
+    <!-- Rounded White App Icon Tile like Indosiar -->
+    <rect x="8" y="8" width="204" height="204" rx="46" fill="#FFFFFF"/>
+
+    <!-- 4 Sliced Globe Bands -->
+    <g clip-path="url(#indoIconClip)">
+      <rect x="14" y="18" width="192" height="33" fill="url(#indoIconTopRed)"/>
+      <rect x="14" y="59" width="192" height="21" fill="url(#indoIconGreen)"/>
+      <rect x="14" y="140" width="192" height="21" fill="url(#indoIconGreen)"/>
+      <rect x="14" y="169" width="192" height="33" fill="url(#indoIconBottomBlue)"/>
+    </g>
+
+    <!-- Center Monogram: S + Red Ring + T -->
+    <text x="82" y="130"
+          text-anchor="end"
+          font-family="'Outfit', 'Futura', 'Montserrat', 'Arial Black', sans-serif"
+          font-size="58"
+          font-weight="900"
+          fill="url(#indoIconTextBlue)">S</text>
+
+    <circle cx="110" cy="110" r="21" fill="url(#indoIconCenterRed)"/>
+    <circle cx="110" cy="110" r="8" fill="#FFFFFF"/>
+
+    <text x="138" y="130"
+          text-anchor="start"
+          font-family="'Outfit', 'Futura', 'Montserrat', 'Arial Black', sans-serif"
+          font-size="58"
+          font-weight="900"
+          fill="url(#indoIconTextBlue)">T</text>
+  </g>
 </svg>
