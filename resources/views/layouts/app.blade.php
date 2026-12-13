@@ -21,6 +21,19 @@
             } catch (e) {}
         })();
     </script>
+    @if(request()->routeIs('home'))
+    <!-- Hide layout before first paint while the first-visit intro trailer is pending -->
+    <script>
+        (function () {
+            try {
+                var forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
+                if (forceIntro || sessionStorage.getItem('sinema_tegal_intro_seen') !== '1') {
+                    document.documentElement.classList.add('intro-pending');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    @endif
 
     <!-- Vanilla CSS Stylesheet (Root Relative to prevent HTTPS Mixed Content) -->
     <link rel="stylesheet" href="/css/app.css?v={{ filemtime(public_path('css/app.css')) }}">

@@ -7762,6 +7762,27 @@ html[data-skin="cinema-classic"] .playlist-attribution {
   overflow: hidden;
 }
 
+/* Pre-paint guard: show only the intro on first open (no flash of the home layout) */
+html.intro-pending,
+html.intro-pending body {
+  background: #06070b !important;
+  overflow: hidden !important;
+}
+
+html.intro-pending body * {
+  visibility: hidden;
+}
+
+html.intro-pending .site-intro-overlay,
+html.intro-pending .site-intro-overlay * {
+  visibility: visible;
+}
+
+html.intro-pending .site-intro-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 body.is-intro-open .site-navbar,
 body.is-intro-open .bottom-player,
 body.is-intro-open .mobile-bottom-tabs,

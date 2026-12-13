@@ -97,10 +97,6 @@
             <input id="homeQuickSearch" type="search" name="q" class="streamax-search-input" placeholder="Cari film, wayang, sutradara, atau lokasi Tegal...">
             <button type="submit" class="streamax-search-submit">Cari</button>
         </form>
-        <button type="button" id="replayIntroBtn" class="streamax-music-pill" title="Putar ulang preview trailer website">
-            <span>🎬</span>
-            <span>Preview</span>
-        </button>
         <a href="{{ route('music.index') }}" class="streamax-music-pill" title="Jelajahi katalog musik">
             <x-icon name="music" :size="15" />
             <span>Nada Pantura</span>
@@ -598,7 +594,6 @@
         const enterBtn = document.getElementById('enterHomeBtn');
         const skipBtn = document.getElementById('skipIntroBtn');
         const muteBtn = document.getElementById('introMuteBtn');
-        const replayBtn = document.getElementById('replayIntroBtn');
         const countdownEl = document.getElementById('introCountdownText');
 
         if (!overlay || !scenes.length) return;
@@ -677,6 +672,7 @@
             overlay.classList.remove('is-open');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('is-intro-open');
+            document.documentElement.classList.remove('intro-pending');
             document.body.style.overflow = '';
             if (bgVideo) {
                 bgVideo.pause();
@@ -685,7 +681,6 @@
 
         enterBtn?.addEventListener('click', closeIntro);
         skipBtn?.addEventListener('click', closeIntro);
-        replayBtn?.addEventListener('click', openIntro);
 
         muteBtn?.addEventListener('click', () => {
             if (!bgVideo) return;
@@ -711,10 +706,10 @@
         const forceIntro = params.get('intro') === '1';
         let alreadySeen = false;
         try { alreadySeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
-        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        if (forceIntro || (!alreadySeen && !prefersReducedMotion)) {
+        if (forceIntro || !alreadySeen) {
             openIntro();
+        } else {
+            document.documentElement.classList.remove('intro-pending');
         }
     })();
 </script>
