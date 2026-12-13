@@ -3,6 +3,89 @@
 @section('title', 'Beranda - Sinema Tegal Streaming & Nada Tegalan')
 
 @section('content')
+<!-- Cinematic First-Visit Website Sneak Peek Trailer Overlay -->
+<div id="siteIntroTrailer" class="site-intro-overlay" role="dialog" aria-modal="true" aria-label="Preview Trailer Sinema Tegal" aria-hidden="true">
+    <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="metadata" poster="/images/poster-sintren.jpg">
+        <source src="/videos/trailer-sintren.mp4" type="video/mp4">
+    </video>
+    <div class="site-intro-vignette" aria-hidden="true"></div>
+
+    <div class="site-intro-stage">
+        <!-- Top Story-Style Chapter Progress Bar -->
+        <div class="site-intro-topbar">
+            <div class="site-intro-segments" role="tablist" aria-label="Babak Preview Trailer">
+                <button type="button" class="site-intro-seg" data-intro-jump="0" aria-label="Babak 1: Pembuka"><span class="site-intro-seg-fill"></span></button>
+                <button type="button" class="site-intro-seg" data-intro-jump="1" aria-label="Babak 2: Film Lokal"><span class="site-intro-seg-fill"></span></button>
+                <button type="button" class="site-intro-seg" data-intro-jump="2" aria-label="Babak 3: Musik & Lirik"><span class="site-intro-seg-fill"></span></button>
+                <button type="button" class="site-intro-seg" data-intro-jump="3" aria-label="Babak 4: Multi-Skin"><span class="site-intro-seg-fill"></span></button>
+            </div>
+            <div class="site-intro-top-actions">
+                <button type="button" id="introMuteBtn" class="site-intro-chip-btn" aria-label="Nyalakan atau bisukan suara trailer">🔇 Suara</button>
+                <button type="button" id="skipIntroBtn" class="site-intro-chip-btn">Lewati Intro ✕</button>
+            </div>
+        </div>
+
+        <!-- 4 Cinematic Sneak Peek Scenes -->
+        <div class="site-intro-scenes">
+            <!-- Scene 1: Brand Reveal -->
+            <div class="site-intro-scene is-active" data-intro-scene="0">
+                <span class="site-intro-eyebrow">SNEAK PEEK • OFFICIAL TRAILER</span>
+                <img src="/images/logo.svg" alt="Sinema Tegal" class="site-intro-logo">
+                <h1 class="site-intro-heading">Bioskop Digital &amp; Nada Budaya Pantura</h1>
+                <p class="site-intro-sub">Menghadirkan sinema khas Tegal, wayang cepak, komedi ngapak, dan musik Jawa dalam satu layar sinematik.</p>
+            </div>
+
+            <!-- Scene 2: Movies Showcase -->
+            <div class="site-intro-scene" data-intro-scene="1">
+                <span class="site-intro-eyebrow">01 • SINEMA &amp; TIKET PREMIERE</span>
+                <div class="site-intro-posters" aria-hidden="true">
+                    <img src="/images/poster-enthus.jpg" alt="" class="intro-poster p-left">
+                    <img src="{{ $featuredMovie?->poster_url ?? '/images/poster-sintren.jpg' }}" alt="" class="intro-poster p-center">
+                    <img src="/images/poster-warteg.jpg" alt="" class="intro-poster p-right">
+                </div>
+                <h2 class="site-intro-heading">Karya Lokal Rasa Bioskop Rakyat</h2>
+                <p class="site-intro-sub">Tonton <strong>{{ $featuredMovie?->title ?? 'Sintren: Tembang Asmara Muarareja' }}</strong>, cuplikan HD, dan koleksi film budaya pilihan.</p>
+            </div>
+
+            <!-- Scene 3: Music & Live Synced Lyrics -->
+            <div class="site-intro-scene" data-intro-scene="2">
+                <span class="site-intro-eyebrow">02 • NADA TEGALAN &amp; LIRIK REAL-TIME</span>
+                <div class="site-intro-lyric-card" aria-hidden="true">
+                    <div class="intro-eq-bars"><span></span><span></span><span></span><span></span><span></span></div>
+                    <div class="intro-lyric-dim">Bengawan Solo, riwayatmu ini...</div>
+                    <div class="intro-lyric-live">Sedari dulu jadi perhatian insani</div>
+                    <div class="intro-lyric-dim">Air mengalir sampai jauh, akhirnya ke laut</div>
+                </div>
+                <h2 class="site-intro-heading">Streaming Musik Gratis &amp; Lirik Sinkron</h2>
+                <p class="site-intro-sub">Pemutar musik layar penuh ala iPod dengan lirik yang otomatis mengikuti vokal lagu.</p>
+            </div>
+
+            <!-- Scene 4: Skins & Ready to Enter -->
+            <div class="site-intro-scene" data-intro-scene="3">
+                <span class="site-intro-eyebrow">03 • TEMA &amp; PENGALAMAN INTERAKTIF</span>
+                <div class="site-intro-skins" aria-hidden="true">
+                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #0ea5e9, #10b981);">Frutiger Aero</span>
+                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #272a34, #16a34a);">Winamp Classic</span>
+                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #cbd5e1, #1d4ed8);">Winamp Silver</span>
+                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #18181b, #dc2626);">Cinema Film</span>
+                    <span class="intro-skin-pill" style="background: linear-gradient(135deg, #06090e, #059669);">Hantu Indonesia</span>
+                </div>
+                <h2 class="site-intro-heading">Pilih Skin Favoritmu, Mulai Menjelajah</h2>
+                <p class="site-intro-sub">Ganti suasana tampilan kapan saja langsung dari bilah atas.</p>
+            </div>
+        </div>
+
+        <!-- Bottom CTA & Countdown -->
+        <div class="site-intro-footer">
+            <button type="button" id="enterHomeBtn" class="site-intro-enter-btn">
+                <span>Masuk ke Beranda</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+            <div id="introCountdownText" class="site-intro-countdown">Preview otomatis selesai dalam 12d</div>
+        </div>
+    </div>
+</div>
+
 <div class="container home-dashboard">
     <!-- Streamax Quick Search Bar -->
     <div class="streamax-search-bar">
@@ -14,6 +97,10 @@
             <input id="homeQuickSearch" type="search" name="q" class="streamax-search-input" placeholder="Cari film, wayang, sutradara, atau lokasi Tegal...">
             <button type="submit" class="streamax-search-submit">Cari</button>
         </form>
+        <button type="button" id="replayIntroBtn" class="streamax-music-pill" title="Putar ulang preview trailer website">
+            <span>🎬</span>
+            <span>Preview</span>
+        </button>
         <a href="{{ route('music.index') }}" class="streamax-music-pill" title="Jelajahi katalog musik">
             <x-icon name="music" :size="15" />
             <span>Nada Pantura</span>
@@ -499,5 +586,129 @@
             setDearGodUI(false);
         }
     });
+
+    // First-Visit Website Sneak Peek Trailer Engine
+    (() => {
+        const INTRO_KEY = 'sinema_tegal_intro_seen';
+        const SCENE_MS = 3200;
+        const overlay = document.getElementById('siteIntroTrailer');
+        const bgVideo = document.getElementById('introBgVideo');
+        const scenes = Array.from(document.querySelectorAll('[data-intro-scene]'));
+        const segments = Array.from(document.querySelectorAll('[data-intro-jump]'));
+        const enterBtn = document.getElementById('enterHomeBtn');
+        const skipBtn = document.getElementById('skipIntroBtn');
+        const muteBtn = document.getElementById('introMuteBtn');
+        const replayBtn = document.getElementById('replayIntroBtn');
+        const countdownEl = document.getElementById('introCountdownText');
+
+        if (!overlay || !scenes.length) return;
+
+        let currentScene = 0;
+        let sceneTimer = null;
+        let countdownTimer = null;
+        let remainingSec = Math.ceil((scenes.length * SCENE_MS) / 1000);
+
+        function renderScene(index) {
+            currentScene = Math.max(0, Math.min(scenes.length - 1, index));
+            scenes.forEach((el, i) => el.classList.toggle('is-active', i === currentScene));
+            segments.forEach((seg, i) => {
+                seg.classList.toggle('is-done', i < currentScene);
+                seg.classList.toggle('is-active', i === currentScene);
+                const fill = seg.querySelector('.site-intro-seg-fill');
+                if (fill) {
+                    fill.style.animation = 'none';
+                    void fill.offsetWidth;
+                    if (i === currentScene) {
+                        fill.style.animation = `introSegFill ${SCENE_MS}ms linear forwards`;
+                    }
+                }
+            });
+            remainingSec = Math.max(1, Math.ceil(((scenes.length - currentScene) * SCENE_MS) / 1000));
+            if (countdownEl) countdownEl.textContent = `Otomatis masuk beranda dalam ${remainingSec}d`;
+        }
+
+        function stopTimers() {
+            if (sceneTimer) { clearTimeout(sceneTimer); sceneTimer = null; }
+            if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+        }
+
+        function scheduleNext() {
+            stopTimers();
+            countdownTimer = setInterval(() => {
+                remainingSec = Math.max(0, remainingSec - 1);
+                if (countdownEl) {
+                    countdownEl.textContent = remainingSec > 0
+                        ? `Otomatis masuk beranda dalam ${remainingSec}d`
+                        : 'Membuka Beranda...';
+                }
+            }, 1000);
+
+            sceneTimer = setTimeout(() => {
+                if (currentScene < scenes.length - 1) {
+                    renderScene(currentScene + 1);
+                    scheduleNext();
+                } else {
+                    closeIntro();
+                }
+            }, SCENE_MS);
+        }
+
+        function openIntro() {
+            overlay.classList.add('is-open');
+            overlay.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            renderScene(0);
+            scheduleNext();
+            if (bgVideo) {
+                bgVideo.currentTime = 0;
+                bgVideo.play().catch(() => {});
+            }
+        }
+
+        function closeIntro() {
+            stopTimers();
+            try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+            overlay.classList.remove('is-open');
+            overlay.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (bgVideo) {
+                bgVideo.pause();
+            }
+        }
+
+        enterBtn?.addEventListener('click', closeIntro);
+        skipBtn?.addEventListener('click', closeIntro);
+        replayBtn?.addEventListener('click', openIntro);
+
+        muteBtn?.addEventListener('click', () => {
+            if (!bgVideo) return;
+            bgVideo.muted = !bgVideo.muted;
+            muteBtn.textContent = bgVideo.muted ? '🔇 Suara' : '🔊 Suara';
+        });
+
+        segments.forEach((seg) => {
+            seg.addEventListener('click', () => {
+                const idx = Number(seg.dataset.introJump || 0);
+                renderScene(idx);
+                scheduleNext();
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+                closeIntro();
+            }
+        });
+
+        const params = new URLSearchParams(window.location.search);
+        const forceIntro = params.get('intro') === '1';
+        let alreadySeen = false;
+        try { alreadySeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (forceIntro || (!alreadySeen && !prefersReducedMotion)) {
+            openIntro();
+        }
+    })();
 </script>
 @endsection
