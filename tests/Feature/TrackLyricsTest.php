@@ -37,6 +37,11 @@ class TrackLyricsTest extends TestCase
             ->assertJsonPath('title', 'Bengawan Solo');
         $this->assertStringContainsString('Bengawan Solo', (string) $response->json('lyrics'));
         $this->assertNotNull($track->fresh()->lyrics);
+
+        $this->getJson(route('player.tracks.lyrics', $track->id))
+            ->assertOk()
+            ->assertJsonPath('id', $track->id)
+            ->assertJsonPath('title', 'Bengawan Solo');
     }
 
     public function test_lyrics_endpoint_fetches_remote_lrclib_lyrics_when_missing(): void

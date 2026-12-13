@@ -896,7 +896,7 @@
     let resolvedPlain = track.lyrics || '';
     let resolvedSynced = '';
     try {
-      const res = await fetch(`/api/tracks/${encodeURIComponent(track.id)}/lyrics`, {
+      const res = await fetch(`/player/tracks/${encodeURIComponent(track.id)}/lyrics`, {
         headers: { 'Accept': 'application/json' },
       });
       if (res.ok) {

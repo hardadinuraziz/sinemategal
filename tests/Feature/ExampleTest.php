@@ -48,7 +48,8 @@ class ExampleTest extends TestCase
 
     public function test_serverless_sqlite_fallback_recovers_when_primary_db_is_unreachable(): void
     {
-        @unlink('/tmp/database.sqlite');
+        $fallbackPath = AppServiceProvider::fallbackSqlitePath();
+        @unlink($fallbackPath);
 
         Config::set('database.default', 'pgsql');
         Config::set('database.connections.pgsql.host', 'invalid-unreachable-host.local');
@@ -58,7 +59,7 @@ class ExampleTest extends TestCase
         $provider->boot();
 
         $this->assertSame('sqlite', config('database.default'));
-        $this->assertSame('/tmp/database.sqlite', config('database.connections.sqlite.database'));
+        $this->assertSame($fallbackPath, config('database.connections.sqlite.database'));
 
         $user = User::firstOrFail();
         $response = $this->actingAs($user)->get('/');

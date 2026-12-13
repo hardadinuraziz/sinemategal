@@ -31,6 +31,7 @@ Route::get('/movies/{slug}/watch', [MovieController::class, 'watch'])->name('mov
 Route::get('/music', [MusicController::class, 'index'])->name('music.index');
 Route::get('/music/{slug}', [MusicController::class, 'show'])->name('music.show');
 Route::post('/player/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('player.tracks.play');
+Route::get('/player/tracks/{id}/lyrics', [MusicController::class, 'getLyrics'])->name('player.tracks.lyrics');
 Route::get('/player/playlists/{id}', [MusicController::class, 'getPlaylistData'])->name('player.playlists.data');
 Route::post('/api/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('api.tracks.play');
 Route::get('/api/tracks/{id}/lyrics', [MusicController::class, 'getLyrics'])->name('api.tracks.lyrics');

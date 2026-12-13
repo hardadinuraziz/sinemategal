@@ -123,10 +123,10 @@ class AppServiceProvider extends ServiceProvider
                 Artisan::call('db:seed', ['--force' => true]);
             }
         } catch (\Throwable $e) {
-            Log::warning('Primary database unreachable, falling back to /tmp/database.sqlite: '.$e->getMessage());
+            $fallbackSqlite = self::fallbackSqlitePath();
+            Log::warning("Primary database unreachable, falling back to {$fallbackSqlite}: ".$e->getMessage());
 
             try {
-                $fallbackSqlite = '/tmp/database.sqlite';
                 if (! file_exists($fallbackSqlite)) {
                     @touch($fallbackSqlite);
                 }
@@ -151,5 +151,15 @@ class AppServiceProvider extends ServiceProvider
                 Log::error('Fallback SQLite initialization failed: '.$fallbackException->getMessage());
             }
         }
+    }
+
+    /**
+     * Resolve a writable temporary SQLite fallback path on both Linux and Windows.
+     */
+    public static function fallbackSqlitePath(): string
+    {
+        return is_dir('/tmp')
+            ? '/tmp/database.sqlite'
+            : rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'database.sqlite';
     }
 }
