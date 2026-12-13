@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use App\Models\Track;
-use App\Models\Playlist;
 use App\Models\Category;
+use App\Models\Playlist;
+use App\Models\Track;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 
 class MusicController extends Controller
 {
@@ -62,14 +63,96 @@ class MusicController extends Controller
                 'duration_seconds' => $track->duration_seconds,
                 'duration_string' => $track->duration_string,
                 'access_type' => 'free',
-                'lyrics' => $track->lyrics,
-            ]
+                'lyrics' => $this->resolveLyrics($track, fetchRemote: false),
+            ],
         ]);
+    }
+
+    public function getLyrics(int $id): JsonResponse
+    {
+        $track = Track::findOrFail($id);
+        $lyrics = $this->resolveLyrics($track, fetchRemote: true);
+
+        return response()->json([
+            'id' => $track->id,
+            'title' => $track->title,
+            'artist' => $track->artist,
+            'lyrics' => $lyrics,
+        ]);
+    }
+
+    protected function resolveLyrics(Track $track, bool $fetchRemote = false): ?string
+    {
+        if (filled($track->lyrics)) {
+            return $track->lyrics;
+        }
+
+        $builtIn = self::traditionalLyricsBySlug($track->slug);
+        if ($builtIn !== null) {
+            $track->forceFill(['lyrics' => $builtIn])->save();
+
+            return $builtIn;
+        }
+
+        if (! $fetchRemote) {
+            return null;
+        }
+
+        try {
+            $response = Http::timeout(4)
+                ->withHeaders(['User-Agent' => 'SinemaTegal/1.0'])
+                ->acceptJson()
+                ->get('https://lrclib.net/api/search', [
+                    'track_name' => $track->title,
+                    'artist_name' => $track->artist,
+                ]);
+
+            if ($response->successful()) {
+                $items = $response->json();
+                if (is_array($items)) {
+                    foreach ($items as $item) {
+                        $plain = trim((string) ($item['plainLyrics'] ?? ''));
+                        if ($plain !== '') {
+                            $track->forceFill(['lyrics' => $plain])->save();
+
+                            return $plain;
+                        }
+                        $synced = trim((string) ($item['syncedLyrics'] ?? ''));
+                        if ($synced !== '') {
+                            $cleaned = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
+                            if ($cleaned !== '') {
+                                $track->forceFill(['lyrics' => $cleaned])->save();
+
+                                return $cleaned;
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable) {
+            // Gracefully ignore remote lookup timeout/network failures
+        }
+
+        return null;
+    }
+
+    public static function traditionalLyricsBySlug(string $slug): ?string
+    {
+        return [
+            'gundul-pacul' => "Gundul-gundul pacul-cul, gembelengan\nNyunggi-nyunggi wakul-kul, gembelengan\nWakul ngglimpang segane dadi sak latar\nWakul ngglimpang segane dadi sak latar\n\n[Makna]\nTembang dolanan Jawa karya Sunan Kalijaga tentang kerendahan hati seorang pemimpin agar tidak sombong (gembelengan) saat mengemban amanah rakyat (wakul).",
+            'lir-ilir' => "Lir-ilir, lir-ilir\nTandure wus sumilir\nTak ijo royo-royo\nTak sengguh temanten anyar\n\nCah angon, cah angon\nPenekna blimbing kuwi\nLunyu-lunyu penekna\nKanggo mbasuh dodotira\n\nDodotira, dodotira\nKumitir bedhah ing pinggir\nDondomana, jlumatana\nKanggo seba mengko sore\n\nMumpung padhang rembulane\nMumpung jembar kalangane\nYo suraka, surak hiyo!",
+            'cublak-cublak-suweng' => "Cublak-cublak suweng\nSuwenge ting gelenter\nMambu ketundhung gudel\nPak empo lera-lere\nSapa ngguyu ndhelikake\n\nSir, sir pong dhele kopong\nSir, sir pong dhele kopong",
+            'suwe-ora-jamu' => "Suwe ora jamu\nJamu godhong tela\nSuwe ora ketemu\nKetemu pisan gawe gela\n\nSuwe ora jamu\nJamu godhong meniran\nWis suwe ora ketemu\nKetemu pisan dadi pikiran",
+            'menthok-menthok' => "Menthok, menthok, tak kandhani\nMung rupamu angisin-isini\nMbok ya aja ngetok ana kandhang wae\nEnak-enak ngorok ora nyambut gawe\n\nMenthok, menthok, mung lakumu\nMegal-megol gawe guyu",
+            'bengawan-solo-niken-salindry' => "Bengawan Solo\nRiwayatmu ini\nSedari dulu jadi\nPerhatian insani\n\nMusim kemarau\nTak seberapa airmu\nDi musim hujan air\nMeluap sampai jauh\n\nMata airmu dari Solo\nTerkurung gunung seribu\nAir mengalir sampai jauh\nAkhirnya ke laut\n\nItu perahu\nRiwayatnya dulu\nKaum pedagang selalu\nNaik itu perahu\n\n(Cipt. Gesang Martohartono)",
+            'yen-ing-tawang-ono-lintang-niken-salindry' => "Yen ing tawang ana lintang, cah ayu\nAku ngenteni tekamu\nMarang mega ing angkasa, nimas\nSun takokke pawartamu\n\nJanji-janji aku eling, cah ayu\nSumedhot rasaning ati\nLintang-lintang ngiwi-iwi, nimas\nTresnaku sundhul wiyati\n\nDek semana janjimu disekseni\nMega kartika kairing rasa tresna asih\nYen ing tawang ana lintang, cah ayu\nRungokna tangising ati\nBinarung swaraning ratri, nimas\nNgenteni mbulan ndadari\n\n(Cipt. Anjar Any)",
+        ][$slug] ?? null;
     }
 
     public function getPlaylistData($id)
     {
         $playlist = Playlist::with('tracks')->findOrFail($id);
+
         return response()->json([
             'playlist' => $playlist,
             'tracks' => $playlist->tracks->map(function ($track) {
@@ -85,7 +168,7 @@ class MusicController extends Controller
                     'access_type' => $track->access_type,
                     'lyrics' => $track->lyrics,
                 ];
-            })
+            }),
         ]);
     }
 }

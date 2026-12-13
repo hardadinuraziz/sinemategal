@@ -33,6 +33,7 @@ Route::get('/music/{slug}', [MusicController::class, 'show'])->name('music.show'
 Route::post('/player/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('player.tracks.play');
 Route::get('/player/playlists/{id}', [MusicController::class, 'getPlaylistData'])->name('player.playlists.data');
 Route::post('/api/tracks/{id}/play', [MusicController::class, 'playTrack'])->name('api.tracks.play');
+Route::get('/api/tracks/{id}/lyrics', [MusicController::class, 'getLyrics'])->name('api.tracks.lyrics');
 Route::get('/api/playlists/{id}', [MusicController::class, 'getPlaylistData'])->name('api.playlists.data');
 
 // Paket Langganan VIP (Halaman Informasi Publik)

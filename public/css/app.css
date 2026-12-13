@@ -1741,7 +1741,7 @@ p {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
   padding: 1.5rem;
-  z-index: 1001;
+  z-index: 1600;
   display: none;
   flex-direction: column;
 }
@@ -7648,6 +7648,42 @@ html[data-skin="cinema-classic"] .playlist-attribution {
 
 .np-artwork-img.is-yt-cover {
   transform: scale(1.34);
+}
+
+.np-lyrics-pane {
+  display: none;
+  width: min(100%, 420px);
+  height: min(320px, 42dvh);
+  padding: 1.25rem 1.35rem;
+  border-radius: 22px;
+  background: rgba(15, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: center;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.np-lyrics-body {
+  font-size: 1.02rem;
+  line-height: 1.85;
+  color: #f8fafc;
+  white-space: pre-wrap;
+  font-weight: 500;
+}
+
+.np-overlay.is-lyrics-open .np-artwork-frame {
+  display: none;
+}
+
+.np-overlay.is-lyrics-open .np-lyrics-pane {
+  display: block;
+}
+
+.np-pill-btn.is-active {
+  background: #c81e1e;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
 }
 
 [hidden] {

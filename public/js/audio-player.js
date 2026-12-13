@@ -372,8 +372,14 @@
     if (artistEl) artistEl.textContent = track.artist + (track.album ? ` • ${track.album}` : '');
     if (totalTimeEl && track.duration_string) totalTimeEl.textContent = track.duration_string;
     if (lyricsTitle) lyricsTitle.textContent = `${track.title} - ${track.artist}`;
-    if (lyricsContent) {
-      lyricsContent.textContent = track.lyrics || 'Lirik tembang kiye durung kasedia.';
+    const fallbackText = track.lyrics || 'Lirik tembang kiye durung kasedia.';
+    if (lyricsContent) lyricsContent.textContent = fallbackText;
+    const npLyricsBodyEl = document.getElementById('npLyricsBody');
+    if (npLyricsBodyEl) npLyricsBodyEl.textContent = fallbackText;
+    if (!track.lyrics && track.id && (lyricsDrawer?.classList.contains('is-open') || document.getElementById('nowPlayingOverlay')?.classList.contains('is-lyrics-open'))) {
+      if (typeof window.__fetchTrackLyrics === 'function') {
+        window.__fetchTrackLyrics(track);
+      }
     }
 
     // Highlight track card in current DOM if any
@@ -641,6 +647,9 @@
     lyricsToggleBtn.addEventListener('click', () => {
       const isOpen = lyricsDrawer.classList.toggle('is-open');
       lyricsToggleBtn.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen && currentTrackData && typeof window.__fetchTrackLyrics === 'function') {
+        window.__fetchTrackLyrics(currentTrackData);
+      }
     });
   }
 
@@ -685,7 +694,55 @@
   const npNextBtn = document.getElementById('npNextBtn');
   const npVolumeSlider = document.getElementById('npVolumeSlider');
   const npLyricsBtn = document.getElementById('npLyricsBtn');
+  const npLyricsBody = document.getElementById('npLyricsBody');
   const npQueueBtn = document.getElementById('npQueueBtn');
+  const lyricsFetchedTrackIds = new Set();
+
+  async function fetchTrackLyrics(track) {
+    if (!track || !track.id) return;
+    if (track.lyrics) {
+      if (lyricsContent) lyricsContent.textContent = track.lyrics;
+      if (npLyricsBody) npLyricsBody.textContent = track.lyrics;
+      return;
+    }
+    if (lyricsFetchedTrackIds.has(track.id)) {
+      const emptyMsg = 'Lirik tembang kiye durung kasedia.';
+      if (lyricsContent) lyricsContent.textContent = emptyMsg;
+      if (npLyricsBody) npLyricsBody.textContent = emptyMsg;
+      return;
+    }
+
+    const loadingMsg = 'Memuat lirik lagu...';
+    if (lyricsContent) lyricsContent.textContent = loadingMsg;
+    if (npLyricsBody) npLyricsBody.textContent = loadingMsg;
+
+    try {
+      const res = await fetch(`/api/tracks/${encodeURIComponent(track.id)}/lyrics`, {
+        headers: { 'Accept': 'application/json' },
+      });
+      if (!res.ok) throw new Error('Lyrics fetch failed');
+      const data = await res.json();
+      lyricsFetchedTrackIds.add(track.id);
+      const resolved = (data.lyrics || '').trim();
+      if (resolved) {
+        track.lyrics = resolved;
+        if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
+          currentTrackData.lyrics = resolved;
+          saveState();
+        }
+      }
+      if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
+        const display = resolved || 'Lirik tembang kiye durung kasedia.';
+        if (lyricsContent) lyricsContent.textContent = display;
+        if (npLyricsBody) npLyricsBody.textContent = display;
+      }
+    } catch (err) {
+      const fallback = 'Lirik tembang kiye durung kasedia.';
+      if (lyricsContent) lyricsContent.textContent = fallback;
+      if (npLyricsBody) npLyricsBody.textContent = fallback;
+    }
+  }
+  window.__fetchTrackLyrics = fetchTrackLyrics;
   const closeNowPlayingBtn = document.getElementById('closeNowPlayingBtn');
   const openNowPlayingBtn = document.getElementById('openNowPlayingBtn');
 
@@ -909,12 +966,17 @@
     });
   }
 
-  if (npLyricsBtn) {
+  if (npLyricsBtn && npOverlay) {
     npLyricsBtn.addEventListener('click', () => {
-      window.closeNowPlaying();
-      if (lyricsDrawer) {
-        lyricsDrawer.classList.add('is-open');
-        if (lyricsToggleBtn) lyricsToggleBtn.setAttribute('aria-expanded', 'true');
+      const isLyricsOpen = npOverlay.classList.toggle('is-lyrics-open');
+      npLyricsBtn.classList.toggle('is-active', isLyricsOpen);
+      npLyricsBtn.setAttribute('aria-pressed', String(isLyricsOpen));
+      if (isLyricsOpen) {
+        if (currentTrackData) {
+          fetchTrackLyrics(currentTrackData);
+        } else if (npLyricsBody) {
+          npLyricsBody.textContent = 'Pilih lagu dhisit nggo ndeleng lirik lan maknane.';
+        }
       }
     });
   }

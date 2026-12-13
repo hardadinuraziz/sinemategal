@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Http\Controllers\MusicController;
 use App\Models\Category;
 use App\Models\Playlist;
 use App\Models\Track;
@@ -84,7 +85,7 @@ class TembangDolananSeeder extends Seeder
                     'cover_url' => $song['cover_url'],
                     'genre' => 'Tembang Dolanan',
                     'description' => $song['description'],
-                    'lyrics' => null,
+                    'lyrics' => MusicController::traditionalLyricsBySlug($song['slug']),
                     'featured' => false,
                 ]
             );
@@ -183,7 +184,7 @@ class TembangDolananSeeder extends Seeder
                     'cover_url' => $song['cover_url'],
                     'genre' => 'Musik Jawa',
                     'description' => $song['description'],
-                    'lyrics' => null,
+                    'lyrics' => MusicController::traditionalLyricsBySlug($song['slug']),
                     'featured' => false,
                 ]
             );

@@ -1,0 +1,72 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Category;
+use App\Models\Track;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
+use Tests\TestCase;
+
+class TrackLyricsTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_lyrics_endpoint_returns_built_in_javanese_lyrics_and_caches_in_db(): void
+    {
+        $category = Category::create(['name' => 'Musik Jawa', 'slug' => 'musik-jawa', 'type' => 'music']);
+        $track = Track::create([
+            'category_id' => $category->id,
+            'title' => 'Bengawan Solo',
+            'slug' => 'bengawan-solo-niken-salindry',
+            'artist' => 'Niken Salindry',
+            'album' => 'Musik Jawa',
+            'release_year' => 2026,
+            'duration_seconds' => 276,
+            'access_type' => 'free',
+            'audio_url' => '/audio/musik-jawa/bengawan-solo-niken-salindry.mp3',
+            'cover_url' => '/images/covers/bengawan-solo-niken-salindry.jpg',
+            'lyrics' => null,
+        ]);
+
+        $response = $this->getJson(route('api.tracks.lyrics', $track->id));
+
+        $response->assertOk()
+            ->assertJsonPath('id', $track->id)
+            ->assertJsonPath('title', 'Bengawan Solo');
+        $this->assertStringContainsString('Bengawan Solo', (string) $response->json('lyrics'));
+        $this->assertNotNull($track->fresh()->lyrics);
+    }
+
+    public function test_lyrics_endpoint_fetches_remote_lrclib_lyrics_when_missing(): void
+    {
+        Http::fake([
+            'https://lrclib.net/api/search*' => Http::response([
+                [
+                    'plainLyrics' => "A lonely road, crossed another cold state line\nMiles away from those I love",
+                ],
+            ], 200),
+        ]);
+
+        $category = Category::create(['name' => 'Rock', 'slug' => 'rock', 'type' => 'music']);
+        $track = Track::create([
+            'category_id' => $category->id,
+            'title' => 'Dear God',
+            'slug' => 'dear-god-avenged-sevenfold',
+            'artist' => 'Avenged Sevenfold',
+            'album' => 'Musik Jawa',
+            'release_year' => 2026,
+            'duration_seconds' => 393,
+            'access_type' => 'free',
+            'audio_url' => '/audio/dear-god-avenged-sevenfold.mp3',
+            'cover_url' => '/images/logo-icon.svg',
+            'lyrics' => null,
+        ]);
+
+        $response = $this->getJson(route('api.tracks.lyrics', $track->id));
+
+        $response->assertOk();
+        $this->assertStringContainsString('lonely road', (string) $response->json('lyrics'));
+        $this->assertStringContainsString('lonely road', (string) $track->fresh()->lyrics);
+    }
+}

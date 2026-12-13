@@ -575,12 +575,15 @@
                     <span class="np-topbar-eyebrow">SEDANG DIPUTAR</span>
                     <span id="npAlbumLabel" class="np-topbar-album">Sinema Tegal Audio</span>
                 </div>
-                <button type="button" id="npLyricsBtn" class="np-pill-btn" aria-label="Buka lirik lagu">Lirik</button>
+                <button type="button" id="npLyricsBtn" class="np-pill-btn" aria-label="Buka lirik lagu" aria-pressed="false">Lirik</button>
             </div>
 
             <div class="np-artwork-stage">
                 <div class="np-artwork-frame">
                     <img id="npCoverArt" src="/images/logo-icon.svg" alt="Cover album" class="np-artwork-img">
+                </div>
+                <div id="npLyricsPane" class="np-lyrics-pane" role="region" aria-label="Lirik lagu">
+                    <div id="npLyricsBody" class="np-lyrics-body">Memuat lirik...</div>
                 </div>
             </div>
 
