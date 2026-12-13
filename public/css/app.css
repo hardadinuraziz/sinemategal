@@ -7654,6 +7654,11 @@ html[data-skin="cinema-classic"] .playlist-attribution {
   display: none !important;
 }
 
+.np-play-btn svg {
+  color: #ffffff;
+  fill: #ffffff;
+}
+
 .np-play-btn #npPlaySvg {
   display: block;
   margin-left: 3px;

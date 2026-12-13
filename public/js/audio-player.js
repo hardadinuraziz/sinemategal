@@ -699,11 +699,11 @@
     const isPlaying = bottomPlayer?.classList.contains('is-playing') || false;
     npOverlay.classList.toggle('is-playing', isPlaying);
     if (npPlaySvg) {
-      npPlaySvg.hidden = isPlaying;
+      npPlaySvg.removeAttribute('hidden');
       npPlaySvg.style.display = isPlaying ? 'none' : 'block';
     }
     if (npPauseSvg) {
-      npPauseSvg.hidden = !isPlaying;
+      npPauseSvg.removeAttribute('hidden');
       npPauseSvg.style.display = isPlaying ? 'block' : 'none';
     }
     if (npPlayBtn) {

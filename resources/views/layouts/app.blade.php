@@ -605,7 +605,7 @@
                 </button>
                 <button type="button" id="npPlayBtn" class="np-play-btn" aria-label="Putar atau jeda" title="Putar / Jeda">
                     <svg id="npPlaySvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    <svg id="npPauseSvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                    <svg id="npPauseSvg" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
                 </button>
                 <button type="button" id="npNextBtn" class="np-transport-btn" aria-label="Lagu berikutnya" title="Berikutnya">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17.5" y="5" width="2.5" height="14" rx="1"/></svg>
