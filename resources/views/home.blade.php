@@ -5,8 +5,8 @@
 @section('content')
 <!-- Cinematic First-Visit Website Sneak Peek Trailer Overlay -->
 <div id="siteIntroTrailer" class="site-intro-overlay" role="dialog" aria-modal="true" aria-label="Preview Trailer Sinema Tegal" aria-hidden="true">
-    <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="metadata" poster="/images/poster-sintren.jpg">
-        <source src="/videos/trailer-sintren.mp4" type="video/mp4">
+    <video id="introBgVideo" class="site-intro-video" muted playsinline loop preload="auto" poster="/images/intro-trailer-poster.jpg">
+        <source src="/videos/trailer-sinema-tegal.mp4" type="video/mp4">
     </video>
     <div class="site-intro-vignette" aria-hidden="true"></div>
 
@@ -668,7 +668,6 @@
 
         function closeIntro() {
             stopTimers();
-            try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
             overlay.classList.remove('is-open');
             overlay.setAttribute('aria-hidden', 'true');
             document.body.classList.remove('is-intro-open');
@@ -692,6 +691,9 @@
             seg.addEventListener('click', () => {
                 const idx = Number(seg.dataset.introJump || 0);
                 renderScene(idx);
+                if (bgVideo && bgVideo.readyState >= 1) {
+                    bgVideo.currentTime = idx * (SCENE_MS / 1000);
+                }
                 scheduleNext();
             });
         });
@@ -703,10 +705,8 @@
         });
 
         const params = new URLSearchParams(window.location.search);
-        const forceIntro = params.get('intro') === '1';
-        let alreadySeen = false;
-        try { alreadySeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
-        if (forceIntro || !alreadySeen) {
+        const skipIntro = params.get('skip_intro') === '1';
+        if (!skipIntro) {
             openIntro();
         } else {
             document.documentElement.classList.remove('intro-pending');

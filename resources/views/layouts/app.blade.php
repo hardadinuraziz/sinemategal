@@ -22,12 +22,12 @@
         })();
     </script>
     @if(request()->routeIs('home'))
-    <!-- Hide layout before first paint while the first-visit intro trailer is pending -->
+    <!-- Hide layout before first paint while the intro trailer is pending -->
     <script>
         (function () {
             try {
-                var forceIntro = new URLSearchParams(window.location.search).get('intro') === '1';
-                if (forceIntro || sessionStorage.getItem('sinema_tegal_intro_seen') !== '1') {
+                var skipIntro = new URLSearchParams(window.location.search).get('skip_intro') === '1';
+                if (!skipIntro) {
                     document.documentElement.classList.add('intro-pending');
                 }
             } catch (e) {}
