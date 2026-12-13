@@ -98,39 +98,62 @@ class MusicController extends Controller
             return null;
         }
 
-        try {
-            $response = Http::timeout(4)
-                ->withHeaders(['User-Agent' => 'SinemaTegal/1.0'])
-                ->acceptJson()
-                ->get('https://lrclib.net/api/search', [
-                    'track_name' => $track->title,
-                    'artist_name' => $track->artist,
-                ]);
+        $cleanTitle = trim((string) preg_replace('/\s*\([^)]*\)/', '', $track->title));
+        $queries = array_values(array_unique(array_filter([
+            trim($track->title.' '.$track->artist),
+            trim($cleanTitle.' '.$track->artist),
+            $cleanTitle,
+        ])));
 
-            if ($response->successful()) {
-                $items = $response->json();
-                if (is_array($items)) {
-                    foreach ($items as $item) {
-                        $plain = trim((string) ($item['plainLyrics'] ?? ''));
-                        if ($plain !== '') {
-                            $track->forceFill(['lyrics' => $plain])->save();
+        foreach ($queries as $q) {
+            try {
+                $response = Http::timeout(5)
+                    ->withHeaders(['User-Agent' => 'SinemaTegal/1.0 (https://sinemategal-steel.vercel.app)'])
+                    ->acceptJson()
+                    ->get('https://lrclib.net/api/search', ['q' => $q]);
 
-                            return $plain;
-                        }
-                        $synced = trim((string) ($item['syncedLyrics'] ?? ''));
-                        if ($synced !== '') {
-                            $cleaned = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
-                            if ($cleaned !== '') {
-                                $track->forceFill(['lyrics' => $cleaned])->save();
+                if ($response->successful()) {
+                    $items = $response->json();
+                    if (is_array($items)) {
+                        foreach ($items as $item) {
+                            $plain = trim((string) ($item['plainLyrics'] ?? ''));
+                            if ($plain !== '') {
+                                $track->forceFill(['lyrics' => $plain])->save();
 
-                                return $cleaned;
+                                return $plain;
+                            }
+                            $synced = trim((string) ($item['syncedLyrics'] ?? ''));
+                            if ($synced !== '') {
+                                $cleaned = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
+                                if ($cleaned !== '') {
+                                    $track->forceFill(['lyrics' => $cleaned])->save();
+
+                                    return $cleaned;
+                                }
                             }
                         }
                     }
                 }
+            } catch (\Throwable) {
+                // Try next query/provider
+            }
+        }
+
+        try {
+            $ovh = Http::timeout(5)
+                ->acceptJson()
+                ->get('https://api.lyrics.ovh/v1/'.rawurlencode($track->artist).'/'.rawurlencode($cleanTitle ?: $track->title));
+
+            if ($ovh->successful()) {
+                $ovhLyrics = trim((string) ($ovh->json('lyrics') ?? ''));
+                if ($ovhLyrics !== '') {
+                    $track->forceFill(['lyrics' => $ovhLyrics])->save();
+
+                    return $ovhLyrics;
+                }
             }
         } catch (\Throwable) {
-            // Gracefully ignore remote lookup timeout/network failures
+            // Gracefully ignore remote lookup failures
         }
 
         return null;

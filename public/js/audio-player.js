@@ -698,6 +698,38 @@
   const npQueueBtn = document.getElementById('npQueueBtn');
   const lyricsFetchedTrackIds = new Set();
 
+  async function fetchFromLrclibClient(track) {
+    const rawTitle = (track.title || '').trim();
+    const cleanTitle = rawTitle.replace(/\s*\([^)]*\)/g, '').trim();
+    const artist = (track.artist || '').trim();
+    const queries = Array.from(new Set([
+      `${rawTitle} ${artist}`.trim(),
+      `${cleanTitle} ${artist}`.trim(),
+      cleanTitle
+    ].filter(Boolean)));
+
+    for (const q of queries) {
+      try {
+        const res = await fetch(`https://lrclib.net/api/search?q=${encodeURIComponent(q)}`, {
+          headers: { 'Accept': 'application/json' },
+        });
+        if (!res.ok) continue;
+        const items = await res.json();
+        if (!Array.isArray(items)) continue;
+        for (const item of items) {
+          const plain = (item?.plainLyrics || '').trim();
+          if (plain) return plain;
+          const synced = (item?.syncedLyrics || '').trim();
+          if (synced) {
+            const stripped = synced.replace(/^\[[^\]]+\]\s*/gm, '').trim();
+            if (stripped) return stripped;
+          }
+        }
+      } catch (e) {}
+    }
+    return '';
+  }
+
   async function fetchTrackLyrics(track) {
     if (!track || !track.id) return;
     if (track.lyrics) {
@@ -716,30 +748,33 @@
     if (lyricsContent) lyricsContent.textContent = loadingMsg;
     if (npLyricsBody) npLyricsBody.textContent = loadingMsg;
 
+    let resolved = '';
     try {
       const res = await fetch(`/api/tracks/${encodeURIComponent(track.id)}/lyrics`, {
         headers: { 'Accept': 'application/json' },
       });
-      if (!res.ok) throw new Error('Lyrics fetch failed');
-      const data = await res.json();
-      lyricsFetchedTrackIds.add(track.id);
-      const resolved = (data.lyrics || '').trim();
-      if (resolved) {
-        track.lyrics = resolved;
-        if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
-          currentTrackData.lyrics = resolved;
-          saveState();
-        }
+      if (res.ok) {
+        const data = await res.json();
+        resolved = (data.lyrics || '').trim();
       }
+    } catch (err) {}
+
+    if (!resolved) {
+      resolved = await fetchFromLrclibClient(track);
+    }
+
+    lyricsFetchedTrackIds.add(track.id);
+    if (resolved) {
+      track.lyrics = resolved;
       if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
-        const display = resolved || 'Lirik tembang kiye durung kasedia.';
-        if (lyricsContent) lyricsContent.textContent = display;
-        if (npLyricsBody) npLyricsBody.textContent = display;
+        currentTrackData.lyrics = resolved;
+        saveState();
       }
-    } catch (err) {
-      const fallback = 'Lirik tembang kiye durung kasedia.';
-      if (lyricsContent) lyricsContent.textContent = fallback;
-      if (npLyricsBody) npLyricsBody.textContent = fallback;
+    }
+    if (currentTrackData && String(currentTrackData.id) === String(track.id)) {
+      const display = resolved || 'Lirik tembang kiye durung kasedia.';
+      if (lyricsContent) lyricsContent.textContent = display;
+      if (npLyricsBody) npLyricsBody.textContent = display;
     }
   }
   window.__fetchTrackLyrics = fetchTrackLyrics;
@@ -839,6 +874,10 @@
       syncNowPlayingMetadata();
     }
     syncNowPlayingProgress();
+    if (lyricsDrawer) {
+      lyricsDrawer.classList.remove('is-open');
+      if (lyricsToggleBtn) lyricsToggleBtn.setAttribute('aria-expanded', 'false');
+    }
     npOverlay.classList.add('is-open');
     npOverlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
