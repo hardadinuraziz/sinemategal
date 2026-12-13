@@ -1,112 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 220" width="940" height="220" role="img" aria-label="Sinema Tegal - Winamp Style Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" role="img" aria-label="sinemategal - Vevo Style Logo">
   <defs>
-    <!-- Gold Face Gradient for Text & Lightning -->
-    <linearGradient id="winampGold" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFE46B"/>
-      <stop offset="45%" stop-color="#F1C22E"/>
-      <stop offset="100%" stop-color="#D99B10"/>
-    </linearGradient>
-
-    <!-- 3D Bevel Orange-Gold Gradient for Lightning Depth -->
-    <linearGradient id="boltBevel" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E59819"/>
-      <stop offset="100%" stop-color="#B86B09"/>
-    </linearGradient>
+    <filter id="vevoCardShadow" x="-4%" y="-8%" width="108%" height="122%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.22"/>
+    </filter>
   </defs>
 
-  <g>
-    <!-- ================= LEFT: ICONIC WINAMP DIAMOND & 3D LIGHTNING BOLT ================= -->
-    <g transform="translate(16, 10)">
-      <!-- Outer Black Diamond -->
-      <polygon points="95,12 183,100 95,188 7,100" fill="#FFFFFF" stroke="#000000" stroke-width="11" stroke-linejoin="miter"/>
-      <!-- Inner Diamond Frame Line -->
-      <polygon points="95,28 167,100 95,172 23,100" fill="#FFFFFF" stroke="#000000" stroke-width="4"/>
+  <!-- Clean Vevo-style White Minimalist Pill -->
+  <rect x="14" y="16" width="732" height="134" rx="26" fill="#FFFFFF" filter="url(#vevoCardShadow)"/>
 
-      <!-- 3D Lightning Bolt Extrusion / Back Shadow (Black Outline) -->
-      <polygon points="156,18 52,92 52,116 96,116 32,174 32,192 146,112 146,86 104,86 156,34"
-               fill="#000000" stroke="#000000" stroke-width="12" stroke-linejoin="round"/>
-
-      <!-- 3D Bottom/Right Bevel Depth of Lightning Bolt -->
-      <polygon points="156,18 52,92 52,114 102,114 32,176 32,190 144,110 144,86 100,86 156,34"
-               fill="url(#boltBevel)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-
-      <!-- Top Gold Face of Lightning Bolt -->
-      <polygon points="156,18 52,92 98,92 32,176 144,96 98,96"
-               fill="url(#winampGold)" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
-
-      <!-- Inner Specular Highlight Line on Lightning Bolt -->
-      <polyline points="145,27 65,86 104,86 46,162"
-                fill="none" stroke="#FFF9C4" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
-
-    <!-- ================= TOP RIGHT: LLAMA/POCI BADGE + "BAHARI PANTURA" ================= -->
-    <g transform="translate(215, 24)">
-      <!-- Classic Black Square Icon Box -->
-      <rect x="0" y="2" width="34" height="34" rx="3" fill="#000000" stroke="#FFFFFF" stroke-width="2.5"/>
-      <!-- White Silhouette inside Box -->
-      <path d="M9,29 L9,17 L6,15 L6,9 L10,9 L11,13 L15,13 L15,18 L24,18 L26,14 L28,16 L26,23 L26,29 L23,29 L23,24 L13,24 L13,29 Z"
-            fill="#FFFFFF"/>
-
-      <!-- Bold Wide Geometric Uppercase Label (NULLSOFT Style) -->
-      <text x="44" y="30"
-            font-family="'Outfit', 'Arial Black', 'Impact', sans-serif"
-            font-size="30"
-            font-weight="900"
-            letter-spacing="4"
-            fill="#000000"
-            stroke="#FFFFFF"
-            stroke-width="5"
-            paint-order="stroke fill">BAHARI PANTURA</text>
-    </g>
-
-    <!-- ================= BOTTOM RIGHT: HUGE WINAMP BLOCK "SINEMA TEGAL" ================= -->
-    <g transform="translate(215, 166) skewX(-6)">
-      <!-- Outer White Sticker Rim so it Pops on Any Background -->
-      <text x="4" y="5"
-            font-family="'Outfit', 'Arial Black', 'Impact', sans-serif"
-            font-size="78"
-            font-weight="900"
-            letter-spacing="1.5"
-            fill="#FFFFFF"
-            stroke="#FFFFFF"
-            stroke-width="24"
-            stroke-linejoin="round"
-            paint-order="stroke fill">SINEMA TEGAL</text>
-
-      <!-- 3D Black Extruded Block Shadow -->
-      <text x="6" y="7"
-            font-family="'Outfit', 'Arial Black', 'Impact', sans-serif"
-            font-size="78"
-            font-weight="900"
-            letter-spacing="1.5"
-            fill="#000000"
-            stroke="#000000"
-            stroke-width="17"
-            stroke-linejoin="round"
-            paint-order="stroke fill">SINEMA TEGAL</text>
-
-      <!-- Main Thick Black Outline + Winamp Gold Fill -->
-      <text x="0" y="0"
-            font-family="'Outfit', 'Arial Black', 'Impact', sans-serif"
-            font-size="78"
-            font-weight="900"
-            letter-spacing="1.5"
-            fill="url(#winampGold)"
-            stroke="#000000"
-            stroke-width="15"
-            stroke-linejoin="round"
-            paint-order="stroke fill">SINEMA TEGAL</text>
-
-      <!-- Crisp Top Specular Highlight inside Gold Letters -->
-      <text x="0" y="-2"
-            font-family="'Outfit', 'Arial Black', 'Impact', sans-serif"
-            font-size="78"
-            font-weight="900"
-            letter-spacing="1.5"
-            fill="none"
-            stroke="#FFF9C4"
-            stroke-width="1.5"
-            opacity="0.8">SINEMA TEGAL</text>
-    </g>
+  <!-- Sharp Geometric Vevo-inspired Play/V Emblem -->
+  <g transform="translate(48, 43)">
+    <polygon points="0,4 22,4 42,56 62,4 84,4 50,82 34,82" fill="#0A0A0A"/>
+    <polygon points="35,4 49,4 42,22" fill="#EF4444"/>
   </g>
+
+  <!-- Bold Geometric Lowercase Wordmark (Vevo Style) -->
+  <text x="150" y="106"
+        font-family="'Outfit', 'Futura', 'Century Gothic', 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
+        font-size="78"
+        font-weight="800"
+        letter-spacing="-3"
+        fill="#0A0A0A">sinema<tspan fill="#EF4444">.</tspan>tegal</text>
+
+  <!-- Subtle Geometric Eyebrow Tag -->
+  <text x="154" y="132"
+        font-family="'Outfit', 'Futura', 'Helvetica Neue', Arial, sans-serif"
+        font-size="15"
+        font-weight="700"
+        letter-spacing="5.5"
+        fill="#64748B">BAHARI PANTURA STREAMING</text>
 </svg>
