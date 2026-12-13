@@ -37,4 +37,18 @@ class HomeController extends Controller
             'demoUsers'
         ));
     }
+
+    public function presentation()
+    {
+        $stats = [
+            'movies' => Movie::count(),
+            'tracks' => Track::count(),
+            'playlists' => Playlist::count(),
+            'categories' => Category::count(),
+        ];
+
+        $playlists = Playlist::withCount('tracks')->get();
+
+        return view('presentation', compact('stats', 'playlists'));
+    }
 }

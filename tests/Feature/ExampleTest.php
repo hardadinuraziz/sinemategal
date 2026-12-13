@@ -140,4 +140,20 @@ class ExampleTest extends TestCase
             $this->app['env'] = $originalEnv;
         }
     }
+
+    public function test_presentation_mode_page_renders_slides_and_demo_guide(): void
+    {
+        $response = $this->get(route('presentation'));
+
+        $response->assertStatus(200);
+        $response->assertSee('MODE PRESENTASI');
+        $response->assertSee('Sinema Tegal');
+        $response->assertSee('Ora Lagu Jowo Yo Ora Kepenak');
+        $response->assertSee('admin@sinemategal.id');
+        $response->assertSee('https://sinemategal-steel.vercel.app');
+
+        $catalogResponse = $this->get(route('movies.index'));
+        $catalogResponse->assertStatus(200);
+        $catalogResponse->assertSee(route('presentation'), false);
+    }
 }

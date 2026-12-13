@@ -85,6 +85,11 @@
                             <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg><span class="sidebar-nav-label">Tiket</span>
                         </a>
                     </li>
+                    <li>
+                        <a href="{{ route('presentation') }}" class="nav-link {{ request()->routeIs('presentation') ? 'active' : '' }}" aria-label="Mode Presentasi" title="Mode Presentasi">
+                            <svg class="sidebar-nav-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/><path d="m9.5 8.5 5 2.5-5 2.5Z"/></svg><span class="sidebar-nav-label">Presentasi</span>
+                        </a>
+                    </li>
                 </ul>
             </nav>
 
@@ -162,6 +167,10 @@
                     <x-icon name="ticket" :size="18" />
                     <span>Tiket Saya</span>
                 </a>
+                <a href="{{ route('presentation') }}" class="mobile-nav-link {{ request()->routeIs('presentation') ? 'active' : '' }}">
+                    <x-icon name="sparkles" :size="18" />
+                    <span>Mode Presentasi</span>
+                </a>
                 @auth
                 <a href="{{ route('wallet.index') }}" class="mobile-nav-link {{ request()->routeIs('wallet.*') ? 'active' : '' }}">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
@@ -237,6 +246,10 @@
         <div class="container winamp-top-brand-bar" style="padding-top: 1rem; padding-bottom: 0.35rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
             <a href="{{ route('home') }}" style="display: inline-flex; align-items: center;">
                 <img decoding="async" src="/images/logo.svg" alt="Bahari Pantura - Sinema Tegal" style="height: clamp(50px, 6vw, 68px); width: auto; object-fit: contain;">
+            </a>
+            <a href="{{ route('presentation') }}" class="btn btn-secondary btn-sm presentation-launch-btn">
+                <x-icon name="sparkles" :size="15" />
+                <span>Mode Presentasi</span>
             </a>
         </div>
         @endunless

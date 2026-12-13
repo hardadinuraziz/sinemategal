@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 
 // Beranda Sinema Tegal
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/presentasi', [HomeController::class, 'presentation'])->name('presentation');
 
 // Autentikasi & Demo Switcher (khusus local/testing)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
