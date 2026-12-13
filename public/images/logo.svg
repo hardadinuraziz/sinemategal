@@ -1,32 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" width="760" height="170" role="img" aria-label="sinemategal - Vevo Style Logo">
-  <defs>
-    <filter id="vevoCardShadow" x="-4%" y="-8%" width="108%" height="122%">
-      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.22"/>
-    </filter>
-  </defs>
-
-  <!-- Clean Vevo-style White Minimalist Pill -->
-  <rect x="14" y="16" width="732" height="134" rx="26" fill="#FFFFFF" filter="url(#vevoCardShadow)"/>
-
-  <!-- Sharp Geometric Vevo-inspired Play/V Emblem -->
-  <g transform="translate(48, 43)">
-    <polygon points="0,4 22,4 42,56 62,4 84,4 50,82 34,82" fill="#0A0A0A"/>
-    <polygon points="35,4 49,4 42,22" fill="#EF4444"/>
-  </g>
-
-  <!-- Bold Geometric Lowercase Wordmark (Vevo Style) -->
-  <text x="150" y="106"
-        font-family="'Outfit', 'Futura', 'Century Gothic', 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
-        font-size="78"
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" width="640" height="120" role="img" aria-label="sinemategal">
+  <!-- Pure Vevo-style Minimalist Geometric Lowercase Wordmark -->
+  <text x="16" y="88"
+        font-family="'Futura', 'Century Gothic', 'Outfit', 'Montserrat', 'Helvetica Neue', Arial, sans-serif"
+        font-size="86"
         font-weight="800"
-        letter-spacing="-3"
-        fill="#0A0A0A">sinema<tspan fill="#EF4444">.</tspan>tegal</text>
-
-  <!-- Subtle Geometric Eyebrow Tag -->
-  <text x="154" y="132"
-        font-family="'Outfit', 'Futura', 'Helvetica Neue', Arial, sans-serif"
-        font-size="15"
-        font-weight="700"
-        letter-spacing="5.5"
-        fill="#64748B">BAHARI PANTURA STREAMING</text>
+        letter-spacing="-4.5"
+        fill="#050505"
+        stroke="#FFFFFF"
+        stroke-width="10"
+        stroke-linejoin="round"
+        paint-order="stroke fill">sinemategal</text>
 </svg>
