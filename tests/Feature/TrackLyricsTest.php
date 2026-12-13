@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Category;
 use App\Models\Track;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -68,5 +69,53 @@ class TrackLyricsTest extends TestCase
         $response->assertOk();
         $this->assertStringContainsString('lonely road', (string) $response->json('lyrics'));
         $this->assertStringContainsString('lonely road', (string) $track->fresh()->lyrics);
+    }
+
+    public function test_admin_store_and_update_track_auto_fetches_lyrics_when_blank(): void
+    {
+        Http::fake([
+            'https://lrclib.net/api/search*' => Http::response([
+                [
+                    'plainLyrics' => "Summertime, and the livin's easy\nBradley's on the microphone with Ras MG",
+                ],
+            ], 200),
+        ]);
+
+        $admin = User::factory()->create(['role' => 'admin']);
+        $category = Category::create(['name' => 'Musik Jawa', 'slug' => 'musik-jawa', 'type' => 'music']);
+
+        $this->actingAs($admin)->post(route('admin.tracks.store'), [
+            'title' => "Doin' Time",
+            'category_id' => $category->id,
+            'artist' => 'Lana Del Rey',
+            'album' => 'Musik Jawa',
+            'genre' => 'Indie',
+            'release_year' => 2019,
+            'duration_seconds' => 265,
+            'access_type' => 'free',
+            'audio_url' => '/audio/musik-jawa/doin-time-lana-del-rey.mp3',
+            'cover_url' => '/images/logo-icon.svg',
+            'lyrics' => '',
+        ])->assertRedirect();
+
+        $track = Track::where('title', "Doin' Time")->firstOrFail();
+        $this->assertStringContainsString('Summertime', (string) $track->lyrics);
+
+        // Clear lyrics and update track -> should auto-fetch again
+        $this->actingAs($admin)->put(route('admin.tracks.update', $track->id), [
+            'title' => "Doin' Time",
+            'category_id' => $category->id,
+            'artist' => 'Lana Del Rey',
+            'album' => 'Musik Jawa',
+            'genre' => 'Indie',
+            'release_year' => 2019,
+            'duration_seconds' => 265,
+            'access_type' => 'free',
+            'audio_url' => '/audio/musik-jawa/doin-time-lana-del-rey.mp3',
+            'cover_url' => '/images/logo-icon.svg',
+            'lyrics' => '',
+        ])->assertRedirect();
+
+        $this->assertStringContainsString('Summertime', (string) $track->fresh()->lyrics);
     }
 }

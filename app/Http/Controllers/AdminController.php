@@ -109,9 +109,19 @@ class AdminController extends Controller
         $validated['slug'] = Str::slug($validated['title']).'-'.random_int(100, 999);
         $validated['featured'] = $request->has('featured');
 
+        if (blank($validated['lyrics'] ?? null)) {
+            $validated['lyrics'] = MusicController::fetchLyricsForMetadata(
+                $validated['title'],
+                $validated['artist'],
+                $validated['slug'],
+            );
+        }
+
         Track::create($validated);
 
-        return back()->with('success', "Tembang '{$validated['title']}' kasil ditambahna ning Nada Tegalan!");
+        $lyricsNote = filled($validated['lyrics'] ?? null) ? ' (lirik otomatis dimuat)' : '';
+
+        return back()->with('success', "Tembang '{$validated['title']}' kasil ditambahna ning Nada Tegalan{$lyricsNote}!");
     }
 
     public function updateTrack(SaveTrackRequest $request, Track $track): RedirectResponse
@@ -119,9 +129,19 @@ class AdminController extends Controller
         $validated = $request->validated();
         $validated['featured'] = $request->has('featured');
 
+        if (blank($validated['lyrics'] ?? null)) {
+            $validated['lyrics'] = MusicController::fetchLyricsForMetadata(
+                $validated['title'],
+                $validated['artist'],
+                $track->slug,
+            );
+        }
+
         $track->update($validated);
 
-        return back()->with('success', "Data tembang '{$track->title}' kasil dianyari!");
+        $lyricsNote = filled($validated['lyrics'] ?? null) ? ' (lirik otomatis dimuat)' : '';
+
+        return back()->with('success', "Data tembang '{$track->title}' kasil dianyari{$lyricsNote}!");
     }
 
     public function destroyMovie(Movie $movie): RedirectResponse

@@ -612,7 +612,7 @@
 
                         <div class="form-group">
                             <label class="form-label">Lirik Tembang (Ngapak):</label>
-                            <textarea name="lyrics" class="form-control" rows="4" placeholder="Tulis lirik tembang ning kene..."></textarea>
+                            <textarea name="lyrics" class="form-control" rows="4" placeholder="Kosongkan untuk otomatis memuat lirik lagu dari judul & artis, atau tulis manual..."></textarea>
                         </div>
 
                         <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
@@ -774,7 +774,7 @@
 
                     <div class="form-group">
                         <label class="form-label">Lirik Tembang:</label>
-                        <textarea id="editTrackLyrics" name="lyrics" class="form-control" rows="4"></textarea>
+                        <textarea id="editTrackLyrics" name="lyrics" class="form-control" rows="4" placeholder="Kosongkan untuk otomatis memuat ulang lirik dari judul & artis..."></textarea>
                     </div>
 
                     <input type="hidden" id="editTrackDuration" name="duration_seconds">

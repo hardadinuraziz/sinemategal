@@ -98,10 +98,27 @@ class MusicController extends Controller
             return null;
         }
 
-        $cleanTitle = trim((string) preg_replace('/\s*\([^)]*\)/', '', $track->title));
+        $fetched = self::fetchLyricsForMetadata($track->title, $track->artist, $track->slug);
+        if ($fetched !== null) {
+            $track->forceFill(['lyrics' => $fetched])->save();
+        }
+
+        return $fetched;
+    }
+
+    public static function fetchLyricsForMetadata(string $title, string $artist, ?string $slug = null): ?string
+    {
+        if ($slug !== null) {
+            $builtIn = self::traditionalLyricsBySlug($slug);
+            if ($builtIn !== null) {
+                return $builtIn;
+            }
+        }
+
+        $cleanTitle = trim((string) preg_replace('/\s*\([^)]*\)/', '', $title));
         $queries = array_values(array_unique(array_filter([
-            trim($track->title.' '.$track->artist),
-            trim($cleanTitle.' '.$track->artist),
+            trim($title.' '.$artist),
+            trim($cleanTitle.' '.$artist),
             $cleanTitle,
         ])));
 
@@ -118,16 +135,12 @@ class MusicController extends Controller
                         foreach ($items as $item) {
                             $plain = trim((string) ($item['plainLyrics'] ?? ''));
                             if ($plain !== '') {
-                                $track->forceFill(['lyrics' => $plain])->save();
-
                                 return $plain;
                             }
                             $synced = trim((string) ($item['syncedLyrics'] ?? ''));
                             if ($synced !== '') {
                                 $cleaned = trim((string) preg_replace('/^\[[^\]]+\]\s*/m', '', $synced));
                                 if ($cleaned !== '') {
-                                    $track->forceFill(['lyrics' => $cleaned])->save();
-
                                     return $cleaned;
                                 }
                             }
@@ -142,13 +155,11 @@ class MusicController extends Controller
         try {
             $ovh = Http::timeout(5)
                 ->acceptJson()
-                ->get('https://api.lyrics.ovh/v1/'.rawurlencode($track->artist).'/'.rawurlencode($cleanTitle ?: $track->title));
+                ->get('https://api.lyrics.ovh/v1/'.rawurlencode($artist).'/'.rawurlencode($cleanTitle ?: $title));
 
             if ($ovh->successful()) {
                 $ovhLyrics = trim((string) ($ovh->json('lyrics') ?? ''));
                 if ($ovhLyrics !== '') {
-                    $track->forceFill(['lyrics' => $ovhLyrics])->save();
-
                     return $ovhLyrics;
                 }
             }
